@@ -1,0 +1,119 @@
+{
+  "schemaVersion": "1.0.0",
+  "sourceColumns": 71,
+  "groups": [
+    {
+      "id": "identity",
+      "title": "Product identity & lifecycle",
+      "fields": [
+        "Manufacturer",
+        "SKU",
+        "Brand",
+        "Product type",
+        "Family",
+        "Regional market",
+        "Lifecycle status",
+        "Data status",
+        "Verified date",
+        "Key",
+        "Notes"
+      ]
+    },
+    {
+      "id": "electrical",
+      "title": "Electrical ratings & capacity",
+      "fields": [
+        "Voltage LL (V)",
+        "Input voltage range",
+        "Phase",
+        "Topology",
+        "Input plug",
+        "Nominal A",
+        "Rated continuous A",
+        "Rated kVA (vendor)",
+        "PF assumption",
+        "Usable kVA",
+        "Estimated kW",
+        "Rated active power kW",
+        "Input feed count",
+        "Input connection method",
+        "Output voltage range",
+        "Frequency range",
+        "Rating region basis"
+      ]
+    },
+    {
+      "id": "outlets",
+      "title": "Outlets, protection & metering",
+      "fields": [
+        "C13 count",
+        "C19 count",
+        "Combo outlets",
+        "Other outlet types summary",
+        "Total receptacles vendor",
+        "Outlet retention method",
+        "Branch count",
+        "Breaker nominal A",
+        "Branch protection",
+        "Protection technology",
+        "Inlet metering",
+        "Outlet metering",
+        "Switching",
+        "Local display",
+        "Branch breaker metering",
+        "Active power accuracy pct",
+        "Power quality monitoring",
+        "Controller hot swappable"
+      ]
+    },
+    {
+      "id": "mechanical",
+      "title": "Mechanical & environmental",
+      "fields": [
+        "Mount",
+        "Height mm",
+        "Width mm",
+        "Depth mm",
+        "Cord m",
+        "Volume L",
+        "kW/L",
+        "Unit weight kg",
+        "Mounting kit SKU",
+        "Button spacing mm",
+        "Cord entry location",
+        "Max ambient C",
+        "Operating humidity range",
+        "Operating altitude max m"
+      ]
+    },
+    {
+      "id": "connectivity",
+      "title": "Network & sensor support",
+      "fields": [
+        "Network interfaces",
+        "Management protocols",
+        "Sensor support"
+      ]
+    },
+    {
+      "id": "compliance",
+      "title": "Compliance & warranty",
+      "fields": [
+        "Approvals",
+        "Warranty years"
+      ]
+    },
+    {
+      "id": "documents",
+      "title": "Manufacturer documentation",
+      "fields": [
+        "Product URL",
+        "Datasheet URL",
+        "Drawing URL",
+        "Product photo URL",
+        "Electrical diagram URL",
+        "Installation manual URL"
+      ]
+    }
+  ]
+}

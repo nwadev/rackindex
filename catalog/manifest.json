@@ -1,0 +1,68 @@
+{
+  "schemaVersion": "1.1.0",
+  "productSchema": "product-template.json",
+  "visualProfiles": "rack-visual-profiles.json",
+  "categories": [
+    {
+      "key": "rack-cabinet",
+      "label": "Rack Cabinet",
+      "file": "rack-cabinets.json",
+      "count": 6
+    },
+    {
+      "key": "rack-pdu",
+      "label": "Rack PDU",
+      "file": "rack-pdus.json",
+      "count": 500
+    },
+    {
+      "key": "ups",
+      "label": "UPS",
+      "file": "ups.json",
+      "count": 4
+    },
+    {
+      "key": "ats",
+      "label": "ATS",
+      "file": "ats.json",
+      "count": 4
+    },
+    {
+      "key": "server",
+      "label": "Server",
+      "file": "servers.json",
+      "count": 4
+    },
+    {
+      "key": "network-switch",
+      "label": "Network Switch",
+      "file": "network-switches.json",
+      "count": 4
+    },
+    {
+      "key": "sensor",
+      "label": "Sensor",
+      "file": "sensors.json",
+      "count": 4
+    },
+    {
+      "key": "battery-module",
+      "label": "Battery Module",
+      "file": "battery-modules.json",
+      "count": 4
+    },
+    {
+      "key": "cooling-rdhx",
+      "label": "Cooling / RDHx",
+      "file": "cooling-rdhx.json",
+      "count": 2
+    },
+    {
+      "key": "cable-management",
+      "label": "Cable Management",
+      "file": "cable-management.json",
+      "count": 2
+    }
+  ],
+  "detailFieldGroups": "detail-field-groups.json"
+}

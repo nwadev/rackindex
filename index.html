@@ -1,0 +1,3457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RackIndex | Data Center Equipment Configurator V0.8</title>
+  <meta name="description" content="Vendor-neutral rack equipment catalog, RFQ configurator, and preliminary product screening demo." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================================
+       RACKINDEX V0.5 — INDUSTRIAL LIGHT MONOCHROME DESIGN SYSTEM
+       Zero drop shadows, sharp 2px–4px radii, strict monochrome accents.
+       ========================================================================= */
+    :root {
+      --chrome-top: #0f1114;
+      --chrome-side: #16191d;
+      --chrome-border: #262b33;
+      --chrome-active-bg: #22262d;
+
+      --canvas: #f2f3f5;
+      --surface: #ffffff;
+      --surface-alt: #f7f8fa;
+      --line: #d0d5dd;
+      --line-strong: #98a2b3;
+
+      --ink: #111317;
+      --ink-2: #344054;
+      --muted: #475467;
+      --subtle: #667085;
+
+      /* Muted engineering status colors (tiny dots / thin borders only) */
+      --st-pass: #166534;
+      --st-pass-bg: #f0fdf4;
+      --st-warn: #92400e;
+      --st-warn-bg: #fffbeb;
+      --st-err: #991b1b;
+      --st-err-bg: #fef2f2;
+
+      --font-sans: 'Inter', 'Segoe UI', Arial, sans-serif;
+      --font-mono: 'JetBrains Mono', Consolas, 'Courier New', monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--canvas);
+      color: var(--ink);
+      font: 13px/1.45 var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+    button, input, select, textarea {
+      font: inherit;
+      color: var(--ink);
+    }
+    button {
+      cursor: pointer;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-radius: 2px;
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: background 0.1s ease, border-color 0.1s ease;
+    }
+    button:hover { background: var(--surface-alt); border-color: var(--ink); }
+    button.primary {
+      background: var(--ink);
+      color: #ffffff;
+      border-color: var(--ink);
+    }
+    button.primary:hover { background: #262b33; border-color: #262b33; }
+    button.ghost-dark {
+      background: transparent;
+      color: #f2f3f5;
+      border: 1px solid #3c424d;
+    }
+    button.ghost-dark:hover { background: #22262d; border-color: #6b7280; }
+    button.sm { padding: 4px 8px; font-size: 11px; }
+    button:disabled { opacity: 0.4; cursor: not-allowed; }
+    button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 1px;
+    }
+
+    input[type="text"], input[type="number"], input:not([type]), select, textarea {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-radius: 2px;
+      padding: 6px 8px;
+      font-size: 12px;
+    }
+    input[type="checkbox"] {
+      width: 14px;
+      height: 14px;
+      accent-color: var(--ink);
+      cursor: pointer;
+    }
+    textarea { resize: vertical; }
+
+    /* Range slider (monochrome) */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 4px;
+      background: #d0d5dd;
+      border-radius: 2px;
+      outline: none;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 2px;
+      background: var(--ink);
+      border: 1px solid #ffffff;
+      cursor: pointer;
+    }
+
+    .hidden { display: none !important; }
+    .muted { color: var(--muted); }
+    .subtle { color: var(--subtle); }
+    h1, h2, h3, p { margin: 0; }
+
+    /* =========================================================================
+       SHELL: TOPBAR & LEFT SIDEBAR (Dark Charcoal Chrome)
+       ========================================================================= */
+    .shell { min-height: 100vh; display: flex; flex-direction: column; }
+
+    .topbar {
+      height: 56px;
+      background: var(--chrome-top);
+      border-bottom: 1px solid var(--chrome-border);
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      color: #f2f3f5;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 196px; }
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border: 1px solid #667085;
+      border-radius: 2px;
+      background: #16191d;
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font: 700 12px/1 var(--font-mono);
+      letter-spacing: -0.5px;
+      flex-shrink: 0;
+    }
+    .brand-text b { font-size: 16px; letter-spacing: -0.3px; color: #ffffff; display: block; line-height: 1.1; }
+    .brand-text small { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: #98a2b3; display: block; }
+
+    .top-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .top-rfq { display: flex; align-items: center; gap: 8px; font-size: 11px; color: #98a2b3; }
+    .top-rfq select {
+      background: #16191d;
+      color: #ffffff;
+      border: 1px solid #3c424d;
+      min-width: 230px;
+      padding: 5px 8px;
+      font-size: 11px;
+      font-family: var(--font-mono);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 216px minmax(0, 1fr);
+      flex: 1;
+      min-height: calc(100vh - 56px);
+    }
+
+    aside.sidebar {
+      background: var(--chrome-side);
+      border-right: 1px solid var(--chrome-border);
+      padding: 18px 0;
+      position: sticky;
+      top: 56px;
+      height: calc(100vh - 56px);
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      color: #cbd5e1;
+    }
+    .nav-group-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: #6b7280;
+      padding: 12px 16px 6px;
+    }
+    .nav-group-label:first-child { padding-top: 0; }
+    aside.sidebar nav button {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      background: transparent;
+      border: 0;
+      border-left: 3px solid transparent;
+      border-radius: 0;
+      padding: 9px 14px;
+      color: #b8c0cc;
+      font-size: 12px;
+      font-weight: 500;
+      text-align: left;
+    }
+    aside.sidebar nav button:hover { background: #1e2228; color: #ffffff; }
+    aside.sidebar nav button.active {
+      background: var(--chrome-active-bg);
+      color: #ffffff;
+      border-left-color: #ffffff;
+      font-weight: 600;
+    }
+    .nav-idx {
+      font: 11px/1 var(--font-mono);
+      color: #828b99;
+      min-width: 18px;
+    }
+    aside.sidebar nav button.active .nav-idx { color: #ffffff; }
+    .nav-badge {
+      margin-left: auto;
+      font: 600 10px/1 var(--font-mono);
+      background: #2c313a;
+      color: #f2f3f5;
+      padding: 3px 6px;
+      border-radius: 2px;
+      border: 1px solid #3c424d;
+    }
+    .side-meta {
+      margin-top: auto;
+      border-top: 1px solid var(--chrome-border);
+      padding: 14px 16px 2px;
+      font-size: 11px;
+      color: #828b99;
+      line-height: 1.45;
+    }
+    .side-meta strong { color: #e2e8f0; display: block; margin-bottom: 4px; font-family: var(--font-mono); font-size: 10px; }
+    .side-feedback {
+      display:flex; align-items:center; justify-content:center; width:100%; margin-top:11px;
+      padding:8px 10px; border:1px solid #46505d; border-radius:3px; background:#20252c;
+      color:#f8fafc; font-size:11px; font-weight:600; cursor:pointer; transition:background .15s,border-color .15s;
+    }
+    .side-feedback:hover { background:#2a313b; border-color:#748094; }
+    .demo-preset-card { margin:0 0 14px; }
+    .demo-preset-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:9px; }
+    .demo-preset {
+      display:flex; flex-direction:column; align-items:flex-start; gap:5px; width:100%; min-height:86px;
+      padding:11px 12px; border:1px solid var(--line); border-radius:3px; background:var(--surface-alt);
+      text-align:left; color:var(--ink); cursor:pointer;
+    }
+    .demo-preset:hover { border-color:var(--line-strong); background:#fff; }
+    .demo-preset b { font-size:12px; font-weight:700; }
+    .demo-preset span { color:var(--muted); font-size:11px; line-height:1.4; }
+    .demo-preset small { color:var(--subtle); font:10px var(--font-mono); }
+
+    /* =========================================================================
+       ACTIVE CONFIGURATION CONTEXT BAND
+       ========================================================================= */
+    main { min-width: 0; display: flex; flex-direction: column; }
+    .context-band {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .ctx-left small {
+      display: block;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--subtle);
+    }
+    .ctx-left .ctx-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 1px;
+    }
+    .ctx-metrics { display: flex; align-items: center; flex-wrap: wrap; }
+    .ctx-metric {
+      padding: 0 16px;
+      border-left: 1px solid var(--line);
+      min-width: 96px;
+    }
+    .ctx-metric:first-child { border-left: 0; padding-left: 0; }
+    .ctx-metric b {
+      display: block;
+      font: 700 15px/1.15 var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+    }
+    .ctx-metric small {
+      display: block;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      color: var(--subtle);
+      margin-top: 2px;
+    }
+
+    /* =========================================================================
+       PAGE CONTENT & CARDS
+       ========================================================================= */
+    .page {
+      padding: 20px clamp(22px, 2vw, 36px) 40px;
+      max-width: none;
+      width: 100%;
+      min-width: 0;
+    }
+    .page-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .eyebrow {
+      font: 600 10px/1 var(--font-mono);
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--subtle);
+      margin-bottom: 5px;
+    }
+    .page-header h1 {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.4px;
+      color: var(--ink);
+    }
+    .page-header p {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 3px;
+      max-width: 780px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+    .card-head {
+      margin: -14px -16px 12px;
+      padding: 9px 14px;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .card-head h2 {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--ink);
+    }
+    .sec-no {
+      font: 700 11px var(--font-mono);
+      color: var(--subtle);
+      margin-right: 6px;
+    }
+
+    /* Grids */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .split-brief { display: grid; grid-template-columns: minmax(0, 1fr) 310px; gap: 14px; align-items: start; }
+    .split-search { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 16px; align-items: start; }
+    .split-review { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.95fr); gap: 14px; align-items: start; }
+
+    .field { display: flex; flex-direction: column; gap: 4px; font-size: 11px; font-weight: 600; color: var(--ink-2); }
+    .field-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .between { justify-content: space-between; }
+
+    .notice {
+      background: var(--surface-alt);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--ink);
+      padding: 8px 11px;
+      font-size: 11px;
+      color: var(--muted);
+      margin: 10px 0 0;
+    }
+
+    /* Status indicators & monochrome badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font: 600 10px/1 var(--font-mono);
+      padding: 3px 6px;
+      border: 1px solid var(--line-strong);
+      border-radius: 2px;
+      background: var(--surface-alt);
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .badge.solid { background: var(--ink); color: #ffffff; border-color: var(--ink); }
+    .badge.pass { border-left: 3px solid var(--st-pass); color: var(--st-pass); background: var(--st-pass-bg); border-color: #bbf7d0; border-left-color: var(--st-pass); }
+    .badge.warn { border-left: 3px solid var(--st-warn); color: var(--st-warn); background: var(--st-warn-bg); border-color: #fde68a; border-left-color: var(--st-warn); }
+    .badge.err  { border-left: 3px solid var(--st-err);  color: var(--st-err);  background: var(--st-err-bg);  border-color: #fecaca; border-left-color: var(--st-err); }
+    .dot { width: 6px; height: 6px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+    .dot.pass { background: var(--st-pass); }
+    .dot.warn { background: var(--st-warn); }
+    .dot.err  { background: var(--st-err); }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 2px; background: var(--surface); }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; text-align: left; }
+    th {
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--line);
+      padding: 8px 9px;
+      font: 700 10px/1.2 var(--font-mono);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    td {
+      padding: 8px 9px;
+      border-bottom: 1px solid #e4e7ec;
+      vertical-align: middle;
+    }
+    tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover { background: #f9fafb; }
+    .cell-sub { display: block; font-size: 11px; color: var(--subtle); margin-top: 2px; }
+    .sku-link {
+      background: none;
+      border: 0;
+      padding: 0;
+      font: 700 12px var(--font-mono);
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .sku-link:hover { background: none; color: var(--muted); }
+
+    /* Summary rows */
+    .sum-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 7px 0;
+      border-bottom: 1px solid #eaecf0;
+      font-size: 12px;
+    }
+    .sum-row:last-child { border-bottom: 0; }
+    .sum-row span { color: var(--muted); }
+    .sum-row b { font-weight: 600; text-align: right; }
+
+    /* KPI box */
+    .kpi-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 3px;
+      padding: 12px 14px;
+    }
+    .kpi-box b {
+      display: block;
+      font: 700 22px/1.1 var(--font-mono);
+      color: var(--ink);
+    }
+    .kpi-box small {
+      display: block;
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--subtle);
+      margin-top: 4px;
+    }
+
+    /* =========================================================================
+       2D RACK ELEVATION (Industrial CAD Aesthetic)
+       ========================================================================= */
+    .rack-stage {
+      background: var(--surface-alt);
+      border: 1px solid var(--line);
+      border-radius: 2px;
+      padding: 18px 14px;
+      background-image: linear-gradient(#e4e7ec 1px, transparent 1px), linear-gradient(90deg, #e4e7ec 1px, transparent 1px);
+      background-size: 20px 20px;
+      display: flex;
+      justify-content: center;
+      overflow-x: auto;
+    }
+    .rack-stage-large { min-height: 770px; align-items: center; }
+    .rack-chassis { display:flex; align-items:stretch; gap:9px; min-width:max-content; }
+    .rack-chassis-large { gap:10px; }
+    .rack-ruler { display:flex; flex-direction:column; justify-content:space-between; font:600 9px/1 var(--font-mono); color:var(--subtle); padding:30px 0 8px; text-align:right; min-width:30px; }
+    .rack-ruler-large { min-height:720px; }
+    .rack-cab { width:310px; height:504px; background:#16191d; border:3px solid #111317; border-radius:2px; padding:14px 26px; position:relative; }
+    .rack-cab-large { width:390px; height:720px; padding:38px 38px 18px; border-width:4px; }
+    .rack-cab.cabinet-selected { outline:3px solid #0f766e; outline-offset:3px; }
+    .rack-cab-header { position:absolute; left:12px; right:12px; top:9px; display:flex; justify-content:space-between; gap:8px; color:#e5e7eb; font:600 9px var(--font-mono); letter-spacing:.3px; pointer-events:none; }
+    .rack-cab-header small { color:#9ca3af; font-weight:400; }
+    .rack-inner { position:relative; width:100%; height:100%; background:#0f1114; border:1px solid #3c424d; overflow:hidden; }
+    .rack-inner-large { display:grid; grid-template-columns:1fr; gap:1px; background-color:#0b0d10; background-image:repeating-linear-gradient(to bottom, transparent 0, transparent calc(100% / var(--rack-u,42) - 1px), rgba(255,255,255,.10) calc(100% / var(--rack-u,42) - 1px), rgba(255,255,255,.10) calc(100% / var(--rack-u,42))); }
+    .rack-block { min-width:0; border:1px solid #697586; background:#262b33; color:#fff; border-radius:1px; padding:2px 7px; display:flex; align-items:center; gap:8px; cursor:pointer; text-align:left; overflow:hidden; }
+    .rack-block.selected { outline:2px solid #fff; outline-offset:-2px; background:#101820; z-index:2; }
+    .rack-block-icon { flex:0 0 30px; min-width:30px; height:14px; display:grid; place-items:center; border:1px solid #697586; background:#151a20; color:#d1d5db; font:700 8px var(--font-mono); }
+    .rack-block-label { min-width:0; display:flex; flex-direction:column; line-height:1.1; overflow:hidden; }
+    .rack-block-label b { font:700 10px var(--font-mono); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .rack-block.rack-1u .rack-block-label small { display:none; }
+    .rack-block.rack-1u .rack-remove { width:15px; height:15px; }
+    .rack-block-label small { color:#aeb7c4; font-size:9px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-top:2px; }
+    .rack-block-actions { margin-left:auto; display:flex; align-items:center; }
+    .rack-remove { width:19px; height:19px; display:grid; place-items:center; border:1px solid #667085; color:#fff; background:#1b2027; font:700 13px/1 Arial; cursor:pointer; }
+    .rack-remove:hover { background:#991b1b; }
+    .rack-block.rack-ups, .rack-block.rack-battery-module { border-left:4px solid #64748b; }
+    .rack-block.rack-server, .rack-block.rack-network-switch { border-left:4px solid #0f766e; }
+    .rack-block.rack-ats, .rack-block.rack-cable-management { border-left:4px solid #a16207; }
+    .pdu-rail { position:absolute; top:38px; bottom:18px; width:22px; background:#2f3540; border:1px solid #8993a2; cursor:pointer; display:flex; flex-direction:column; align-items:center; justify-content:space-between; padding:5px 2px; color:#fff; z-index:4; }
+    .pdu-rail.left { left:7px; } .pdu-rail.right { right:7px; }
+    .pdu-rail.selected { outline:2px solid #0f766e; outline-offset:1px; background:#111827; }
+    .pdu-rail-label { writing-mode:vertical-rl; transform:rotate(180deg); font:700 8px var(--font-mono); white-space:nowrap; max-height:78px; overflow:hidden; }
+    .pdu-rail-outlets { display:flex; flex-direction:column; gap:7px; }
+    .pdu-rail-outlets i { width:8px; height:5px; background:#cbd5e1; border-radius:1px; display:block; }
+    .pdu-rail-remove { border:1px solid #94a3b8; background:#1f2937; width:15px; height:15px; display:grid; place-items:center; font:700 11px Arial; }
+    .rack-side-marker { position:absolute; right:-55px; width:50px; height:29px; border:1px solid #64748b; background:#29313b; color:#fff; display:flex; align-items:center; gap:3px; padding:2px; cursor:pointer; z-index:5; }
+    .rack-side-marker b { font:700 8px var(--font-mono); }
+    .rack-side-marker small { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font:8px var(--font-mono); }
+    .rack-side-marker span { margin-left:auto; font:700 11px Arial; }
+    .rack-rear-panel { width:38px; height:720px; background:repeating-linear-gradient(to bottom,#475569 0,#475569 8px,#334155 8px,#334155 14px); border:2px solid #1f2937; color:#fff; display:flex; flex-direction:column; justify-content:space-between; align-items:center; padding:8px 2px; cursor:pointer; writing-mode:vertical-rl; font:700 9px var(--font-mono); }
+    .rack-rear-panel.selected { outline:3px solid #0f766e; outline-offset:2px; }
+    .rack-rear-panel small { color:#e2e8f0; font:8px var(--font-mono); }
+    .rack-rear-panel span { border:1px solid #cbd5e1; padding:2px; }
+    .rack-empty { grid-row:1 / span var(--rack-u,42); display:grid; place-items:center; color:#98a2b3; font:11px var(--font-mono); text-align:center; padding:20px; }
+    .rack-legend { display:flex; flex-wrap:wrap; gap:14px; margin-top:10px; font-size:10px; color:var(--muted); }
+    .rack-legend span { display:flex; align-items:center; gap:5px; }
+    .legend-swatch { width:10px; height:10px; display:inline-block; border:1px solid #64748b; background:#64748b; }
+    .legend-swatch.compute { background:#0f766e; border-color:#0f766e; } .legend-swatch.pdu { background:#334155; } .legend-swatch.accessory { background:#a16207; border-color:#a16207; }
+    .rack-overflow { border-left-color:#991b1b; color:#991b1b; background:#fef2f2; }
+    .rack-review-layout { display:grid; grid-template-columns:minmax(0,1.12fr) minmax(340px,.88fr); gap:14px; align-items:start; }
+    .rack-visual-card { min-width:0; }
+    .rack-detail-column { display:grid; gap:14px; }
+    .selected-part-title { margin:0 0 8px; }
+    .selected-part-title .mono { font-size:18px; font-weight:700; }
+    .selected-part-title p { color:var(--subtle); font-size:12px; margin-top:3px; }
+    .selected-row { background:#eef2f6 !important; }
+    .setting-check { padding:7px 9px; border:1px solid var(--line); border-radius:2px; font-size:12px; cursor:pointer; }
+    .setting-toggle { border:1px solid var(--line); padding:9px; border-radius:2px; display:flex; justify-content:space-between; align-items:center; gap:8px; }
+    .table-pagination { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:9px 12px; border-top:1px solid var(--line); font-size:11px; }
+
+    /* =========================================================================
+       EXTENSION SETTINGS TOGGLES
+       ========================================================================= */
+    .toggle {
+      width: 34px;
+      height: 18px;
+      background: #d0d5dd;
+      border: 1px solid #98a2b3;
+      border-radius: 2px;
+      position: relative;
+      cursor: pointer;
+      flex-shrink: 0;
+      padding: 0;
+    }
+    .toggle.on { background: var(--ink); border-color: var(--ink); }
+    .toggle::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 12px;
+      height: 12px;
+      background: #ffffff;
+      border-radius: 1px;
+      transition: transform 0.12s ease;
+    }
+    .toggle.on::after { transform: translateX(16px); }
+
+    .mod-row {
+      display: grid;
+      grid-template-columns: auto 24px 1fr auto auto auto;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      border-radius: 2px;
+    }
+    .mod-icon {
+      width: 24px;
+      height: 24px;
+      background: var(--surface-alt);
+      border: 1px solid var(--line-strong);
+      border-radius: 2px;
+      display: grid;
+      place-items: center;
+      font: 700 11px var(--font-mono);
+    }
+
+    /* Segmented button group */
+    .seg-group { display: inline-flex; border: 1px solid var(--line-strong); border-radius: 2px; overflow: hidden; }
+    .seg-group button {
+      border: 0;
+      border-right: 1px solid var(--line);
+      border-radius: 0;
+      padding: 4px 8px;
+      font-size: 11px;
+      background: var(--surface);
+      color: var(--muted);
+    }
+    .seg-group button:last-child { border-right: 0; }
+    .seg-group button.active { background: var(--ink); color: #ffffff; }
+
+    /* =========================================================================
+       MODAL & DETAILS DRAWER
+       ========================================================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 17, 20, 0.55);
+      z-index: 130;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-box {
+      background: var(--surface);
+      border: 1px solid var(--line-strong);
+      border-radius: 3px;
+      width: 100%;
+      max-width: 620px;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 17, 20, 0.45);
+      z-index: 130;
+      display: flex;
+      justify-content: flex-end;
+    }
+    .drawer-panel {
+      width: min(460px, 100vw);
+      height: 100vh;
+      background: var(--surface);
+      border-left: 1px solid var(--line-strong);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      padding: 18px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--ink);
+      color: #ffffff;
+      padding: 8px 14px;
+      border-radius: 2px;
+      font: 600 11px var(--font-mono);
+      z-index: 200;
+    }
+
+    /* Responsive */
+    @media (max-width: 1120px) {
+      .split-brief, .split-search, .split-review, .rack-review-layout { grid-template-columns: 1fr; }
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 820px) {
+      .layout { grid-template-columns: 1fr; }
+      aside.sidebar { position: static; height: auto; }
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+      .topbar { height: auto; padding: 10px 14px; flex-wrap: wrap; }
+      .page { padding: 14px; }
+      .rack-stage-large { justify-content:flex-start; }
+      .rack-cab-large { width:340px; height:660px; }
+      .rack-ruler-large { min-height:660px; }
+      .rack-rear-panel { height:660px; }
+    }
+  
+    /* V0.7 interaction and detail improvements */
+    .ctx-open-review { display:block; flex:1; min-width:280px; border:0; background:transparent; padding:0; text-align:left; white-space:normal; cursor:pointer; }
+    .ctx-open-review:hover { background:transparent; border-color:transparent; }
+    .ctx-open-review:focus-visible { outline:2px solid var(--st-pass); outline-offset:4px; }
+    .ctx-open-review .ctx-name { display:block; }
+    .analysis-models { border:1px solid var(--line); background:var(--surface); }
+    .analysis-model-summary { display:flex; justify-content:space-between; align-items:center; gap:14px; padding:11px 14px; border-bottom:1px solid var(--line); background:var(--surface-alt); }
+    .analysis-model-summary small { display:block; color:var(--subtle); font-size:9px; font-weight:700; letter-spacing:1px; text-transform:uppercase; }
+    .analysis-model-summary b { display:block; margin-top:2px; font-size:12px; }
+    .analysis-model-kpis { display:flex; gap:18px; flex-wrap:wrap; }
+    .analysis-model-kpis span { display:block; color:var(--subtle); font-size:9px; text-transform:uppercase; letter-spacing:.6px; }
+    .analysis-model-kpis strong { display:block; font:700 13px var(--font-mono); color:var(--ink); }
+    .analysis-tabs { display:flex; gap:0; border-bottom:1px solid var(--line); background:#fff; overflow-x:auto; }
+    .analysis-tab { border:0; border-right:1px solid var(--line); border-bottom:2px solid transparent; border-radius:0; padding:11px 14px; background:#fff; color:var(--muted); font-size:11px; font-weight:700; }
+    .analysis-tab:hover { background:var(--surface-alt); }
+    .analysis-tab.active { color:var(--ink); border-bottom-color:#0f766e; background:#f7fbfa; }
+    .analysis-panels { padding:14px; background:var(--canvas); }
+    .analysis-panel { animation:analysisFade .16s ease-out; }
+    @keyframes analysisFade { from {opacity:0;transform:translateY(3px)} to {opacity:1;transform:translateY(0)} }
+    .analysis-models input[type=range] { background:#d0d5dd; }
+    .analysis-models input[type=range]::-webkit-slider-thumb { background:#111317; border:1px solid #fff; box-shadow:0 0 0 1px #667085; }
+    .analysis-models input[type=range]::-moz-range-thumb { background:#111317; border:1px solid #fff; box-shadow:0 0 0 1px #667085; }
+    .analysis-models select { background-color:#fff; color:var(--ink); border:1px solid var(--line-strong); }
+    .analysis-models .matrix-cell { min-width:0; padding:4px; }
+    .analysis-models .matrix-cell:hover { filter:brightness(.96); transform:translateY(-1px); }
+    .drawer-panel { overflow:hidden; }
+    .detail-head { flex:0 0 auto; padding:0 0 12px; border-bottom:1px solid var(--line); background:var(--surface); }
+    .detail-scroll { min-height:0; flex:1 1 auto; overflow-y:auto; overscroll-behavior:contain; scrollbar-gutter:stable; padding:12px 2px 18px 0; }
+    .detail-footer { flex:0 0 auto; padding-top:12px; border-top:1px solid var(--line); background:var(--surface); }
+    .detail-snapshot { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:7px; margin-top:12px; }
+    .detail-snapshot > div { border:1px solid var(--line); background:var(--surface-alt); padding:8px; min-width:0; }
+    .detail-snapshot small { display:block; color:var(--subtle); font-size:9px; letter-spacing:.5px; text-transform:uppercase; }
+    .detail-snapshot b { display:block; margin-top:3px; font:700 12px var(--font-mono); overflow-wrap:anywhere; }
+    .detail-group { border:1px solid var(--line); background:#fff; margin-bottom:9px; }
+    .detail-group summary { cursor:pointer; padding:10px 11px; font-size:11px; font-weight:700; color:var(--ink); background:var(--surface-alt); list-style:none; display:flex; align-items:center; justify-content:space-between; }
+    .detail-group summary::-webkit-details-marker { display:none; }
+    .detail-group summary:after { content:'+'; font:700 15px var(--font-mono); color:var(--subtle); }
+    .detail-group[open] summary:after { content:'−'; }
+    .detail-group-body { padding:2px 11px 9px; }
+    .detail-field-row { display:grid; grid-template-columns:minmax(120px,.8fr) minmax(0,1.2fr); gap:12px; padding:7px 0; border-bottom:1px solid #edf0f2; font-size:11px; }
+    .detail-field-row:last-child { border-bottom:0; }
+    .detail-field-row span { color:var(--muted); }
+    .detail-field-row b { text-align:right; font-weight:600; overflow-wrap:anywhere; }
+    .detail-field-row a { color:#0f766e; text-decoration:underline; overflow-wrap:anywhere; }
+    .detail-links { display:flex; flex-wrap:wrap; gap:7px; margin-top:9px; }
+    .bom-qty-control { display:flex; align-items:center; gap:3px; min-width:112px; }
+    .bom-qty-control button { width:24px; height:26px; padding:0; display:grid; place-items:center; }
+    .bom-qty-control input { width:48px; height:26px; padding:3px; text-align:center; font:700 11px var(--font-mono); }
+    .print-root { display:none; }
+    .print-report { color:#111317; font:11px/1.45 Arial,sans-serif; padding:4px; }
+    .print-brand { display:flex; justify-content:space-between; align-items:flex-end; border-bottom:2px solid #111317; padding-bottom:10px; margin-bottom:16px; }
+    .print-brand b { font-size:22px; letter-spacing:-.5px; }
+    .print-brand span { color:#475467; font-size:10px; text-transform:uppercase; letter-spacing:1px; }
+    .print-report h1 { font-size:20px; margin:0 0 4px; }
+    .print-report h2 { font-size:12px; text-transform:uppercase; letter-spacing:.6px; margin:18px 0 7px; border-bottom:1px solid #98a2b3; padding-bottom:5px; }
+    .print-meta { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:12px 0; }
+    .print-meta div { border:1px solid #d0d5dd; padding:7px; }
+    .print-meta small { display:block; color:#667085; font-size:8px; text-transform:uppercase; }
+    .print-meta b { display:block; margin-top:2px; }
+    .print-report table { width:100%; border-collapse:collapse; }
+    .print-report th,.print-report td { border:1px solid #d0d5dd; padding:7px; text-align:left; vertical-align:top; }
+    .print-report th { background:#f2f3f5; font-size:9px; text-transform:uppercase; }
+    .print-report .print-total { text-align:right; font-weight:700; margin-top:10px; }
+    .print-report .print-note { margin-top:14px; color:#475467; font-size:9px; }
+    @media print {
+      @page { size:letter; margin:14mm; }
+      html,body { background:#fff !important; }
+      .shell,.drawer-backdrop,.modal-backdrop,.toast { display:none !important; }
+      #printRoot { display:block !important; position:absolute; inset:0; width:100%; background:#fff; }
+      .print-report { display:block !important; }
+      * { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+    }
+    @media (max-width:820px) {
+      .analysis-model-summary { align-items:flex-start; flex-direction:column; }
+      .analysis-tab { padding:10px 11px; }
+      .detail-snapshot { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    }
+
+
+
+    /* V0.8: preserve V0.6 application typography and widen the working canvas. */
+    .page { max-width:none; width:100%; padding:20px clamp(22px,2vw,36px) 40px; }
+    .review-actions { gap:8px; }
+    .ri-action-button { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:34px; padding:7px 11px; font-size:12px; }
+    .ri-action-button svg { width:14px; height:14px; flex:0 0 14px; fill:none; stroke:currentColor; stroke-width:1.55; stroke-linecap:round; stroke-linejoin:round; }
+    .ri-action-button.primary svg { color:#fff; }
+
+    /* Category-aware advanced search filters. */
+    .search-filter-card { min-width:0; }
+    .search-basic-fields { display:grid; gap:10px; }
+    .search-rfq-toggle { font-size:12px; cursor:pointer; }
+    .advanced-filter-toggle { width:100%; display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:13px; padding:9px 10px; border:1px solid var(--line); background:var(--surface-alt); color:var(--ink); text-align:left; font-size:12px; }
+    .advanced-filter-toggle:hover { background:#eef1f4; border-color:var(--line-strong); }
+    .advanced-filter-toggle span { display:flex; align-items:center; gap:8px; }
+    .advanced-filter-toggle span b { min-width:18px; padding:2px 5px; border:1px solid #a7d9ce; background:#e9f7f3; color:#126653; border-radius:2px; font:700 10px var(--font-mono); text-align:center; }
+    .advanced-filter-toggle svg { width:15px; height:15px; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; }
+    .advanced-filter-toggle .advanced-chevron { transition:transform .12s ease; }
+    .advanced-filter-toggle .advanced-chevron.open { transform:rotate(180deg); }
+    .advanced-filter-panel { border:1px solid var(--line); border-top:0; padding:11px; background:#fbfcfd; }
+    .advanced-filter-panel-head { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px; color:var(--muted); font:700 10px var(--font-mono); letter-spacing:.5px; text-transform:uppercase; }
+    .advanced-filter-group + .advanced-filter-group { border-top:1px solid var(--line); margin-top:12px; padding-top:11px; }
+    .advanced-filter-group h3 { margin:0 0 9px; color:var(--ink-2); font-size:10px; font-weight:700; letter-spacing:.7px; text-transform:uppercase; }
+    .advanced-filter-grid { display:grid; grid-template-columns:minmax(0,1fr); gap:9px; }
+    .advanced-filter-grid .field { min-width:0; font-size:11px; }
+    .advanced-filter-grid input,.advanced-filter-grid select { min-width:0; font-size:12px; }
+    .advanced-filter-grid .field:has(input[type=text]) { grid-column:1; }
+
+    /* Full product detail: readable hierarchy without changing the V0.6 app scale. */
+    .detail-group summary { font-size:12px; }
+    .detail-field-row { font-size:12px; }
+    .detail-snapshot small { font-size:10px; }
+    .detail-snapshot b { font-size:13px; }
+
+    /* Analysis models: dark engineering instrument panel inside the light application shell. */
+    .analysis-models { border:1px solid #303b44; background:#0e151a; color:#e7edf1; border-radius:3px; overflow:hidden; }
+    .analysis-model-summary { display:flex; justify-content:space-between; align-items:center; gap:16px; padding:14px 18px; border-bottom:1px solid #303b44; background:#121b21; }
+    .analysis-model-summary small { display:block; color:#82939e; font-size:10px; font-weight:700; letter-spacing:1px; text-transform:uppercase; }
+    .analysis-model-summary b { display:block; margin-top:3px; color:#f2f6f8; font-size:13px; }
+    .analysis-model-kpis { display:flex; gap:22px; flex-wrap:wrap; }
+    .analysis-model-kpis span { display:block; color:#82939e; font-size:9px; text-transform:uppercase; letter-spacing:.7px; }
+    .analysis-model-kpis strong { display:block; font:700 13px var(--font-mono); color:#e8f0f4; }
+    .analysis-tabs { display:flex; gap:0; border-bottom:1px solid #303b44; background:#10181e; overflow-x:auto; }
+    .analysis-tab { flex:0 0 auto; border:0; border-right:1px solid #27343d; border-bottom:2px solid transparent; border-radius:0; padding:12px 16px; background:transparent; color:#91a1ab; font-size:12px; font-weight:600; }
+    .analysis-tab:hover { background:#18242c; color:#edf4f7; border-color:#3b4b56; }
+    .analysis-tab.active { color:#f5f8fa; border-bottom-color:#42c4a0; background:#17252b; }
+    .analysis-panels { padding:20px; background:#0b1217; }
+    .analysis-panel { color:#e7edf1; animation:analysisFade .16s ease-out; }
+    .analysis-panel h2 { color:#f1f5f7 !important; font-size:22px; font-weight:700; letter-spacing:-.35px; }
+    .analysis-panel > div > p,.analysis-panel p { color:#a6b4bd !important; font-size:13px; }
+    .analysis-models .bg-surface { background:#151f26 !important; }
+    .analysis-models .bg-bg { background:#0d151b !important; }
+    .analysis-models .bg-surfaceAlt { background:#1a252d !important; }
+    .analysis-models [class~="border-border"],.analysis-models [class~="border-borderLight"] { border-color:#34434d !important; }
+    .analysis-models [class~="text-textPrimary"] { color:#e8eff3 !important; }
+    .analysis-models [class~="text-textSecondary"] { color:#a9b7c0 !important; }
+    .analysis-models [class~="text-textMuted"] { color:#81929d !important; }
+    .analysis-models [class~="text-emerald-700"] { color:#54d3ad !important; }
+    .analysis-models [class~="text-amber-700"] { color:#f2bd58 !important; }
+    .analysis-models [class~="text-red-700"] { color:#ff8290 !important; }
+    .analysis-models [class~="text-blue-700"] { color:#8bbcff !important; }
+    .analysis-models [class~="text-purple-700"] { color:#c3a5ff !important; }
+    .analysis-models [class~="text-blue-500"] { color:#8bbcff !important; }
+    .analysis-models .text-xs { font-size:12px !important; }
+    .analysis-models [class~="text-[10px]"] { font-size:11px !important; }
+    .analysis-models [class~="text-[9px]"] { font-size:10px !important; }
+    .analysis-models [class~="text-[11px]"] { font-size:11px !important; }
+    .analysis-models .analysis-panel > .bg-surface,
+    .analysis-models .analysis-panel .bg-surface { border:1px solid #34434d !important; border-radius:3px !important; }
+    .analysis-models label { color:#b4c1c9 !important; font-size:12px !important; }
+    .analysis-models input:not([type=range]),.analysis-models select { background:#0d151b !important; color:#eaf0f3 !important; border:1px solid #40505b !important; border-radius:2px !important; font-size:12px !important; }
+    .analysis-models input[type=range] { background:#34434d !important; }
+    .analysis-models input[type=range]::-webkit-slider-thumb { background:#dce7ec !important; border:1px solid #0d151b !important; box-shadow:0 0 0 1px #70818b !important; }
+    .analysis-models input[type=range]::-moz-range-thumb { background:#dce7ec !important; border:1px solid #0d151b !important; box-shadow:0 0 0 1px #70818b !important; }
+    .analysis-models button:not(.matrix-cell) { background:#1a252d; color:#dce6eb; border:1px solid #40505b; }
+    .analysis-models button:not(.matrix-cell):hover { background:#24333d; border-color:#6a7e8b; color:#fff; }
+    .analysis-models .seg-btn.active,.analysis-models .arch-toggle.active { background:#1d3937 !important; color:#bdf5e4 !important; border-color:#3f9f88 !important; }
+    .analysis-models .seg-btn,.analysis-models .arch-toggle { border-radius:2px !important; }
+    .analysis-models .analysis-panel .border-t,.analysis-models .analysis-panel .border-l { border-color:#34434d !important; }
+    .analysis-models .analysis-panel .bg-bg.border { border-color:#34434d !important; }
+    .analysis-models .analysis-panel .text-emerald-700 { color:#54d3ad !important; }
+    .analysis-models .analysis-panel .text-amber-700 { color:#f2bd58 !important; }
+    .analysis-models .analysis-panel .text-red-700 { color:#ff8290 !important; }
+    .analysis-models .analysis-panel .text-purple-700 { color:#c3a5ff !important; }
+    .analysis-models .relative { position:relative; }
+    .analysis-models .w-full { width:100%; }
+    .analysis-models [class~="h-[300px]"],.analysis-models [class~="h-[340px]"] { height:340px; }
+    .analysis-models canvas { display:block; width:100% !important; height:100% !important; }
+    .analysis-models .matrix-cell { min-width:0; padding:5px; border:1px solid #34434d !important; border-radius:2px !important; height:52px !important; color:#edf4f7 !important; }
+    .analysis-models .matrix-cell:hover { filter:brightness(1.12); transform:translateY(-1px); }
+    .analysis-models .matrix-cell.tier-abundant { background:#145d50 !important; border-color:#2a9a80 !important; color:#e5fff7 !important; }
+    .analysis-models .matrix-cell.tier-limited { background:#684916 !important; border-color:#a67a2a !important; color:#fff2d2 !important; }
+    .analysis-models .matrix-cell.tier-rare { background:#54272d !important; border-color:#91404a !important; color:#ffe6e9 !important; }
+    .analysis-models .matrix-cell.tier-empty { background:#172128 !important; border-color:#2d3b44 !important; color:#82939e !important; }
+    .analysis-models .matrix-cell.active-cell { outline:2px solid #e8f0f4 !important; outline-offset:-2px; }
+    .analysis-models .pulse-dot { box-shadow:0 0 0 4px rgba(69,199,167,.12); }
+    .analysis-models .analysis-panel .rounded { border-radius:3px !important; }
+    .analysis-models .analysis-panel .text-center { text-align:center; }
+
+    @media (min-width:1500px) {
+      .page { padding-left:30px; padding-right:30px; }
+      .rack-review-layout { grid-template-columns:minmax(0,1.18fr) minmax(440px,.82fr); gap:18px; }
+    }
+    @media (max-width:1100px) {
+      .split-search { grid-template-columns:260px minmax(0,1fr); }
+      .rack-review-layout { grid-template-columns:minmax(0,1fr); }
+    }
+    @media (max-width:820px) {
+      .split-search { grid-template-columns:minmax(0,1fr); }
+      .advanced-filter-grid { grid-template-columns:minmax(0,1fr); }
+      .analysis-model-summary { align-items:flex-start; flex-direction:column; }
+      .analysis-panels { padding:12px; }
+      .analysis-model-kpis { gap:14px; }
+      .review-actions { width:100%; }
+      .review-actions button { flex:1 1 auto; }
+    }
+
+  
+
+    /* Analysis template layout utilities are scoped locally so the models remain usable if CDN utility CSS is unavailable. */
+    .analysis-models .flex { display:flex; }
+    .analysis-models .inline-flex { display:inline-flex; }
+    .analysis-models .block { display:block; }
+    .analysis-models .inline-block { display:inline-block; }
+    .analysis-models .grid { display:grid; }
+    .analysis-models [class~="grid-cols-1"] { grid-template-columns:repeat(1,minmax(0,1fr)); }
+    .analysis-models [class~="grid-cols-2"] { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .analysis-models [class~="grid-cols-3"] { grid-template-columns:repeat(3,minmax(0,1fr)); }
+    .analysis-models [class~="grid-cols-4"] { grid-template-columns:repeat(4,minmax(0,1fr)); }
+    .analysis-models [class~="grid-cols-9"] { grid-template-columns:repeat(9,minmax(0,1fr)); }
+    .analysis-models .flex-col { flex-direction:column; }
+    .analysis-models .flex-wrap { flex-wrap:wrap; }
+    .analysis-models .items-center { align-items:center; }
+    .analysis-models .items-end { align-items:flex-end; }
+    .analysis-models .justify-between { justify-content:space-between; }
+    .analysis-models [class~="gap-1.5"] { gap:.375rem; }
+    .analysis-models [class~="gap-2"] { gap:.5rem; }
+    .analysis-models [class~="gap-3"] { gap:.75rem; }
+    .analysis-models [class~="gap-4"] { gap:1rem; }
+    .analysis-models [class~="gap-5"] { gap:1.25rem; }
+    .analysis-models [class~="space-y-2"] > :not([hidden]) ~ :not([hidden]) { margin-top:.5rem; }
+    .analysis-models [class~="space-y-4"] > :not([hidden]) ~ :not([hidden]) { margin-top:1rem; }
+    .analysis-models [class~="space-y-5"] > :not([hidden]) ~ :not([hidden]) { margin-top:1.25rem; }
+    .analysis-models [class~="p-1"] { padding:.25rem; }
+    .analysis-models [class~="p-2.5"] { padding:.625rem; }
+    .analysis-models [class~="p-4"] { padding:1rem; }
+    .analysis-models [class~="px-2.5"] { padding-left:.625rem; padding-right:.625rem; }
+    .analysis-models [class~="px-3"] { padding-left:.75rem; padding-right:.75rem; }
+    .analysis-models [class~="py-1"] { padding-top:.25rem; padding-bottom:.25rem; }
+    .analysis-models [class~="py-1.5"] { padding-top:.375rem; padding-bottom:.375rem; }
+    .analysis-models [class~="py-2"] { padding-top:.5rem; padding-bottom:.5rem; }
+    .analysis-models [class~="pb-1"] { padding-bottom:.25rem; }
+    .analysis-models [class~="mb-1.5"] { margin-bottom:.375rem; }
+    .analysis-models [class~="h-12"] { height:3rem; }
+    .analysis-models [class~="text-[9px]"] { font-size:10px !important; }
+    .analysis-models [class~="leading-none"] { line-height:1; }
+    .analysis-models [class~="opacity-75"] { opacity:.75; }
+    .analysis-models [class~="pt-3"] { padding-top:.75rem; }
+    .analysis-models [class~="pt-4"] { padding-top:1rem; }
+    .analysis-models [class~="mt-0.5"] { margin-top:.125rem; }
+    .analysis-models [class~="mt-1"] { margin-top:.25rem; }
+    .analysis-models [class~="mt-1.5"] { margin-top:.375rem; }
+    .analysis-models [class~="mt-2"] { margin-top:.5rem; }
+    .analysis-models [class~="mt-3"] { margin-top:.75rem; }
+    .analysis-models [class~="mt-5"] { margin-top:1.25rem; }
+    .analysis-models [class~="mb-4"] { margin-bottom:1rem; }
+    .analysis-models .relative { position:relative; }
+    .analysis-models .w-full { width:100%; }
+    .analysis-models [class~="h-0.5"] { height:.125rem; }
+    .analysis-models [class~="h-2.5"] { height:.625rem; }
+    .analysis-models [class~="h-3"] { height:.75rem; }
+    .analysis-models [class~="w-2.5"] { width:.625rem; }
+    .analysis-models [class~="w-3"] { width:.75rem; }
+    .analysis-models [class~="h-[300px]"] { height:300px; }
+    .analysis-models [class~="min-w-[680px]"] { min-width:680px; }
+    .analysis-models .overflow-x-auto { overflow-x:auto; }
+    .analysis-models .shrink-0 { flex-shrink:0; }
+    .analysis-models .self-start { align-self:flex-start; }
+    .analysis-models .text-center { text-align:center; }
+    .analysis-models .italic { font-style:italic; }
+    .analysis-models .uppercase { text-transform:uppercase; }
+    .analysis-models .font-mono { font-family:var(--font-mono); }
+    .analysis-models .font-medium { font-weight:500; }
+    .analysis-models .font-semibold { font-weight:600; }
+    .analysis-models .leading-relaxed { line-height:1.625; }
+    .analysis-models .leading-tight { line-height:1.25; }
+    .analysis-models .tracking-tight { letter-spacing:-.025em; }
+    .analysis-models .tracking-wider { letter-spacing:.05em; }
+    .analysis-models [class~="tracking-[0.14em]"] { letter-spacing:.14em; }
+    .analysis-models .rounded { border-radius:3px; }
+    .analysis-models .rounded-sm { border-radius:2px; }
+    .analysis-models .rounded-full { border-radius:9999px; }
+    .analysis-models .border { border:1px solid #34434d; }
+    .analysis-models .border-t { border-top:1px solid #34434d; }
+    .analysis-models .border-l { border-left:1px solid #34434d; }
+    .analysis-models .border-dashed { border-style:dashed; }
+    .analysis-models .border-transparent { border-color:transparent; }
+    .analysis-models .transition { transition:all .12s ease; }
+    .analysis-models .bg-white { background:#1a252d !important; }
+    .analysis-models .bg-emerald-400 { background:#45c7a7 !important; }
+    .analysis-models .bg-red-400 { background:#fb7185 !important; }
+    .analysis-models [class~="bg-blue-500/40"] { background:rgba(59,130,246,.25) !important; }
+    .analysis-models [class~="bg-emerald-500/40"] { background:rgba(16,185,129,.25) !important; }
+    .analysis-models [class~="bg-amber-500/40"] { background:rgba(245,158,11,.25) !important; }
+    .analysis-models [class~="bg-red-500/40"] { background:rgba(239,68,68,.25) !important; }
+    .analysis-models [class~="bg-emerald-600/80"] { background:rgba(20,93,80,.9) !important; }
+    .analysis-models [class~="bg-amber-600/70"] { background:rgba(104,73,22,.9) !important; }
+    .analysis-models [class~="bg-red-900/70"] { background:rgba(84,39,45,.9) !important; }
+    .analysis-models [class~="border-blue-400"] { border-color:#6ea8ff !important; }
+    .analysis-models [class~="border-emerald-400"] { border-color:#45c7a7 !important; }
+    .analysis-models [class~="border-amber-400"] { border-color:#d6a84c !important; }
+    .analysis-models [class~="border-red-400"] { border-color:#fb7185 !important; }
+    .analysis-models [class~="border-amber-400/50"] { border-color:rgba(214,168,76,.5) !important; }
+    .analysis-models [class~="border-emerald-400/50"] { border-color:rgba(69,199,167,.5) !important; }
+    .analysis-models [class~="border-red-500/40"] { border-color:rgba(251,113,133,.4) !important; }
+    .analysis-models [class~="border-blue-400"] { border-color:#6ea8ff !important; }
+    .analysis-models [class~="text-[10px]"] { font-size:11px !important; }
+    .analysis-models [class~="text-[11px]"] { font-size:11px !important; }
+    .analysis-models .text-xs { font-size:12px !important; }
+    .analysis-models .text-sm { font-size:13px !important; }
+    .analysis-models .text-base { font-size:14px !important; }
+    .analysis-models .text-lg { font-size:18px !important; }
+    .analysis-models .text-xl { font-size:22px !important; }
+    @media (min-width:640px) {
+      .analysis-models [class~="sm:flex-row"] { flex-direction:row; }
+      .analysis-models [class~="sm:items-end"] { align-items:flex-end; }
+      .analysis-models [class~="sm:self-auto"] { align-self:auto; }
+      .analysis-models [class~="sm:p-5"] { padding:1.25rem; }
+      .analysis-models [class~="sm:gap-4"] { gap:1rem; }
+      .analysis-models [class~="sm:h-[340px]"] { height:340px; }
+      .analysis-models [class~="sm:text-2xl"] { font-size:24px; }
+      .analysis-models [class~="sm:text-base"] { font-size:14px; }
+    }
+    @media (min-width:768px) {
+      .analysis-models [class~="md:flex-row"] { flex-direction:row; }
+      .analysis-models [class~="md:items-center"] { align-items:center; }
+      .analysis-models [class~="md:grid-cols-2"] { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .analysis-models [class~="md:grid-cols-3"] { grid-template-columns:repeat(3,minmax(0,1fr)); }
+      .analysis-models [class~="md:border-l"] { border-left:1px solid #34434d; }
+      .analysis-models [class~="md:border-t-0"] { border-top:0; }
+      .analysis-models [class~="md:pl-5"] { padding-left:1.25rem; }
+      .analysis-models [class~="md:pt-0"] { padding-top:0; }
+    }
+    @media (min-width:1024px) {
+      .analysis-models [class~="lg:grid-cols-4"] { grid-template-columns:repeat(4,minmax(0,1fr)); }
+    }
+
+
+    /* Targeted V0.6 control sizing: only the requested navigation/settings controls. */
+    button.ri-action-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 34px;
+      min-width: max-content;
+      width: auto;
+      flex: 0 0 auto;
+      padding: 7px 11px;
+      font-size: 12px;
+      line-height: 1.25;
+    }
+    select.ri-select-control {
+      min-height: 34px;
+      padding: 7px 11px;
+      font-size: 12px;
+      line-height: 1.25;
+      flex: 0 0 auto;
+    }
+    .bom-qty-control input[type="number"] {
+      -moz-appearance: textfield;
+      appearance: textfield;
+    }
+    .bom-qty-control input[type="number"]::-webkit-inner-spin-button,
+    .bom-qty-control input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+</style>
+
+  <script>
+    window.tailwind = window.tailwind || {};
+    window.tailwind.config = { corePlugins: { preflight: false }, darkMode: 'class', theme: { extend: { colors: { bg: '#f2f3f5', surface: '#ffffff', surfaceAlt: '#f7f8fa', surfaceHover: '#f7f8fa', border: '#d0d5dd', borderLight: '#98a2b3', textPrimary: '#111317', textSecondary: '#475467', textMuted: '#667085' }, fontFamily: { sans: ['Inter','system-ui','sans-serif'], mono: ['JetBrains Mono','ui-monospace','monospace'] } } } };
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+</head>
+<body>
+<div class="shell">
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">RI</div>
+      <div class="brand-text">
+        <b>RackIndex</b>
+        <small>Application Configurator V0.8</small>
+      </div>
+    </div>
+    <div class="top-actions">
+      <label class="top-rfq">
+        Active RFQ
+        <select id="rfqSelect"></select>
+      </label>
+      <button class="ghost-dark" id="newRfqBtn">+ New RFQ</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar">
+      <nav id="sidebarNav"></nav>
+      <div class="side-meta">
+        <strong>Engineering preview / V0.8</strong>
+        Public demo · No account required<br />
+        Preliminary screening only.
+        <button class="side-feedback" type="button" onclick="openFeedbackForm()">Give Feedback ↗</button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT AREA -->
+    <main>
+      <div class="context-band" id="contextBand"></div>
+      <div class="page" id="pageContent"></div>
+    </main>
+  </div>
+</div>
+
+<div id="printRoot" class="print-root" aria-hidden="true"></div>
+
+<!-- PRODUCT DETAILS DRAWER -->
+<div class="drawer-backdrop hidden" id="detailDrawer" onclick="if(event.target===this)closeDetail()">
+  <div class="drawer-panel" id="detailContent"></div>
+</div>
+
+<!-- JSON CONFIG MODAL -->
+<div class="modal-backdrop hidden" id="jsonModal" onclick="if(event.target===this)closeJsonModal()">
+  <div class="modal-box">
+    <div class="card-head" style="margin:0;padding:10px 14px">
+      <h2><span class="sec-no">CFG</span>Extension JSON Configuration</h2>
+      <button class="sm" onclick="closeJsonModal()">×</button>
+    </div>
+    <div style="padding:14px;overflow-y:auto;background:#111317;color:#e2e8f0;flex:1">
+      <pre class="mono" id="jsonOutput" style="margin:0;font-size:11px;line-height:1.5;white-space:pre-wrap;word-break:break-word"></pre>
+    </div>
+    <div style="padding:10px 14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;background:var(--surface)">
+      <span id="jsonCopyMsg" class="mono" style="font-size:11px;color:var(--st-pass)"></span>
+      <div class="field-row">
+        <button class="primary sm" onclick="copyJsonConfig()">Copy JSON</button>
+        <button class="sm" onclick="closeJsonModal()">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast hidden" id="toast" role="status"></div>
+
+<template id="analysisModelsTemplate">
+<section class="analysis-panel space-y-5" data-analysis-panel="power" id="tab-power">
+<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+<div>
+<h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-textPrimary">Power &amp; Capacity Zone Curve</h2>
+<p class="text-sm text-textSecondary mt-1">Visualize single-feed vs. redundant A/B PDU utilization across NEC 80% continuous load limits.</p>
+</div>
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded border text-xs font-mono shrink-0 self-start sm:self-auto" id="powerStatusBadge">
+            Optimal Zone
+          </div>
+</div>
+<!-- Controls Card -->
+<div class="bg-surface border border-border rounded p-4 sm:p-5">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+<!-- IT Load Slider -->
+<div class="space-y-2">
+<div class="flex items-center justify-between">
+<label class="text-xs font-medium text-textSecondary" for="pwrLoad">IT Load per Rack</label>
+<span class="font-mono text-xs font-semibold text-textPrimary"><span id="pwrLoadVal">12.0</span> kW</span>
+</div>
+<input id="pwrLoad" max="40" min="1" step="0.5" type="range" value="12"/>
+<div class="flex justify-between text-[10px] font-mono text-textMuted">
+<span>1 kW</span>
+<span>20 kW</span>
+<span>40 kW</span>
+</div>
+</div>
+<!-- Voltage / Phase -->
+<div class="space-y-2">
+<label class="block text-xs font-medium text-textSecondary" for="pwrVoltage">Voltage / Phase</label>
+<select class="w-full bg-bg border border-border rounded px-3 py-2 text-xs text-textPrimary focus:border-borderLight focus:outline-none" id="pwrVoltage">
+<option value="120-1">120V 1Φ (Single Phase)</option>
+<option value="208-1">208V 1Φ (Single Phase)</option>
+<option selected="" value="208-3">208V 3Φ (Three Phase)</option>
+<option value="415-3">415V 3Φ (Wye / High-Density)</option>
+</select>
+</div>
+<!-- Breaker Amps -->
+<div class="space-y-2">
+<label class="block text-xs font-medium text-textSecondary" for="pwrAmps">Circuit Breaker Amps</label>
+<select class="w-full bg-bg border border-border rounded px-3 py-2 text-xs text-textPrimary focus:border-borderLight focus:outline-none" id="pwrAmps">
+<option value="20">20A Circuit</option>
+<option value="30">30A Circuit</option>
+<option selected="" value="60">60A Circuit</option>
+</select>
+</div>
+<!-- Architecture -->
+<div class="space-y-2">
+<label class="block text-xs font-medium text-textSecondary" for="pwrArch">Power Architecture</label>
+<select class="w-full bg-bg border border-border rounded px-3 py-2 text-xs text-textPrimary focus:border-borderLight focus:outline-none" id="pwrArch">
+<option value="single">Single Feed (A)</option>
+<option selected="" value="ab">A/B Redundant (2N Failover)</option>
+</select>
+</div>
+</div>
+</div>
+<!-- KPI Strip -->
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+<div class="bg-surface border border-border rounded p-4">
+<div class="text-[11px] text-textMuted uppercase tracking-wider">Rated Capacity (Per Feed)</div>
+<div class="font-mono text-xl sm:text-2xl font-semibold text-textPrimary mt-1.5" id="kpiRatedKw">21.6 kW</div>
+<div class="text-[11px] text-textMuted mt-1">Nameplate max (100%)</div>
+</div>
+<div class="bg-surface border border-border rounded p-4">
+<div class="text-[11px] text-textMuted uppercase tracking-wider">80% Derated Usable</div>
+<div class="font-mono text-xl sm:text-2xl font-semibold text-emerald-700 mt-1.5" id="kpiDeratedKw">17.3 kW</div>
+<div class="text-[11px] text-textMuted mt-1" id="kpiDeratedSub">NEC continuous limit (per feed)</div>
+</div>
+<div class="bg-surface border border-border rounded p-4">
+<div class="text-[11px] text-textMuted uppercase tracking-wider">Active Load %</div>
+<div class="font-mono text-xl sm:text-2xl font-semibold text-textPrimary mt-1.5" id="kpiActivePct">55.5%</div>
+<div class="text-[11px] text-textMuted mt-1" id="kpiActiveSub">Worst-case failover utilization</div>
+</div>
+<div class="bg-surface border border-border rounded p-4">
+<div class="text-[11px] text-textMuted uppercase tracking-wider">Remaining Headroom</div>
+<div class="font-mono text-xl sm:text-2xl font-semibold text-textPrimary mt-1.5" id="kpiHeadroomKw">+5.3 kW</div>
+<div class="text-[11px] text-textMuted mt-1">Before 80% NEC threshold</div>
+</div>
+</div>
+<!-- Chart Card -->
+<div class="bg-surface border border-border rounded p-4 sm:p-5">
+<div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+<div class="text-xs font-medium text-textPrimary" id="powerChartTitle">208V 3Φ · 60A — Circuit Utilization Curve</div>
+<div class="flex flex-wrap items-center gap-4 text-[11px] text-textSecondary">
+<span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-blue-500/40 border border-blue-400"></span>&lt;40% Light / Stranded</span>
+<span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500/40 border border-emerald-400"></span>40–70% Optimal</span>
+<span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-amber-500/40 border border-amber-400"></span>70–80% Derated Limit</span>
+<span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-red-500/40 border border-red-400"></span>&gt;80% Overload</span>
+</div>
+</div>
+<div class="relative w-full h-[300px] sm:h-[340px]">
+<canvas id="powerChart"></canvas>
+</div>
+<div class="text-[11px] text-textMuted italic mt-3 text-center">
+            Hover over the curve to inspect circuit utilization at any rack load. Vertical crosshair tracks your active IT Load per Rack setting.
+          </div>
+<!-- 3-line Vertiv-style Explainer -->
+<div class="mt-5 pt-4 border-t border-border grid grid-cols-1 md:grid-cols-3 gap-4 text-xs leading-relaxed">
+<div>
+<span class="font-semibold text-emerald-700">Optimal Zone (40–70%):</span>
+<span class="text-textSecondary"> Best balance of power efficiency, expansion headroom, and 2N failover safety without stranding paid breaker capacity.</span>
+</div>
+<div>
+<span class="font-semibold text-amber-700">NEC 80% Derated Zone (70–80%):</span>
+<span class="text-textSecondary"> Approaching continuous-duty limit. Little room for server spikes or adding future high-density chassis.</span>
+</div>
+<div>
+<span class="font-semibold text-red-700">Overload Zone (&gt;80%):</span>
+<span class="text-textSecondary"> Exceeds continuous-load safety rating. During an A/B feed loss, the surviving breaker risks nuisance tripping.</span>
+</div>
+</div>
+</div>
+</section>
+<section class="analysis-panel hidden space-y-5" data-analysis-panel="density" id="tab-density">
+<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+<div>
+<h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-textPrimary">Rack Density Market Benchmark</h2>
+<p class="text-sm text-textSecondary mt-1">Compare your rack power target against simulated global data center deployment tiers.</p>
+</div>
+<span class="text-[11px] font-mono text-textMuted px-2.5 py-1 rounded border border-border bg-surface self-start sm:self-auto">
+            Tier Focus: <span class="text-textPrimary" id="densityFocusLabel">All Segments</span>
+</span>
+</div>
+<!-- Controls -->
+<div class="bg-surface border border-border rounded p-4 sm:p-5">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+<div class="space-y-2">
+<div class="flex items-center justify-between">
+<label class="text-xs font-medium text-textSecondary" for="denLoad">IT Load per Rack</label>
+<span class="font-mono text-xs font-semibold text-textPrimary"><span id="denLoadVal">12</span> kW</span>
+</div>
+<input id="denLoad" max="100" min="1" step="1" type="range" value="12"/>
+<div class="flex justify-between text-[10px] font-mono text-textMuted">
+<span>1 kW</span>
+<span>35 kW</span>
+<span>70 kW</span>
+<span>100 kW</span>
+</div>
+</div>
+<div class="space-y-2">
+<label class="block text-xs font-medium text-textSecondary" for="denQty">Rack Quantity</label>
+<input class="w-full bg-bg border border-border rounded px-3 py-2 text-xs font-mono text-textPrimary focus:border-borderLight focus:outline-none" id="denQty" max="500" min="1" type="number" value="10"/>
+</div>
+<div class="space-y-2">
+<label class="block text-xs font-medium text-textSecondary">Industry Segment Highlight</label>
+<div class="flex flex-wrap gap-1.5" id="segmentFilters">
+<button class="seg-btn active px-2.5 py-1.5 rounded text-[11px] font-medium border border-borderLight bg-surfaceAlt text-textPrimary transition" data-seg="all">All</button>
+<button class="seg-btn px-2.5 py-1.5 rounded text-[11px] font-medium border border-border bg-bg text-textSecondary hover:text-textPrimary transition" data-seg="enterprise">Enterprise</button>
+<button class="seg-btn px-2.5 py-1.5 rounded text-[11px] font-medium border border-border bg-bg text-textSecondary hover:text-textPrimary transition" data-seg="colo">Colo</button>
+<button class="seg-btn px-2.5 py-1.5 rounded text-[11px] font-medium border border-border bg-bg text-textSecondary hover:text-textPrimary transition" data-seg="hpc">Cloud/HPC</button>
+<button class="seg-btn px-2.5 py-1.5 rounded text-[11px] font-medium border border-border bg-bg text-textSecondary hover:text-textPrimary transition" data-seg="ai">AI/GPU</button>
+</div>
+</div>
+</div>
+</div>
+<!-- KPI Strip -->
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+<div class="bg-surface border border-border rounded p-4">
+<div class="text-[11px] text-textMuted uppercase tracking-wider">Market Percentile</div>
+<div class="font-mono text-xl sm:text-2xl font-semibold text-emerald-700 mt-1.5" id="denPercentile">64th</div>
+<div class="text-[11px] text-textMuted mt-1" id="denTierLabel">Standard Colo Tier</div>
+</div>
+<div class="bg-surface border border-border rounded p-4">
+<div class="text-[11px] text-textMuted uppercase tracking-wider">Total Project IT Load</div>
+<div class="font-mono text-xl sm:text-2xl font-semibold text-textPrimary mt-1.5" id="denTotalLoad">120 kW</div>
+<div class="text-[11px] text-textMuted mt-1" id="denTotalLoadSub">0.120 MW across 10 racks</div>
+</div>
+<div class="bg-surface border border-border rounded p-4">
+<div class="text-[11px] text-textMuted uppercase tracking-wider">Recommended Cooling</div>
+<div class="text-sm sm:text-base font-semibold text-textPrimary mt-2 leading-tight" id="denCooling">In-Row / Rear-Door Heat Exchanger</div>
+<div class="text-[11px] text-textMuted mt-1" id="denCoolingSub">Air-assisted containment</div>
+</div>
+<div class="bg-surface border border-border rounded p-4">
+<div class="text-[11px] text-textMuted uppercase tracking-wider">Modeled SKU Fit Index</div>
+<div class="font-mono text-xl sm:text-2xl font-semibold text-textPrimary mt-1.5" id="denMatchPct">78%</div>
+<div class="text-[11px] text-textMuted mt-1" id="denMatchCount">~395 of 506 records</div>
+</div>
+</div>
+<!-- Bell Curve Chart Card -->
+<div class="bg-surface border border-border rounded p-4 sm:p-5">
+<div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+<div class="text-xs font-medium text-textPrimary">Simulated Market Distribution by Rack Power Density (kW / Rack)</div>
+<div class="flex items-center gap-2 text-[11px] text-emerald-700">
+<span class="w-2.5 h-2.5 rounded-full bg-emerald-400 pulse-dot"></span>
+              Your Active Config (<span class="font-mono" id="denMarkerText">12 kW</span>)
+            </div>
+</div>
+<div class="relative w-full h-[300px] sm:h-[340px]">
+<canvas id="densityChart"></canvas>
+</div>
+<!-- Tier Legend Grid -->
+<div class="mt-5 pt-4 border-t border-border grid grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+<div class="p-2.5 rounded bg-bg border border-border">
+<div class="font-medium text-blue-700">Legacy Enterprise</div>
+<div class="font-mono text-[11px] text-textMuted mt-0.5">2–6 kW · Perimeter Air</div>
+</div>
+<div class="p-2.5 rounded bg-bg border border-border">
+<div class="font-medium text-emerald-700">Standard Colocation</div>
+<div class="font-mono text-[11px] text-textMuted mt-0.5">7–15 kW · Containment / In-Row</div>
+</div>
+<div class="p-2.5 rounded bg-bg border border-border">
+<div class="font-medium text-amber-700">High-Density Compute</div>
+<div class="font-mono text-[11px] text-textMuted mt-0.5">16–35 kW · RDHx / Hybrid</div>
+</div>
+<div class="p-2.5 rounded bg-bg border border-border">
+<div class="font-medium text-purple-700">AI / GPU Liquid-Cooled</div>
+<div class="font-mono text-[11px] text-textMuted mt-0.5">36–100+ kW · Direct-to-Chip</div>
+</div>
+</div>
+</div>
+</section>
+<section class="analysis-panel hidden space-y-5" data-analysis-panel="energy" id="tab-energy">
+<div>
+<h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-textPrimary">5-Year Energy &amp; Efficiency Curve</h2>
+<p class="text-sm text-textSecondary mt-1">Model cumulative 5-year electricity cost across power architecture and PUE efficiency scenarios.</p>
+</div>
+<!-- Controls -->
+<div class="bg-surface border border-border rounded p-4 sm:p-5">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+<div class="space-y-2">
+<div class="flex items-center justify-between">
+<label class="text-xs font-medium text-textSecondary" for="engRacks">Rack Quantity</label>
+<span class="font-mono text-xs font-semibold text-textPrimary"><span id="engRacksVal">10</span> racks</span>
+</div>
+<input id="engRacks" max="200" min="1" step="1" type="range" value="10"/>
+</div>
+<div class="space-y-2">
+<div class="flex items-center justify-between">
+<label class="text-xs font-medium text-textSecondary" for="engKw">IT Load per Rack</label>
+<span class="font-mono text-xs font-semibold text-textPrimary"><span id="engKwVal">12</span> kW</span>
+</div>
+<input id="engKw" max="40" min="1" step="1" type="range" value="12"/>
+</div>
+<div class="space-y-2">
+<div class="flex items-center justify-between">
+<label class="text-xs font-medium text-textSecondary" for="engRate">Electricity Rate</label>
+<span class="font-mono text-xs font-semibold text-textPrimary">$<span id="engRateVal">0.12</span> / kWh</span>
+</div>
+<input id="engRate" max="0.35" min="0.06" step="0.01" type="range" value="0.12"/>
+</div>
+<div class="space-y-2">
+<div class="flex items-center justify-between">
+<label class="text-xs font-medium text-textSecondary" for="engPue">Data Center PUE</label>
+<span class="font-mono text-xs font-semibold text-textPrimary" id="engPueVal">1.45</span>
+</div>
+<input id="engPue" max="2.20" min="1.10" step="0.05" type="range" value="1.45"/>
+</div>
+</div>
+</div>
+<!-- KPI Strip -->
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+<div class="bg-surface border border-border rounded p-4">
+<div class="text-[11px] text-textMuted uppercase tracking-wider">Annual Consumption</div>
+<div class="font-mono text-xl sm:text-2xl font-semibold text-textPrimary mt-1.5" id="engMwh">1,524 MWh</div>
+<div class="text-[11px] text-textMuted mt-1">Facility load (IT × PUE)</div>
+</div>
+<div class="bg-surface border border-border rounded p-4">
+<div class="text-[11px] text-textMuted uppercase tracking-wider">Year 1 Energy Cost</div>
+<div class="font-mono text-xl sm:text-2xl font-semibold text-textPrimary mt-1.5" id="engYr1">$182,909</div>
+<div class="text-[11px] text-textMuted mt-1">Current config baseline</div>
+</div>
+<div class="bg-surface border border-border rounded p-4">
+<div class="text-[11px] text-textMuted uppercase tracking-wider">5-Year Potential Savings</div>
+<div class="font-mono text-xl sm:text-2xl font-semibold text-emerald-700 mt-1.5" id="engSavings">$94,608</div>
+<div class="text-[11px] text-textMuted mt-1">vs. High-Efficiency 3Φ</div>
+</div>
+<div class="bg-surface border border-border rounded p-4">
+<div class="text-[11px] text-textMuted uppercase tracking-wider">Est. Annual CO₂</div>
+<div class="font-mono text-xl sm:text-2xl font-semibold text-textPrimary mt-1.5" id="engCo2">590 t</div>
+<div class="text-[11px] text-textMuted mt-1">Metric tons (0.387 kg/kWh)</div>
+</div>
+</div>
+<!-- Multi-Line Chart Card -->
+<div class="bg-surface border border-border rounded p-4 sm:p-5">
+<div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+<div class="text-xs font-medium text-textPrimary">Cumulative 5-Year Electricity Spend Comparison</div>
+<div class="flex flex-wrap items-center gap-4 text-[11px] text-textSecondary">
+<span class="flex items-center gap-1.5"><span class="w-3 h-0.5 bg-emerald-400 inline-block"></span>High-Eff. 3Φ (PUE -0.15)</span>
+<span class="flex items-center gap-1.5"><span class="w-3 h-0.5 bg-white inline-block"></span>Your Current Config</span>
+<span class="flex items-center gap-1.5"><span class="w-3 h-0.5 bg-red-400 inline-block border-t border-dashed border-red-400"></span>Legacy 1Φ (PUE +0.25)</span>
+</div>
+</div>
+<div class="relative w-full h-[300px] sm:h-[340px]">
+<canvas id="energyChart"></canvas>
+</div>
+<div class="text-[11px] text-textMuted italic mt-3 text-center">
+            Modeled assuming continuous 24/7 operation (8,760 hrs/yr). High-Efficiency 3Φ floor capped at 1.08 PUE.
+          </div>
+</div>
+</section>
+<section class="analysis-panel hidden space-y-5" data-analysis-panel="matrix" id="tab-matrix">
+<div>
+<h2 class="text-xl sm:text-2xl font-semibold tracking-tight text-textPrimary">Catalog Spec Sweet-Spot Matrix</h2>
+<p class="text-sm text-textSecondary mt-1">Explore simulated RackIndex SKU density across voltage, power tiers, and outlet requirements.</p>
+</div>
+<!-- Controls -->
+<div class="bg-surface border border-border rounded p-4 sm:p-5">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-5 items-end">
+<div class="space-y-2">
+<div class="flex items-center justify-between">
+<label class="text-xs font-medium text-textSecondary" for="matC13">Min Dedicated C13 Outlets</label>
+<span class="font-mono text-xs font-semibold text-textPrimary" id="matC13Val">12</span>
+</div>
+<input id="matC13" max="36" min="0" step="2" type="range" value="12"/>
+</div>
+<div class="space-y-2">
+<div class="flex items-center justify-between">
+<label class="text-xs font-medium text-textSecondary" for="matC19">Min Dedicated C19 Outlets</label>
+<span class="font-mono text-xs font-semibold text-textPrimary" id="matC19Val">4</span>
+</div>
+<input id="matC19" max="12" min="0" step="1" type="range" value="4"/>
+</div>
+<div class="space-y-2">
+<label class="block text-xs font-medium text-textSecondary">Preferred Architecture Filter</label>
+<div class="grid grid-cols-2 gap-1.5 bg-bg p-1 rounded border border-border">
+<button class="arch-toggle py-1.5 rounded text-xs font-medium bg-surface text-textPrimary border border-borderLight transition" data-arch="all" id="archBtnAll">All SKUs</button>
+<button class="arch-toggle py-1.5 rounded text-xs font-medium text-textSecondary hover:text-textPrimary border border-transparent transition" data-arch="ab" id="archBtnAB">A/B Monitored</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Heatmap Matrix Card -->
+<div class="bg-surface border border-border rounded p-4 sm:p-5 space-y-4">
+<div class="flex flex-wrap items-center justify-between gap-3">
+<div class="text-xs font-medium text-textPrimary">Simulated SKU availability index</div>
+<div class="flex flex-wrap items-center gap-3 text-[11px] text-textSecondary">
+<span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-emerald-600/80 border border-emerald-400/50"></span>Abundant (20+)</span>
+<span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-amber-600/70 border border-amber-400/50"></span>Limited (6–19)</span>
+<span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-red-900/70 border border-red-500/40"></span>Rare / Custom (0–5)</span>
+</div>
+</div>
+<div class="overflow-x-auto">
+<div class="min-w-[680px]" id="matrixGrid">
+<!-- Populated dynamically via JS -->
+</div>
+</div>
+</div>
+<!-- Clicked Cell Detail Panel -->
+<div class="bg-surface border border-border rounded p-4 sm:p-5" id="matrixDetailPanel">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div>
+<div class="text-[10px] tracking-[0.14em] text-textMuted uppercase">Selected Matrix Intersection</div>
+<div class="text-base font-semibold text-textPrimary mt-0.5 font-mono" id="detTitle">208V 3Φ · 17.3 kW</div>
+<div class="text-xs text-textSecondary mt-1" id="detTip">Strong off-the-shelf availability across major PDU manufacturers. Ideal sweet-spot for modern colocation deployments.</div>
+</div>
+<div class="grid grid-cols-3 gap-4 shrink-0 border-t md:border-t-0 md:border-l border-border pt-3 md:pt-0 md:pl-5">
+<div>
+<div class="text-[10px] text-textMuted uppercase">Modeled matches</div>
+<div class="font-mono text-lg font-semibold text-emerald-700 mt-0.5" id="detSkus">28</div>
+</div>
+<div>
+<div class="text-[10px] text-textMuted uppercase">Lead-Time Tier</div>
+<div class="font-mono text-sm font-semibold text-textPrimary mt-1.5" id="detLead">1–2 Weeks</div>
+</div>
+<div>
+<div class="text-[10px] text-textMuted uppercase">Unit Cost Index</div>
+<div class="font-mono text-sm font-semibold text-textPrimary mt-1.5" id="detCost">1.00× (Base)</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</template>
+<script>
+
+"use strict";
+
+/* 1. Catalog bootstrap: the shared JSON files are the only product-data source.
+   Run this app from localhost so the browser can fetch the adjacent catalog folder. */
+let DETAIL_FIELD_GROUPS = { groups: [] };
+let PRODUCTS = [];
+let CATEGORIES = [];
+let MANUFACTURERS = [];
+let VISUAL_PROFILES = {};
+
+/* ============================================================================
+   2. APPLICATION STATE & PRESETS
+   ============================================================================ */
+function defaultExtSettings() {
+  return {
+    modules: [
+      { id:"cabinet",  name:"Rack Cabinet",     icon:"R", hint:"42U · 1070–1200mm depth",       visible:true,  mode:"required", cats:["Rack Cabinet"] },
+      { id:"pdu",      name:"Rack PDU",         icon:"P", hint:"208V 1Φ · 30A · Min 12 C13",    visible:true,  mode:"required", cats:["Rack PDU"] },
+      { id:"ats",      name:"ATS / Transfer",   icon:"A", hint:"Dual-source transfer and bypass", visible:true, mode:"optional", cats:["ATS"] },
+      { id:"ups",      name:"UPS / Battery",    icon:"U", hint:"N+1 inline backup capacity",    visible:true,  mode:"optional", cats:["UPS","Battery Module"] },
+      { id:"cooling",  name:"Cooling / RDHx",   icon:"C", hint:"Rear-door / in-row assist",     visible:true,  mode:"optional", cats:["Cooling / RDHx"] },
+      { id:"network",  name:"Network Switch",   icon:"N", hint:"TOR / Leaf switching",          visible:true,  mode:"optional", cats:["Network Switch"] },
+      { id:"sensors",  name:"Sensors / Monitoring", icon:"S", hint:"Temperature and environmental sensing", visible:true, mode:"optional", cats:["Sensor"] },
+      { id:"cable",    name:"Cable Management", icon:"M", hint:"1U horizontal routing",         visible:true,  mode:"optional", cats:["Cable Management"] },
+    ],
+    pinnedFields: ["qty","kw","arch","voltage","depth","compliance"],
+    screening: {
+      defaultApplyRfq: true,
+      mismatchMode: "show",
+      necDerating: false,
+      units: "metric",
+      oems: Object.fromEntries(MANUFACTURERS.map(m => [m, true]))
+    },
+    cardFields: {
+      coreSpecs: true,
+      leadTime: true,
+      listPrice: true,
+      matchReason: true
+    },
+    footerMode: "price",
+    saveBehavior: "autosave"
+  };
+}
+
+// Paste the published Tally form URL here before enabling public feedback collection.
+const FEEDBACK_FORM_URL = "https://tally.so/r/7XZ8KL";
+
+const DEFAULT_RFQ = () => ({
+  id: "RFQ-2026-841",
+  name: "Dallas Edge Expansion",
+  customer: "Example Colocation",
+  racks: 10,
+  loadKw: 4.0,
+  arch: "A/B Redundant",
+  voltage: "208",
+  phase: "1",
+  amps: 30,
+  plug: "L6-30P",
+  minC13: 12,
+  minC19: 4,
+  cabinetU: 42,
+  depthMm: 1070,
+  widthMm: 600,
+  notes: "Engineering pre-screen before formal CRM quote. Confirm 2N feed failover margin and rear PDU button spacing.",
+  bom: [
+    { id:"Rack Cabinet::VR3300", qty:1 },
+    { id:"Rack PDU::AP8841", qty:2 },
+    { id:"UPS::GXT5-3000LVRT2UXLN", qty:1 },
+    { id:"Server::R760", qty:2 },
+    { id:"Network Switch::C9300-48T", qty:1 },
+    { id:"Cable Management::WMP1E", qty:1 }
+  ]
+});
+
+// One-click demo scenarios use catalog records already included in this release.
+// They are examples for product exploration, not approved electrical designs.
+const DEMO_RFQ_PRESETS = {
+  edge208: {
+    id: "DEMO-EDGE-208-1P", name: "Edge Colocation · 208V 1Φ", customer: "Demo scenario · Not a customer",
+    racks: 10, loadKw: 4, arch: "A/B Redundant", voltage: "208", phase: "1", amps: 30,
+    plug: "NEMA L6-30P", minC13: 12, minC19: 4, cabinetU: 42, depthMm: 1070, widthMm: 600,
+    notes: "Demo only. Two metered 208V single-phase PDUs are shown as A/B feeds. Verify branch loading, connector fit, outlet allocation, and redundancy before use.",
+    bom: [{ id: "Rack Cabinet::AR3100", qty: 1 }, { id: "Rack PDU::AP8841", qty: 2 }]
+  },
+  colo208: {
+    id: "DEMO-COLO-208-3P", name: "Colocation · 208V 3Φ", customer: "Demo scenario · Not a customer",
+    racks: 12, loadKw: 8, arch: "A/B Redundant", voltage: "208", phase: "3", amps: 30,
+    plug: "NEMA L21-30P", minC13: 12, minC19: 4, cabinetU: 42, depthMm: 1070, widthMm: 600,
+    notes: "Demo only. Two Vertiv 208V three-phase PDUs are shown as A/B feeds. Confirm the site distribution topology, per-feed load, and outlet allocation before use.",
+    bom: [{ id: "Rack Cabinet::AR3100", qty: 1 }, { id: "Rack PDU::VP8865", qty: 2 }]
+  },
+  high415: {
+    id: "DEMO-HIGH-415-3P", name: "High-Density · 415V 3Φ", customer: "Demo scenario · Not a customer",
+    racks: 8, loadKw: 15, arch: "A/B Redundant", voltage: "415", phase: "3", amps: 30,
+    plug: "IEC-60309 30A RED (3P+N+E)", minC13: 12, minC19: 12, cabinetU: 42, depthMm: 1070, widthMm: 600,
+    notes: "Demo only. Two Eaton 415V three-phase PDUs are shown as A/B feeds. Verify the exact IEC 60309 pin configuration, branch protection, phase balance, and full-load failover capacity before use.",
+    bom: [{ id: "Rack Cabinet::AR3100", qty: 1 }, { id: "Rack PDU::PDU3XVSR6G30A", qty: 2 }]
+  }
+};
+
+let state = {
+  page: "brief",
+  rfqs: [DEFAULT_RFQ()],
+  activeRfqId: "RFQ-2026-841",
+  // Search filters
+  srchCat: "Rack PDU",
+  srchMfg: "Any",
+  srchVolt: "Any",
+  srchPhase: "Any",
+  srchText: "",
+  srchApplyRfq: true,
+  srchAdvancedOpen: false,
+  srchAdvanced: {},
+  // Coverage filters
+  covCat: "Any",
+  covMfg: "Any",
+  covStatus: "Any",
+  covText: "",
+  covPage: 1,
+  srchPage: 1,
+  // Review
+  selectedPartId: "Rack PDU::AP8841",
+  // Quick Finder configuration is exported to the independent extension.
+  extSettings: defaultExtSettings()
+};
+
+async function loadExternalCatalog() {
+  if (location.protocol === "file:") {
+    throw new Error("The shared JSON catalog cannot be fetched from a file:// page. Start the local RackIndex server and open the localhost URL in README.md.");
+  }
+  const fetchJson = async path => {
+    const response = await fetch(path, { cache: "no-store" });
+    if (!response.ok) throw new Error(`Could not load ${path} (${response.status})`);
+    return response.json();
+  };
+  const manifest = await fetchJson("./catalog/manifest.json");
+  if (!Array.isArray(manifest.categories) || !manifest.categories.length) throw new Error("Catalog manifest has no categories.");
+  const categoryPayloads = await Promise.all(manifest.categories.map(item => fetchJson(`./catalog/${item.file}`)));
+  const externalProducts = categoryPayloads.flatMap(x => Array.isArray(x.products) ? x.products : []);
+  const expectedCount = manifest.categories.reduce((sum, item) => sum + (Number(item.count) || 0), 0);
+  if (!externalProducts.length) throw new Error("Catalog is empty.");
+  if (expectedCount && externalProducts.length !== expectedCount) throw new Error(`Catalog count mismatch: expected ${expectedCount}, loaded ${externalProducts.length}.`);
+  const ids = new Set(externalProducts.map(p => p.id));
+  if (ids.size !== externalProducts.length) throw new Error("Catalog contains duplicate product IDs.");
+  const [profileData, detailGroups] = await Promise.all([
+    fetchJson(`./catalog/${manifest.visualProfiles || "rack-visual-profiles.json"}`),
+    fetchJson(`./catalog/${manifest.detailFieldGroups || "detail-field-groups.json"}`)
+  ]);
+  if (!Array.isArray(detailGroups.groups)) throw new Error("Product detail field groups are invalid.");
+  PRODUCTS = externalProducts;
+  CATEGORIES = manifest.categories.map(x => x.label);
+  MANUFACTURERS = [...new Set(PRODUCTS.map(p => p.manufacturer).filter(Boolean))].sort();
+  VISUAL_PROFILES = profileData.profiles || {};
+  DETAIL_FIELD_GROUPS = detailGroups;
+  state.extSettings.screening.oems = Object.fromEntries(MANUFACTURERS.map(m => [m, true]));
+  return true;
+}
+
+const currentRfq = () => state.rfqs.find(r => r.id === state.activeRfqId) || state.rfqs[0];
+const byId = id => PRODUCTS.find(p => p.id === id);
+const normalizePlug = value => String(value ?? "").toLowerCase().replace(/[^a-z0-9]/g, "");
+
+function loadDemoPreset(key) {
+  const template = DEMO_RFQ_PRESETS[key];
+  if (!template) return;
+  const preset = { ...template, bom: template.bom.map(item => ({ ...item })) };
+  const existingIndex = state.rfqs.findIndex(r => r.id === preset.id);
+  if (existingIndex >= 0) state.rfqs[existingIndex] = preset;
+  else state.rfqs.push(preset);
+  state.activeRfqId = preset.id;
+  state.selectedPartId = preset.bom.find(item => item.id.startsWith("Rack PDU::"))?.id || preset.bom[0]?.id || "";
+  state.srchCat = "Rack PDU";
+  state.srchMfg = "Any";
+  state.srchVolt = "Any";
+  state.srchPhase = "Any";
+  state.srchText = "";
+  state.srchApplyRfq = true;
+  state.srchAdvanced = {};
+  state.srchPage = 1;
+  go("brief");
+  notify(`Loaded demo RFQ: ${preset.name}`);
+}
+
+function openFeedbackForm() {
+  if (!FEEDBACK_FORM_URL || !/^https:\/\//i.test(FEEDBACK_FORM_URL)) {
+    notify("Feedback form setup needed: add your published Tally URL in index.html.");
+    return;
+  }
+  window.open(FEEDBACK_FORM_URL, "_blank", "noopener,noreferrer");
+}
+const fmtMoney = v => v == null ? "—" : "$" + Number(v).toLocaleString("en-US", { maximumFractionDigits: 0 });
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmtLen = mm => {
+  if (mm == null) return "—";
+  return state.extSettings.screening.units === "imperial"
+    ? (mm / 25.4).toFixed(1) + " in"
+    : mm + " mm";
+};
+
+let toastTimer;
+function notify(msg) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.remove("hidden");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.add("hidden"), 2300);
+}
+
+/* ============================================================================
+   3. DETERMINISTIC RFQ SCREENING ENGINE
+   ============================================================================ */
+function evaluateSku(p, useRfq) {
+  const r = currentRfq();
+  let pass = [], fail = [], review = [];
+  if (p.status === "Conflict" || p.status === "Partial") {
+    review.push(`source ${p.status.toLowerCase()}`);
+  }
+  if (useRfq) {
+    if (p.category === "Rack PDU") {
+      if (r.voltage) {
+        if (!p.voltage) review.push("voltage");
+        else if (String(p.voltage) === String(r.voltage)) pass.push("voltage");
+        else fail.push(`voltage (${p.voltage}V ≠ ${r.voltage}V)`);
+      }
+      if (r.phase) {
+        if (!p.phase) review.push("phase");
+        else if (String(p.phase) === String(r.phase)) pass.push("phase");
+        else fail.push(`phase (${p.phase}Φ ≠ ${r.phase}Φ)`);
+      }
+      if (r.amps) {
+        const nominalAmps = Number(p.nominalAmps);
+        if (!Number.isFinite(nominalAmps) || nominalAmps <= 0) review.push("nominal amps");
+        else if (nominalAmps >= Number(r.amps)) pass.push("nominal amps");
+        else fail.push(`nominal amps (${nominalAmps}A < ${r.amps}A)`);
+      }
+      if (r.plug) {
+        const requiredPlug = normalizePlug(r.plug);
+        const productPlug = normalizePlug(p.plug);
+        if (!productPlug) review.push("input plug");
+        else if (productPlug === requiredPlug || productPlug.includes(requiredPlug) || requiredPlug.includes(productPlug)) pass.push("input plug");
+        else fail.push(`input plug (${p.plug} ≠ ${r.plug})`);
+      }
+      if (r.minC13) {
+        const dedicatedC13 = Number(p.c13 || 0);
+        const potentialC13 = dedicatedC13 + Number(p.combo || 0);
+        if (dedicatedC13 >= Number(r.minC13)) pass.push("C13");
+        else if (potentialC13 >= Number(r.minC13)) review.push("C13 count depends on combo outlet allocation");
+        else fail.push(`C13 (${dedicatedC13} dedicated < ${r.minC13})`);
+      }
+      if (r.minC19) {
+        const effC19 = Number(p.c19 || 0);
+        if (effC19 >= Number(r.minC19)) pass.push("C19");
+        else fail.push(`C19 (${effC19} < ${r.minC19})`);
+      }
+    } else if (p.category === "Rack Cabinet") {
+      if (r.cabinetU) {
+        if (p.rackUnits >= Number(r.cabinetU)) pass.push("U-height");
+        else fail.push(`height (${p.rackUnits}U < ${r.cabinetU}U)`);
+      }
+      if (r.depthMm) {
+        if (p.depthMm >= Number(r.depthMm)) pass.push("depth");
+        else fail.push(`depth (${p.depthMm} < ${r.depthMm}mm)`);
+      }
+    }
+  }
+  const totalChecks = pass.length + fail.length + review.length;
+  let score = 78;
+  if (totalChecks > 0) score = Math.round(((pass.length * 1 + review.length * 0.45) / totalChecks) * 100);
+  if (fail.length > 0) score = Math.min(score, 54);
+  score = Math.max(22, Math.min(98, score));
+  const status = fail.length ? "Mismatch" : review.length ? "Review" : "Strong fit";
+  const reason = fail.length
+    ? `Mismatch: ${fail.join(", ")}`
+    : review.length
+      ? `Review: ${review.join(", ")}`
+      : `Passes ${pass.length || "entered"} RFQ checks`;
+  return { score, status, pass, fail, review, reason };
+}
+
+function statusBadge(ev) {
+  if (ev.status === "Strong fit") return `<span class="badge pass">${ev.score} · Strong fit</span>`;
+  if (ev.status === "Review") return `<span class="badge warn">${ev.score} · Review</span>`;
+  return `<span class="badge err">${ev.score} · Mismatch</span>`;
+}
+
+/* ============================================================================
+   4. CHROME: TOPBAR, SIDEBAR, CONTEXT BAND
+   ============================================================================ */
+function renderChrome() {
+  const r = currentRfq();
+  const rfqSel = document.getElementById("rfqSelect");
+  rfqSel.innerHTML = state.rfqs.map(x =>
+    `<option value="${esc(x.id)}" ${x.id === r.id ? "selected" : ""}>${esc(x.id)} · ${esc(x.name)}</option>`
+  ).join("");
+
+  const wf = [
+    ["brief", "01", "Project brief"],
+    ["search", "02", "Equipment search"],
+    ["review", "03", "Configuration review"]
+  ];
+  const tr = [
+    ["settings", "04", "Quick Finder settings"],
+    ["coverage", "05", "Catalog coverage"],
+    ["tools", "06", "Analysis models"]
+  ];
+  document.getElementById("sidebarNav").innerHTML =
+    `<div class="nav-group-label">Workflow</div>` +
+    wf.map(([id, idx, lbl]) => `
+      <button class="${state.page === id ? "active" : ""}" onclick="go('${id}')">
+        <span class="nav-idx">${idx}</span>${lbl}
+        ${id === "review" ? `<span class="nav-badge">${r.bom.length}</span>` : ""}
+      </button>
+    `).join("") +
+    `<div class="nav-group-label">Tools &amp; reference</div>` +
+    tr.map(([id, idx, lbl]) => `
+      <button class="${state.page === id ? "active" : ""}" onclick="go('${id}')">
+        <span class="nav-idx">${idx}</span>${lbl}
+      </button>
+    `).join("");
+
+  const totalBom = r.bom.reduce((s, x) => s + ((byId(x.id)?.price || 0) * x.qty), 0);
+  const totalKw = (Number(r.racks || 0) * Number(r.loadKw || 0)).toFixed(1);
+  document.getElementById("contextBand").innerHTML = `
+    <button class="ctx-left ctx-open-review" type="button" onclick="go('review')" aria-label="Open active configuration review">
+      <small>Active configuration · Open review ›</small>
+      <span class="ctx-name"><span class="mono">${esc(r.id)}</span> · ${esc(r.name)} <span class="subtle" style="font-weight:400">· ${esc(r.customer)} · ${r.racks} racks · ${r.loadKw} kW/rack</span></span>
+    </button>
+    <div class="ctx-metrics">
+      <div class="ctx-metric"><b>${r.bom.length}</b><small>Selected lines</small></div>
+      <div class="ctx-metric"><b>${fmtMoney(totalBom)}</b><small>Est. BOM value</small></div>
+      <div class="ctx-metric"><b>${totalKw} kW</b><small>Total IT load</small></div>
+      <div class="ctx-metric"><b>${PRODUCTS.length}</b><small>Catalog records</small></div>
+    </div>
+  `;
+}
+
+function go(page) {
+  state.page = page;
+  renderChrome();
+  renderPage();
+  window.scrollTo(0, 0);
+}
+
+/* ============================================================================
+   5. PAGE RENDERERS
+   ============================================================================ */
+function renderPage() {
+  const el = document.getElementById("pageContent");
+  if (state.page === "brief")    el.innerHTML = viewBrief();
+  if (state.page === "search")   el.innerHTML = viewSearch();
+  if (state.page === "review")   el.innerHTML = viewReview();
+  if (state.page === "settings") el.innerHTML = viewSettings();
+  if (state.page === "coverage") el.innerHTML = viewCoverage();
+  if (state.page === "tools")    { el.innerHTML = viewTools(); initToolsCharts(); }
+}
+
+/* --- 01 PROJECT BRIEF --- */
+function viewBrief() {
+  const r = currentRfq();
+  return `
+    <div class="page-header">
+      <div>
+        <div class="eyebrow">01 / Workflow · Requirements</div>
+        <h1>Project brief</h1>
+        <p>Define the RFQ electrical and mechanical envelope once. These parameters drive deterministic equipment screening and the 2D rack elevation. The Quick Finder extension keeps its own independent project workspace.</p>
+      </div>
+      <div class="field-row">
+        <button class="primary ri-action-button" onclick="go('search')">Continue to equipment search ›</button>
+      </div>
+    </div>
+
+    <div class="card demo-preset-card">
+      <div class="card-head"><h2>Start with a demo RFQ</h2><span class="badge">One-click examples</span></div>
+      <p class="subtle" style="font-size:11px;margin:-3px 0 10px">Load a sample requirements profile and populated BOM to explore the workflow in seconds. All scenarios are illustrative, not approved designs.</p>
+      <div class="demo-preset-grid">
+        <button class="demo-preset" type="button" onclick="loadDemoPreset('edge208')"><b>208V · Single-phase edge</b><span>30A L6-30P · 4 kW/rack · Schneider Electric</span><small>10 racks · A/B example</small></button>
+        <button class="demo-preset" type="button" onclick="loadDemoPreset('colo208')"><b>208V · Three-phase colo</b><span>30A L21-30P · 8 kW/rack · Vertiv</span><small>12 racks · A/B example</small></button>
+        <button class="demo-preset" type="button" onclick="loadDemoPreset('high415')"><b>415V · Three-phase high density</b><span>30A IEC 60309 · 15 kW/rack · Eaton</span><small>8 racks · A/B example</small></button>
+      </div>
+    </div>
+
+    <div class="split-brief">
+      <div>
+        <div class="card">
+          <div class="card-head"><h2><span class="sec-no">A</span>Project Information</h2><span class="badge">${esc(r.id)}</span></div>
+          <div class="grid-3">
+            <label class="field">RFQ / Project ID<input class="mono" value="${esc(r.id)}" onchange="updateRfq('id',this.value)" /></label>
+            <label class="field">Project Name<input value="${esc(r.name)}" onchange="updateRfq('name',this.value)" /></label>
+            <label class="field">Customer<input value="${esc(r.customer)}" onchange="updateRfq('customer',this.value)" /></label>
+            <label class="field">Rack Quantity<input class="mono" type="number" min="1" value="${r.racks}" onchange="updateRfq('racks',Number(this.value)||1)" /></label>
+            <label class="field">IT Load / Rack (kW)<input class="mono" type="number" step="0.5" min="0.5" value="${r.loadKw}" onchange="updateRfq('loadKw',Number(this.value)||1)" /></label>
+            <label class="field">Engineering Notes<input value="${esc(r.notes)}" onchange="updateRfq('notes',this.value)" /></label>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h2><span class="sec-no">B</span>Cabinet Specification</h2><span class="subtle" style="font-size:11px">Mechanical</span></div>
+          <div class="grid-3">
+            <label class="field">Rack Units (min U)<input class="mono" type="number" value="${r.cabinetU}" onchange="updateRfq('cabinetU',Number(this.value)||42)" /></label>
+            <label class="field">External Depth (min mm)<input class="mono" type="number" value="${r.depthMm}" onchange="updateRfq('depthMm',Number(this.value)||1070)" /></label>
+            <label class="field">External Width (max mm)<input class="mono" type="number" value="${r.widthMm}" onchange="updateRfq('widthMm',Number(this.value)||600)" /></label>
+          </div>
+          <div class="notice">External cabinet depth does not equal usable mounting depth. Verify rear 0U PDU clearances before procurement.</div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h2><span class="sec-no">C</span>Electrical / PDU Architecture</h2><span class="subtle" style="font-size:11px">Electrical</span></div>
+          <div class="grid-3">
+            <label class="field">Power Architecture
+              <select onchange="updateRfq('arch',this.value)">
+                ${["Single Feed","N+1","A/B Redundant"].map(o => `<option ${r.arch===o?"selected":""}>${o}</option>`).join("")}
+              </select>
+            </label>
+            <label class="field">Nominal Voltage (V)
+              <select class="mono" onchange="updateRfq('voltage',this.value)">
+                ${["120","208","230","415"].map(o => `<option ${r.voltage===o?"selected":""}>${o}</option>`).join("")}
+              </select>
+            </label>
+            <label class="field">Input Phase
+              <select class="mono" onchange="updateRfq('phase',this.value)">
+                <option value="1" ${r.phase==="1"?"selected":""}>1Φ (Single Phase)</option>
+                <option value="3" ${r.phase==="3"?"selected":""}>3Φ (Three Phase)</option>
+              </select>
+            </label>
+            <label class="field">Circuit Breaker Amps<input class="mono" type="number" value="${r.amps}" onchange="updateRfq('amps',Number(this.value)||30)" /></label>
+            <label class="field">Required Input Plug<input value="${esc(r.plug||"")}" list="rfqPlugOptions" placeholder="e.g. NEMA L6-30P" onchange="updateRfq('plug',this.value.trim())" /><datalist id="rfqPlugOptions">${[...new Set(PRODUCTS.filter(p=>p.category==="Rack PDU").map(p=>p.plug).filter(Boolean))].sort().map(plug=>`<option value="${esc(plug)}"></option>`).join("")}</datalist></label>
+            <label class="field">Min C13 Outlets<input class="mono" type="number" value="${r.minC13}" onchange="updateRfq('minC13',Number(this.value)||0)" /></label>
+            <label class="field">Min C19 Outlets<input class="mono" type="number" value="${r.minC19}" onchange="updateRfq('minC19',Number(this.value)||0)" /></label>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <div class="card-head"><h2>Workflow Positioning</h2></div>
+          <p style="font-size:12px;color:var(--muted);line-height:1.5">
+            RackIndex is an engineering pre-screening workspace. It qualifies hardware against electrical and mechanical limits, builds a defensible BOM shortlist, and exports line items for use in your existing CRM workflow.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h2>Suggested Next Steps</h2></div>
+          <div style="display:grid;gap:7px">
+            <button class="primary" style="width:100%" onclick="go('search')">02 · Search &amp; screen equipment</button>
+            <button style="width:100%" onclick="go('review')">03 · Review 2D rack elevation</button>
+            <button style="width:100%" onclick="downloadSettingsJson()">Export Quick Finder settings</button>
+            <button style="width:100%" onclick="go('settings')">04 · Configure Quick Finder settings</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function updateRfq(key, val) {
+  currentRfq()[key] = val;
+  renderChrome();
+  
+}
+
+/* --- 02 EQUIPMENT SEARCH --- */
+function filteredSearchProducts() {
+  const q = state.srchText.trim().toLowerCase();
+  const s = state.extSettings.screening;
+  const a = state.srchAdvanced || {};
+  return PRODUCTS.filter(p => {
+    if (p.category !== state.srchCat) return false;
+    if (state.srchMfg !== "Any" && p.manufacturer !== state.srchMfg) return false;
+    if (state.srchVolt !== "Any" && String(p.voltage) !== state.srchVolt) return false;
+    if (state.srchPhase !== "Any" && String(p.phase) !== state.srchPhase) return false;
+    if (q) {
+      const hay = `${p.sku} ${p.name} ${p.manufacturer} ${p.plug} ${p.voltage} ${p.nominalAmps ?? p.amps}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    if (a.status && a.status !== "Any" && p.status !== a.status) return false;
+    if (a.mount && a.mount !== "Any" && String(p.mount || "") !== a.mount) return false;
+    if (a.rackUnits !== undefined && a.rackUnits !== "Any" && String(p.rackUnits ?? "") !== String(a.rackUnits)) return false;
+    if (a.maxDepthMm !== undefined && a.maxDepthMm !== "" && (p.depthMm == null || Number(p.depthMm) > Number(a.maxDepthMm))) return false;
+    if (a.maxWidthMm !== undefined && a.maxWidthMm !== "" && (p.widthMm == null || Number(p.widthMm) > Number(a.maxWidthMm))) return false;
+    if (a.maxPrice !== undefined && a.maxPrice !== "" && (p.price == null || Number(p.price) > Number(a.maxPrice))) return false;
+    if (a.plugContains && !String(p.plug || "").toLowerCase().includes(String(a.plugContains).trim().toLowerCase())) return false;
+    if (a.minAmps !== undefined && a.minAmps !== "" && (p.nominalAmps == null || Number(p.nominalAmps) < Number(a.minAmps))) return false;
+    if (a.minRatedKw !== undefined && a.minRatedKw !== "" && (p.ratedKw == null || Number(p.ratedKw) < Number(a.minRatedKw))) return false;
+    if (a.maxPowerDrawKw !== undefined && a.maxPowerDrawKw !== "" && (p.ratedKw == null || Number(p.ratedKw) > Number(a.maxPowerDrawKw))) return false;
+    if (a.minC13 !== undefined && a.minC13 !== "" && Number(p.c13 || 0) < Number(a.minC13)) return false;
+    if (a.minC19 !== undefined && a.minC19 !== "" && Number(p.c19 || 0) < Number(a.minC19)) return false;
+    if (a.minTotalOutlets !== undefined && a.minTotalOutlets !== "" && (Number(p.c13 || 0) + Number(p.c19 || 0) + Number(p.combo || 0)) < Number(a.minTotalOutlets)) return false;
+    const sf = p.sourceFields || {};
+    if (a.inletMetering && a.inletMetering !== "Any" && String(sf["Inlet metering"] || "Unknown") !== a.inletMetering) return false;
+    if (a.outletMetering && a.outletMetering !== "Any" && String(sf["Outlet metering"] || "Unknown") !== a.outletMetering) return false;
+    if (a.switching && a.switching !== "Any" && String(sf["Switching"] || "Unknown") !== a.switching) return false;
+    if (a.topology && a.topology !== "Any" && String(sf["Topology"] || "") !== a.topology) return false;
+    if (a.approvalsContains && !String(sf["Approvals"] || "").toLowerCase().includes(String(a.approvalsContains).trim().toLowerCase())) return false;
+    if (state.srchApplyRfq && s.mismatchMode === "hide" && evaluateSku(p, true).status === "Mismatch") return false;
+    return true;
+  }).map(p => ({ p, ev: evaluateSku(p, state.srchApplyRfq) }))
+    .sort((a, b) => b.ev.score - a.ev.score);
+}
+
+function rangeLabel(total, page = 1) {
+  const safeTotal = Math.max(0, Number(total) || 0);
+  if (!safeTotal) return "0 of 0";
+  const safePage = Math.max(1, Number(page) || 1);
+  const first = (safePage - 1) * 50 + 1;
+  const last = Math.min(safePage * 50, safeTotal);
+  return `${first}-${last} of ${safeTotal}`;
+}
+function renderPagerHtml(total, page, handler) {
+  const safeTotal = Math.max(0, Number(total) || 0);
+  const pages = Math.max(1, Math.ceil(safeTotal / 50));
+  const safePage = Math.min(pages, Math.max(1, Number(page) || 1));
+  return `<div class="table-pagination"><span class="subtle">Page ${safePage} of ${pages} · ${safeTotal.toLocaleString()} records</span><div class="field-row" style="gap:5px"><button class="sm" ${safePage<=1?"disabled":""} onclick="${handler}(${safePage-1})">‹ Prev</button><button class="sm" ${safePage>=pages?"disabled":""} onclick="${handler}(${safePage+1})">Next ›</button></div></div>`;
+}
+function renderSearchRows() {
+  const all = filteredSearchProducts();
+  const start = (state.srchPage - 1) * 50;
+  const list = all.slice(start, start + 50);
+  return all.length ? list.map(({ p, ev }) => `
+    <tr>
+      <td><button class="sku-link" onclick="openDetail('${p.id}')">${esc(p.sku)}</button><span class="cell-sub">${esc(p.manufacturer)} · ${esc(p.name)}</span></td>
+      <td>${statusBadge(ev)}</td>
+      <td class="mono">${p.voltage ? `${p.voltage}V / ${p.phase}Φ / ${p.amps}A` : "—"}<span class="cell-sub">${esc(p.plug || p.mount)}${p.continuousAmps?` · ${p.continuousAmps}A continuous`:""}${p.ratedKw?` · ${Number(p.ratedKw).toFixed(2)} kW`:""}</span></td>
+      <td class="mono">${p.category==="Rack PDU" ? `C13:${p.c13} C19:${p.c19}${p.combo?` +${p.combo}c`:""}` : `${p.rackUnits}U · ${fmtLen(p.depthMm)}`}</td>
+      <td class="mono">${fmtMoney(p.price)}</td>
+      <td><div class="field-row" style="gap:4px"><button class="sm" onclick="openDetail('${p.id}')">Details</button><button class="primary sm" onclick="addBomItem('${p.id}')">+ Add</button></div></td>
+    </tr>`).join("") : `<tr><td colspan="6" class="subtle" style="text-align:center;padding:22px">No matching records. Relax filters or turn off “Apply current RFQ”.</td></tr>`;
+}
+
+function updateSearchResults() {
+  const body = document.getElementById("searchResultsBody");
+  if (!body) return;
+  const list = filteredSearchProducts();
+  const pages = Math.max(1, Math.ceil(list.length / 50));
+  state.srchPage = Math.min(pages, Math.max(1, Number(state.srchPage) || 1));
+  body.innerHTML = renderSearchRows();
+  const count = document.getElementById("searchResultCount");
+  if (count) count.textContent = rangeLabel(list.length, state.srchPage);
+  const pager = document.getElementById("searchPagination");
+  if (pager) pager.innerHTML = renderPagerHtml(list.length, state.srchPage, "setSearchPage");
+  const toggle = document.querySelector(".advanced-filter-toggle");
+  if (toggle) toggle.querySelector("span").innerHTML = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h12M4 8h8M6 13h4"/><circle cx="5" cy="3" r="1"/><circle cx="10" cy="8" r="1"/><circle cx="8" cy="13" r="1"/></svg>Advanced filters${searchAdvancedActiveCount()?` <b>${searchAdvancedActiveCount()}</b>`:""}`;
+}
+function setSearchPage(page) { state.srchPage = Math.max(1, Number(page) || 1); updateSearchResults(); }
+
+function searchAdvancedActiveCount() {
+  return Object.values(state.srchAdvanced || {}).filter(value => value !== "" && value !== "Any" && value !== null && value !== undefined).length;
+}
+
+function advancedSearchSelect(key, label, values, formatValue = value => value) {
+  const current = (state.srchAdvanced || {})[key] ?? "Any";
+  return `<label class="field">${esc(label)}<select data-advanced-key="${esc(key)}" onchange="setSearchAdvanced('${esc(key)}',this.value)"><option value="Any">Any</option>${values.map(value => `<option value="${esc(String(value))}" ${String(current)===String(value)?"selected":""}>${esc(formatValue(value))}</option>`).join("")}</select></label>`;
+}
+
+function advancedSearchNumber(key, label, placeholder = "Any", step = "1") {
+  const current = (state.srchAdvanced || {})[key] ?? "";
+  return `<label class="field">${esc(label)}<input data-advanced-key="${esc(key)}" type="number" min="0" step="${esc(step)}" value="${esc(current)}" placeholder="${esc(placeholder)}" oninput="setSearchAdvanced('${esc(key)}',this.value)" /></label>`;
+}
+
+function advancedSearchText(key, label, placeholder) {
+  const current = (state.srchAdvanced || {})[key] ?? "";
+  return `<label class="field">${esc(label)}<input data-advanced-key="${esc(key)}" type="text" value="${esc(current)}" placeholder="${esc(placeholder)}" oninput="setSearchAdvanced('${esc(key)}',this.value)" /></label>`;
+}
+
+function renderAdvancedSearchFields(category) {
+  const products = PRODUCTS.filter(p => p.category === category);
+  if (!products.length) return `<div class="subtle">No additional technical criteria are available for this category.</div>`;
+  const values = key => [...new Set(products.map(p => p[key]).filter(v => v !== null && v !== undefined && v !== "").map(String))]
+    .sort((a,b) => Number(a)-Number(b) || a.localeCompare(b));
+  const has = key => products.some(p => p[key] !== null && p[key] !== undefined && p[key] !== "");
+  const general = [];
+  const electrical = [];
+  if (has("status")) general.push(advancedSearchSelect("status", "Catalog status", values("status")));
+  if (has("mount")) general.push(advancedSearchSelect("mount", "Mounting", values("mount")));
+  if (has("rackUnits")) general.push(advancedSearchSelect("rackUnits", "Manufacturer rack units", values("rackUnits"), value => `${value}U`));
+  if (has("depthMm")) general.push(advancedSearchNumber("maxDepthMm", "Maximum depth (mm)", "No limit", "10"));
+  if (category === "Rack Cabinet" && has("widthMm")) general.push(advancedSearchNumber("maxWidthMm", "Maximum width (mm)", "No limit", "10"));
+  if (products.some(p => p.price !== null && p.price !== undefined)) general.push(advancedSearchNumber("maxPrice", "Maximum unit price (USD)", "No limit", "1"));
+  if (has("plug")) general.push(advancedSearchText("plugContains", "Input connector contains", "e.g. L6-30, C20, hardwire"));
+  if (has("amps")) electrical.push(advancedSearchNumber("minAmps", "Minimum input current (A)", "No minimum", "1"));
+  if (category === "Rack PDU" || category === "UPS" || category === "ATS" || category === "Cooling / RDHx") {
+    if (has("ratedKw")) electrical.push(advancedSearchNumber("minRatedKw", category === "Rack PDU" ? "Minimum rated capacity (kW)" : "Minimum rated power (kW)", "No minimum", "0.1"));
+  }
+  if (category === "Server" || category === "Network Switch") {
+    if (has("ratedKw")) electrical.push(advancedSearchNumber("maxPowerDrawKw", "Maximum equipment power draw (kW)", "No maximum", "0.05"));
+  }
+  if (category === "Rack PDU") {
+    electrical.push(advancedSearchNumber("minC13", "Minimum dedicated C13 outlets", "No minimum", "1"));
+    electrical.push(advancedSearchNumber("minC19", "Minimum dedicated C19 outlets", "No minimum", "1"));
+    electrical.push(advancedSearchNumber("minTotalOutlets", "Minimum total outlets", "No minimum", "1"));
+    const metering = ["Yes", "No", "Unknown"];
+    electrical.push(advancedSearchSelect("inletMetering", "Inlet metering", metering));
+    electrical.push(advancedSearchSelect("outletMetering", "Outlet metering", metering));
+    electrical.push(advancedSearchSelect("switching", "Outlet switching", metering));
+    const topologies = [...new Set(products.map(p => p.sourceFields?.["Topology"]).filter(Boolean))].sort();
+    if (topologies.length) electrical.push(advancedSearchSelect("topology", "Electrical topology", topologies));
+    if (products.some(p => p.sourceFields?.["Approvals"])) electrical.push(advancedSearchText("approvalsContains", "Compliance / approvals contains", "e.g. UL, CSA, CE, TAA"));
+  }
+  const sections = [];
+  if (general.length) sections.push(`<section class="advanced-filter-group"><h3>Mechanical &amp; commercial</h3><div class="advanced-filter-grid">${general.join("")}</div></section>`);
+  if (electrical.length) sections.push(`<section class="advanced-filter-group"><h3>Electrical &amp; performance</h3><div class="advanced-filter-grid">${electrical.join("")}</div></section>`);
+  return sections.join("") || `<div class="subtle">No additional technical criteria are available for this category.</div>`;
+}
+
+function setSearchAdvanced(key, value) {
+  state.srchAdvanced = state.srchAdvanced || {};
+  state.srchAdvanced[key] = value;
+  state.srchPage = 1;
+  updateSearchResults();
+}
+
+function toggleSearchAdvanced() {
+  state.srchAdvancedOpen = !state.srchAdvancedOpen;
+  renderPage();
+}
+
+function clearSearchAdvanced() {
+  state.srchAdvanced = {};
+  state.srchPage = 1;
+  renderPage();
+}
+
+function viewSearch() {
+  const list = filteredSearchProducts();
+  const r = currentRfq();
+  const advancedCount = searchAdvancedActiveCount();
+  return `
+    <div class="page-header">
+      <div><div class="eyebrow">02 / Workflow · Discovery</div><h1>Equipment search</h1>
+        <p>Deterministic cross-manufacturer screening against <span class="mono">${esc(r.id)}</span>. Use advanced filters for category-specific electrical, mechanical, and commercial criteria.</p>
+      </div>
+      <div class="field-row"><button class="primary ri-action-button" onclick="go('review')">Review configuration (${r.bom.length}) ›</button></div>
+    </div>
+    <div class="split-search">
+      <div class="card search-filter-card">
+        <div class="card-head"><h2>Filters</h2><button class="sm" onclick="resetSearch()">Reset</button></div>
+        <div class="search-basic-fields">
+          <label class="field">Category<select onchange="state.srchCat=this.value;state.srchAdvanced={};state.srchPage=1;renderPage()">${CATEGORIES.map(c => `<option ${state.srchCat===c?"selected":""}>${esc(c)}</option>`).join("")}</select></label>
+          <label class="field">Manufacturer<select onchange="state.srchMfg=this.value;state.srchPage=1;renderPage()">${["Any",...MANUFACTURERS].map(m => `<option ${state.srchMfg===m?"selected":""}>${esc(m)}</option>`).join("")}</select></label>
+          <label class="field">Voltage (V)<select class="mono" onchange="state.srchVolt=this.value;state.srchPage=1;renderPage()">${["Any","120","200","208","220","230","240","400","415"].map(v => `<option ${state.srchVolt===v?"selected":""}>${v}</option>`).join("")}</select></label>
+          <label class="field">Phase<select class="mono" onchange="state.srchPhase=this.value;state.srchPage=1;renderPage()"><option value="Any" ${state.srchPhase==="Any"?"selected":""}>Any</option><option value="1" ${state.srchPhase==="1"?"selected":""}>1Φ</option><option value="3" ${state.srchPhase==="3"?"selected":""}>3Φ</option><option value="Universal" ${state.srchPhase==="Universal"?"selected":""}>Universal</option></select></label>
+          <label class="field">Quick SKU / spec search<input id="searchTextInput" value="${esc(state.srchText)}" placeholder="AP8841, L21-30P..." oninput="state.srchText=this.value;state.srchPage=1;updateSearchResults()" /></label>
+          <label class="field-row search-rfq-toggle"><input type="checkbox" ${state.srchApplyRfq?"checked":""} onchange="state.srchApplyRfq=this.checked;state.srchPage=1;updateSearchResults()" />Apply current RFQ</label>
+        </div>
+        <button class="advanced-filter-toggle" type="button" onclick="toggleSearchAdvanced()" aria-expanded="${state.srchAdvancedOpen?"true":"false"}" aria-controls="searchAdvancedPanel">
+          <span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h12M4 8h8M6 13h4"/><circle cx="5" cy="3" r="1"/><circle cx="10" cy="8" r="1"/><circle cx="8" cy="13" r="1"/></svg>Advanced filters${advancedCount?` <b>${advancedCount}</b>`:""}</span>
+          <svg class="advanced-chevron ${state.srchAdvancedOpen?"open":""}" viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+        </button>
+        <div id="searchAdvancedPanel" class="advanced-filter-panel ${state.srchAdvancedOpen?"":"hidden"}">
+          <div class="advanced-filter-panel-head"><span>Technical criteria · ${esc(state.srchCat)}</span><button class="sm" type="button" onclick="clearSearchAdvanced()">Clear</button></div>
+          ${renderAdvancedSearchFields(state.srchCat)}
+        </div>
+      </div>
+      <div class="card search-results-card" style="padding:0;overflow:hidden">
+        <div class="card-head" style="margin:0;padding:10px 14px"><h2>${esc(state.srchCat)} Results</h2><span class="badge mono" id="searchResultCount">${rangeLabel(list.length,state.srchPage)}</span></div>
+        <div class="table-wrap" style="border:0"><table><thead><tr><th>SKU / Description</th><th>Match</th><th>Electrical</th><th>Fit / Outlets</th><th>Unit Price</th><th>Action</th></tr></thead><tbody id="searchResultsBody">${renderSearchRows()}</tbody></table></div><div id="searchPagination">${renderPagerHtml(list.length,state.srchPage,"setSearchPage")}</div>
+      </div>
+    </div>`;
+}
+
+function resetSearch() {
+  state.srchMfg = "Any"; state.srchVolt = "Any"; state.srchPhase = "Any"; state.srchText = "";
+  state.srchAdvanced = {}; state.srchPage = 1;
+  renderPage();
+}
+
+/* --- 03 CONFIGURATION REVIEW (Interactive 2D Rack Elevation) --- */
+function getVisualProfile(product) {
+  const base = VISUAL_PROFILES[product.category] || { mount:"rack-unit", visualU:1, priority:60, location:"Rack mounted", abbreviation:"EQP" };
+  if (product.category === "Rack PDU") {
+    const horizontal = /horizontal/i.test(product.mount || "") || Number(product.rackUnits) > 0;
+    return horizontal ? { ...base, mount:"rack-unit", visualU:1, priority:55, location:"Horizontal 1U slot", abbreviation:"PDU" }
+      : { ...base, mount:"side-rail", visualU:0, location:"Vertical 0U side rail", abbreviation:"PDU" };
+  }
+  return base;
+}
+
+function buildRackLayout(items, rackU) {
+  const rackMounted = [], sidePdus = [], sensors = [], rearCooling = [], overflow = [];
+  let omittedRackCount = 0, sidePduOverflow = 0, sensorOverflow = 0, rearCoolingOverflow = 0;
+  items.forEach(item => {
+    const profile = getVisualProfile(item.p);
+    const qty = Math.max(1, Math.floor(Number(item.qty) || 1));
+    if (item.p.category === "Rack Cabinet") return;
+    let target = rackMounted, limit = Math.min(qty, Math.max(1, Number(rackU) + 1));
+    if (profile.mount === "side-rail") { target = sidePdus; limit = Math.min(qty, 10); sidePduOverflow += Math.max(0, qty - limit); }
+    else if (profile.mount === "side-accessory") { target = sensors; limit = Math.min(qty, 8); sensorOverflow += Math.max(0, qty - limit); }
+    else if (profile.mount === "rear-door") { target = rearCooling; limit = Math.min(qty, 1); rearCoolingOverflow += Math.max(0, qty - limit); }
+    else omittedRackCount += Math.max(0, qty - limit);
+    for (let unit = 0; unit < limit; unit++) {
+      target.push({ ...item, instance: unit, profile, key: `${item.p.id}-${unit}` });
+    }
+  });
+  rackMounted.sort((a,b) => (a.profile.priority-b.profile.priority) || a.p.sku.localeCompare(b.p.sku));
+  let nextU = 1;
+  rackMounted.forEach(item => {
+    const height = Math.max(1, Number(item.profile.visualU) || 1);
+    if (nextU + height - 1 <= rackU) {
+      item.startU = nextU;
+      item.visualU = height;
+      nextU += height;
+    } else overflow.push(item);
+  });
+  return {
+    rackMounted, sidePdus, sensors, rearCooling, overflow,
+    overflowCount: overflow.length + omittedRackCount,
+    sidePduOverflow, sensorOverflow, rearCoolingOverflow,
+    usedU: nextU - 1
+  };
+}
+
+function rackBlockHtml(item, rackU, selectedId) {
+  const row = rackU - item.startU - item.visualU + 2;
+  const selected = selectedId === item.p.id ? "selected" : "";
+  const sizeClass = item.visualU === 1 ? "rack-1u" : "";
+  const type = item.profile.abbreviation || "EQP";
+  return `<button class="rack-block rack-${esc(item.p.category.toLowerCase().replace(/[^a-z0-9]+/g,"-"))} ${sizeClass} ${selected}" style="grid-row:${row} / span ${item.visualU}" onclick="state.selectedPartId='${item.p.id}';renderPage()" title="${esc(item.p.category)} · ${item.visualU}U visual footprint · ${esc(item.p.sku)}">
+    <span class="rack-block-icon">${esc(type)}</span><span class="rack-block-label"><b>${esc(item.p.sku)}</b><small>${esc(item.p.category)} · ${item.visualU}U</small></span>
+    <span class="rack-block-actions"><span class="rack-remove" role="button" aria-label="Remove ${esc(item.p.sku)}" onclick="event.stopPropagation();removeBomItem('${item.p.id}',1)">×</span></span>
+  </button>`;
+}
+
+function viewReview() {
+  const r = currentRfq();
+  const items = r.bom.map(i => ({ ...i, p: byId(i.id) })).filter(i => i.p);
+  const selectedItem = items.find(i => i.id === state.selectedPartId) || items[0] || null;
+  const selectedPart = selectedItem?.p || null;
+  const cabinet = items.find(i => i.p.category === "Rack Cabinet")?.p || null;
+  const rackU = Math.max(1, Number(r.cabinetU) || Number(cabinet?.rackUnits) || 42);
+  const layout = buildRackLayout(items, rackU);
+  const total = items.reduce((sum, i) => sum + ((i.p.price || 0) * i.qty), 0);
+  const ruler = [rackU, Math.round(rackU*.83), Math.round(rackU*.67), Math.round(rackU*.5), Math.round(rackU*.33), Math.round(rackU*.17), 1].filter((v,i,a)=>v>0 && a.indexOf(v)===i);
+  const rails = layout.sidePdus.slice(0,2);
+  const extraPdus = layout.sidePdus.slice(2);
+  const selectedProfile = selectedPart ? getVisualProfile(selectedPart) : null;
+  const visualFootprint = selectedProfile ? (selectedProfile.visualU ? `${selectedProfile.visualU}U conceptual footprint` : "0U accessory") : "—";
+  const blockHtml = layout.rackMounted.map(item => rackBlockHtml(item, rackU, state.selectedPartId)).join("");
+  const railHtml = rails.map((item,index)=>`<button class="pdu-rail ${index===0?"left":"right"} ${state.selectedPartId===item.p.id?"selected":""}" onclick="state.selectedPartId='${item.p.id}';renderPage()" title="${esc(item.p.sku)} · Vertical 0U PDU"><span class="pdu-rail-label">${index===0?"A":"B"} · ${esc(item.p.sku)}</span><span class="pdu-rail-outlets">${Array.from({length:18}).map(()=>`<i></i>`).join("")}</span><span class="pdu-rail-remove" onclick="event.stopPropagation();removeBomItem('${item.p.id}',1)">×</span></button>`).join("");
+  const sensorHtml = layout.sensors.map((item,index)=>`<button class="rack-side-marker sensor-marker" style="top:${Math.max(6, 18+index*34)}px" onclick="state.selectedPartId='${item.p.id}';renderPage()" title="${esc(item.p.sku)} · 0U sensor"><b>SNS</b><small>${esc(item.p.sku)}</small><span onclick="event.stopPropagation();removeBomItem('${item.p.id}',1)">×</span></button>`).join("");
+  const rearHtml = layout.rearCooling.slice(0,1).map(item=>`<button class="rack-rear-panel ${state.selectedPartId===item.p.id?"selected":""}" onclick="state.selectedPartId='${item.p.id}';renderPage()" title="${esc(item.p.sku)} · Rear-door cooling"><b>REAR</b><small>${esc(item.p.sku)}</small><span onclick="event.stopPropagation();removeBomItem('${item.p.id}',1)">×</span></button>`).join("");
+  const bomRows = items.map(i=>`<tr class="${state.selectedPartId===i.p.id?"selected-row":""}" onclick="state.selectedPartId='${i.p.id}';renderPage()"><td><b class="mono">${esc(i.p.sku)}</b><span class="cell-sub">${esc(i.p.manufacturer)}</span></td><td>${esc(i.p.category)}</td><td><div class="bom-qty-control" onclick="event.stopPropagation()"><button class="sm" aria-label="Decrease quantity" onclick="adjustBomQty('${i.p.id}',-1)">−</button><input aria-label="Quantity for ${esc(i.p.sku)}" type="number" min="1" max="9999" value="${i.qty}" onchange="setBomQty('${i.p.id}',this.value)" onkeydown="if(event.key==='Enter')this.blur()" /><button class="sm" aria-label="Increase quantity" onclick="adjustBomQty('${i.p.id}',1)">+</button></div></td><td class="mono">${fmtMoney(i.p.price)}</td><td class="mono">${i.p.price==null?"—":fmtMoney(i.p.price*i.qty)}</td><td><button class="sm" aria-label="Remove ${esc(i.p.sku)}" onclick="event.stopPropagation();removeBomItem('${i.p.id}')">×</button></td></tr>`).join("");
+  return `
+    <div class="page-header"><div><div class="eyebrow">03 / Workflow · Assembly</div><h1>Configuration review</h1><p>Conceptual 2D rack elevation. Equipment is shown at category-standard rack footprints, not scaled to each manufacturer’s exact chassis dimensions. Select any component to inspect it or remove it directly from the elevation.</p></div>
+      <div class="field-row review-actions">
+        <button class="ri-action-button" type="button" onclick="go('search')"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v11M2.5 8h11"/></svg><span>Add equipment</span></button>
+        <button class="ri-action-button" type="button" onclick="exportBomCsv()"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1.8h5l3 3v9.4H4zM9 1.8v3h3M8 7v4m-2-2 2 2 2-2"/></svg><span>Export BOM CSV</span></button>
+        <button class="ri-action-button primary" type="button" onclick="printBom()"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 5V2h8v3M4 11H2.5V6.5h11V11H12M4 9h8v5H4z"/><path d="M11 7.8h.5"/></svg><span>Print / Save PDF</span></button>
+      </div>
+    </div>
+    <div class="rack-review-layout">
+      <div class="card rack-visual-card">
+        <div class="card-head"><h2><span class="sec-no">ELEV</span>${rackU}U Rack Elevation</h2><span class="badge mono">${items.length} BOM lines · ${layout.usedU}/${rackU}U occupied</span></div>
+        <div class="rack-stage rack-stage-large">
+          <div class="rack-chassis rack-chassis-large">
+            <div class="rack-ruler rack-ruler-large">${ruler.map(u=>`<span>${u}U</span>`).join("")}</div>
+            <div class="rack-cab rack-cab-large ${state.selectedPartId===cabinet?.id?"cabinet-selected":""}" onclick="${cabinet?`state.selectedPartId='${cabinet.id}';renderPage()`:""}" title="${cabinet?esc(cabinet.sku):"Rack cabinet"}">
+              <div class="rack-cab-header"><span>${cabinet?esc(cabinet.sku):"RACK CABINET"}</span><small>${rackU}U · ${esc(cabinet?.manufacturer || "Cabinet not selected")}</small></div>
+              ${railHtml}
+              <div class="rack-inner rack-inner-large" style="--rack-u:${rackU};grid-template-rows:repeat(${rackU},minmax(0,1fr))">${blockHtml || `<div class="rack-empty">No U-mounted equipment selected</div>`}</div>
+              ${sensorHtml}
+            </div>
+            ${rearHtml}
+          </div>
+        </div>
+        <div class="rack-legend"><span><i class="legend-swatch ups"></i>Power backup</span><span><i class="legend-swatch compute"></i>Compute / network</span><span><i class="legend-swatch pdu"></i>0U PDU rail</span><span><i class="legend-swatch accessory"></i>0U accessory</span></div>
+        <div class="notice">Conceptual elevation only. Visual U footprints are standardized by equipment category. Confirm actual rack units, depth, rail loading, thermal clearance, and mounting before release.</div>
+        ${extraPdus.length ? `<div class="notice">Additional vertical PDUs: ${extraPdus.map(x=>`<button class="sku-link" onclick="state.selectedPartId='${x.p.id}';renderPage()">${esc(x.p.sku)}</button> <button class="sm" onclick="removeBomItem('${x.p.id}',1)">Remove</button>`).join(" · ")}</div>` : ""}
+        ${layout.overflowCount ? `<div class="notice rack-overflow">${layout.overflowCount} U-mounted component(s) exceed the available ${rackU}U visual space or are omitted from the preview. Reduce quantities, increase rack capacity, or remove equipment before release.</div>` : ""}
+        ${layout.sidePduOverflow ? `<div class="notice">${layout.sidePduOverflow} additional vertical PDU instance(s) are beyond the 10-item rail preview limit. BOM quantity is unchanged.</div>` : ""}
+        ${layout.sensorOverflow ? `<div class="notice">${layout.sensorOverflow} additional sensor instance(s) are beyond the visual preview limit. BOM quantity is unchanged.</div>` : ""}
+        ${layout.rearCoolingOverflow ? `<div class="notice">${layout.rearCoolingOverflow} additional rear-door cooling unit(s) are beyond the visual preview limit. BOM quantity is unchanged.</div>` : ""}
+      </div>
+      <div class="rack-detail-column">
+        <div class="card">
+          <div class="card-head"><h2>Selected Part Specification</h2>${selectedPart?`<span class="badge">${esc(selectedPart.category)}</span>`:""}</div>
+          ${selectedPart?`<div class="selected-part-title"><div class="mono">${esc(selectedPart.sku)}</div><p>${esc(selectedPart.manufacturer)} · ${esc(selectedPart.name)}</p></div>
+            <div class="sum-row"><span>Electrical</span><b class="mono">${selectedPart.voltage?`${selectedPart.voltage}V · ${selectedPart.phase}Φ · ${selectedPart.nominalAmps ?? selectedPart.amps}A nominal${selectedPart.continuousAmps?` / ${selectedPart.continuousAmps}A continuous`:""}`:"—"}</b></div>
+            <div class="sum-row"><span>Connector / Mount</span><b class="mono">${esc(selectedPart.plug||"—")} · ${esc(selectedPart.mount||"—")}</b></div>
+            <div class="sum-row"><span>Manufacturer dimensions</span><b class="mono">${selectedPart.rackUnits}U · ${fmtLen(selectedPart.widthMm)} × ${fmtLen(selectedPart.depthMm)}</b></div>
+            <div class="sum-row"><span>Rack visual footprint</span><b class="mono">${visualFootprint}</b></div>
+            <div class="sum-row"><span>Typical location</span><b>${esc(selectedProfile?.location||"—")}</b></div>
+            <div class="sum-row"><span>Unit Price</span><b class="mono">${fmtMoney(selectedPart.price)}</b></div>
+            <div class="field-row" style="margin-top:10px"><button class="sm" onclick="openDetail('${selectedPart.id}')">Full Details</button><button class="sm" onclick="removeBomItem('${selectedPart.id}')">Remove from BOM</button></div>`:`<div class="subtle">Select a component from the rack elevation or BOM.</div>`}
+        </div>
+        <div class="card" style="padding:0;overflow:hidden"><div class="card-head" style="margin:0;padding:10px 14px"><h2>Bill of Materials</h2><span class="mono" style="font-weight:700;font-size:12px">Known-price subtotal: ${fmtMoney(total)}</span></div>
+          <div class="table-wrap" style="border:0"><table><thead><tr><th>SKU</th><th>Category</th><th>Quantity</th><th>Unit Price</th><th>Ext. Price</th><th></th></tr></thead><tbody>${bomRows || `<tr><td colspan="6" class="subtle" style="text-align:center;padding:20px">No equipment selected.</td></tr>`}</tbody></table></div>
+        </div>
+      </div>
+    </div>`;
+}
+
+/* --- 04 EXTENSION SETTINGS --- */
+function viewSettings() {
+  const s = state.extSettings;
+  const pins = [["qty","Rack Qty"],["kw","IT Load / Rack"],["arch","Power Arch"],["voltage","Voltage / Phase"],["depth","Cabinet Depth"],["compliance","Compliance"]];
+  const cardOpts = [["coreSpecs","Core specs (V / A / Outlets)"],["leadTime","Lead time & stock status"],["listPrice","List price"],["matchReason","Match / mismatch explanation"]];
+  return `
+    <div class="page-header"><div><div class="eyebrow">04 / Companion configuration · Export</div><h1>Quick Finder settings</h1><p>Configure the default sections, pinned specifications, and screening behavior for the independent RackIndex browser extension. Export this profile and import it into the extension when you want to update its defaults.</p></div>
+      <div class="field-row"><select class="ri-select-control" style="width:auto" onchange="applyPreset(this.value)"><option value="">Load Role Preset…</option><option value="full">Full Rack Build</option><option value="pdu">PDU-Only Quick Lookup</option><option value="eng">Engineering Spec Check</option></select><button class="ri-action-button" onclick="openJsonModal()">View JSON Config</button><button class="primary ri-action-button" onclick="downloadSettingsJson()">Download settings JSON</button></div>
+    </div>
+    <div class="notice" style="margin:0 0 14px">This page only creates a settings profile. The browser extension stores its own projects, BOMs, and search history locally. No RFQ or project data is linked to this website.</div>
+    <div class="card"><div class="card-head"><h2><span class="sec-no">01</span>Active Sections &amp; Workflow Order</h2><span class="badge">Extension profile</span></div>
+      <div style="display:grid;gap:7px">${s.modules.map((m,i)=>`<div class="mod-row"><button class="toggle ${m.visible?"on":""}" onclick="toggleMod('${m.id}')" aria-label="Toggle ${esc(m.name)}"></button><div class="mod-icon">${esc(m.icon)}</div><div><b style="font-size:12px">${esc(m.name)}</b><span class="cell-sub">${esc(m.hint)}</span></div><div class="seg-group"><button class="${m.mode==="required"?"active":""}" onclick="setModMode('${m.id}','required')">Required</button><button class="${m.mode==="optional"?"active":""}" onclick="setModMode('${m.id}','optional')">Optional</button></div><div class="field-row" style="gap:3px"><button class="sm" ${i===0?"disabled":""} onclick="moveMod(${i},-1)">↑</button><button class="sm" ${i===s.modules.length-1?"disabled":""} onclick="moveMod(${i},1)">↓</button></div><span class="mono subtle" style="font-size:11px">0${i+1}</span></div>`).join("")}</div>
+    </div>
+    <div class="grid-2">
+      <div class="card"><div class="card-head"><h2><span class="sec-no">02</span>Header Summary Pinned Specs</h2><span class="badge mono">${s.pinnedFields.length}/6</span></div><div class="grid-2">${pins.map(([id,lbl])=>`<label class="field-row setting-check"><input type="checkbox" ${s.pinnedFields.includes(id)?"checked":""} onchange="togglePin('${id}',this.checked)" />${lbl}</label>`).join("")}</div></div>
+      <div class="card"><div class="card-head"><h2><span class="sec-no">03</span>Result Card Info Density</h2></div><div class="grid-2">${cardOpts.map(([id,lbl])=>`<label class="field-row setting-check"><input type="checkbox" ${s.cardFields[id]?"checked":""} onchange="state.extSettings.cardFields['${id}']=this.checked;renderPage()" />${lbl}</label>`).join("")}</div></div>
+    </div>
+    <div class="card"><div class="card-head"><h2><span class="sec-no">04</span>Screening &amp; Default Rules</h2></div><div class="grid-4">
+      <div class="setting-toggle"><div><b>Apply RFQ default</b><span class="cell-sub">Pre-filter Quick Finder results</span></div><button class="toggle ${s.screening.defaultApplyRfq?"on":""}" onclick="state.extSettings.screening.defaultApplyRfq=!state.extSettings.screening.defaultApplyRfq;renderPage()"></button></div>
+      <div class="setting-toggle"><div><b>NEC 80% derating</b><span class="cell-sub">Recalculate usable kW</span></div><button class="toggle ${s.screening.necDerating?"on":""}" onclick="state.extSettings.screening.necDerating=!state.extSettings.screening.necDerating;renderPage()"></button></div>
+      <label class="field">Mismatch Items<select onchange="state.extSettings.screening.mismatchMode=this.value;renderPage()"><option value="show" ${s.screening.mismatchMode==="show"?"selected":""}>Show with warning badge</option><option value="hide" ${s.screening.mismatchMode==="hide"?"selected":""}>Hide mismatches</option></select></label>
+      <label class="field">Units<select onchange="state.extSettings.screening.units=this.value;renderPage()"><option value="metric" ${s.screening.units==="metric"?"selected":""}>Metric (mm)</option><option value="imperial" ${s.screening.units==="imperial"?"selected":""}>Imperial (in)</option></select></label>
+    </div><div style="margin-top:12px"><div class="field" style="margin-bottom:6px">Preferred / Allowed OEMs</div><div class="field-row">${MANUFACTURERS.map(o=>`<button class="sm ${s.screening.oems[o]!==false?"primary":""}" onclick="state.extSettings.screening.oems['${esc(o)}']=!(state.extSettings.screening.oems['${esc(o)}']!==false);renderPage()">${esc(o)}</button>`).join("")}</div></div></div>
+    <div class="card"><div class="card-head"><h2><span class="sec-no">05</span>Footer &amp; Save Behavior</h2></div><div class="grid-2"><label class="field">Footer Metric<select onchange="state.extSettings.footerMode=this.value;renderPage()"><option value="price" ${s.footerMode==="price"?"selected":""}>Estimated BOM Price ($)</option><option value="kw" ${s.footerMode==="kw"?"selected":""}>Total IT Load (kW)</option><option value="count" ${s.footerMode==="count"?"selected":""}>BOM Line Count</option></select></label><label class="field">Save Behavior<select onchange="state.extSettings.saveBehavior=this.value;renderPage()"><option value="autosave" ${s.saveBehavior==="autosave"?"selected":""}>Auto-save locally</option><option value="stage" ${s.saveBehavior==="stage"?"selected":""}>Stage in Review tab</option></select></label></div></div>
+  `;
+}
+
+function applyPreset(p) {
+  if (!p) return;
+  const base = defaultExtSettings();
+  if (p === "pdu") {
+    base.modules.forEach(m => m.visible = m.id === "pdu");
+    base.cardFields.listPrice = false;
+    base.footerMode = "count";
+    base.screening.defaultApplyRfq = false;
+  } else if (p === "eng") {
+    base.modules.forEach(m => m.visible = m.id !== "cable");
+    base.screening.necDerating = true;
+    base.cardFields.listPrice = false;
+    base.footerMode = "kw";
+  }
+  state.extSettings = base;
+  renderPage();
+  
+  notify(`Preset loaded: ${p.toUpperCase()}`);
+}
+
+function toggleMod(id) {
+  const m = state.extSettings.modules.find(x => x.id === id);
+  if (m) m.visible = !m.visible;
+  renderPage(); 
+}
+function setModMode(id, mode) {
+  const m = state.extSettings.modules.find(x => x.id === id);
+  if (m) m.mode = mode;
+  renderPage(); 
+}
+function moveMod(idx, dir) {
+  const arr = state.extSettings.modules;
+  const j = idx + dir;
+  if (j < 0 || j >= arr.length) return;
+  [arr[idx], arr[j]] = [arr[j], arr[idx]];
+  renderPage(); 
+}
+function togglePin(id, checked) {
+  const arr = state.extSettings.pinnedFields;
+  if (checked && !arr.includes(id)) {
+    if (arr.length >= 6) { notify("Max 6 pinned fields allowed"); renderPage(); return; }
+    arr.push(id);
+  } else if (!checked) {
+    state.extSettings.pinnedFields = arr.filter(x => x !== id);
+  }
+  renderPage(); 
+}
+
+/* --- 05 CATALOG COVERAGE --- */
+function filteredCoverageProducts() {
+  const q = state.covText.trim().toLowerCase();
+  return PRODUCTS.filter(p => {
+    if (state.covCat !== "Any" && p.category !== state.covCat) return false;
+    if (state.covMfg !== "Any" && p.manufacturer !== state.covMfg) return false;
+    if (state.covStatus !== "Any" && p.status !== state.covStatus) return false;
+    if (q && !`${p.sku} ${p.name} ${p.manufacturer} ${p.category}`.toLowerCase().includes(q)) return false;
+    return true;
+  });
+}
+function renderCoverageRows() {
+  const all = filteredCoverageProducts();
+  const start = (state.covPage - 1) * 50;
+  const rows = all.slice(start, start + 50);
+  return all.length ? rows.map(p => `<tr><td><button class="sku-link" onclick="openDetail('${p.id}')">${esc(p.sku)}</button><span class="cell-sub">${esc(p.name)}</span></td><td>${esc(p.category)}</td><td>${esc(p.manufacturer)}</td><td class="mono">${p.voltage?`${p.voltage}V / ${p.phase}Φ / ${p.amps}A`:"—"}</td><td><span class="badge ${p.status==="Verified"?"pass":p.status==="Conflict"?"err":"warn"}">${esc(p.status)}</span></td><td class="mono">${fmtMoney(p.price)}</td></tr>`).join("") : `<tr><td colspan="6" class="subtle" style="text-align:center;padding:22px">No records match the current filters.</td></tr>`;
+}
+function updateCoverageResults() {
+  const body = document.getElementById("coverageResultsBody");
+  if (!body) return;
+  const rows = filteredCoverageProducts();
+  const pages = Math.max(1, Math.ceil(rows.length / 50));
+  state.covPage = Math.min(pages, Math.max(1, Number(state.covPage) || 1));
+  body.innerHTML = renderCoverageRows();
+  const count = document.getElementById("coverageResultCount");
+  if (count) count.textContent = rangeLabel(rows.length, state.covPage);
+  const pager = document.getElementById("coveragePagination");
+  if (pager) pager.innerHTML = renderPagerHtml(rows.length, state.covPage, "setCoveragePage");
+}
+function setCoveragePage(page) { state.covPage = Math.max(1, Number(page) || 1); updateCoverageResults(); }
+function viewCoverage() {
+  const verified = PRODUCTS.filter(p => p.status === "Verified").length;
+  const rows = filteredCoverageProducts();
+  return `
+    <div class="page-header"><div><div class="eyebrow">05 / Catalog · Coverage</div><h1>Catalog coverage</h1><p>Clean searchable index of the RackIndex catalog across ten equipment categories. Product data is maintained in separate category JSON files shared with the browser extension.</p></div></div>
+    <div class="grid-4" style="margin-bottom:14px"><div class="kpi-box"><b>${PRODUCTS.length}</b><small>Catalog SKUs</small></div><div class="kpi-box"><b>${verified}</b><small>Verified Records</small></div><div class="kpi-box"><b>${CATEGORIES.length}</b><small>Categories</small></div><div class="kpi-box"><b>${MANUFACTURERS.length}</b><small>Manufacturers</small></div></div>
+    <div class="card"><div class="field-row" style="margin-bottom:12px;align-items:end"><label class="field" style="flex:1;min-width:220px">Search SKU, product, category, or manufacturer<input id="coverageSearchInput" value="${esc(state.covText)}" placeholder="Search the catalog..." oninput="state.covText=this.value;state.covPage=1;updateCoverageResults()" /></label><label class="field">Category<select class="ri-select-control" style="width:170px" onchange="state.covCat=this.value;state.covPage=1;renderPage()">${["Any",...CATEGORIES].map(c=>`<option ${state.covCat===c?"selected":""}>${esc(c)}</option>`).join("")}</select></label><label class="field">Manufacturer<select class="ri-select-control" style="width:170px" onchange="state.covMfg=this.value;state.covPage=1;renderPage()">${["Any",...MANUFACTURERS].map(m=>`<option ${state.covMfg===m?"selected":""}>${esc(m)}</option>`).join("")}</select></label><label class="field">Status<select class="ri-select-control" style="width:130px" onchange="state.covStatus=this.value;state.covPage=1;renderPage()">${["Any","Verified","Sample","Conflict","Partial"].map(s=>`<option ${state.covStatus===s?"selected":""}>${s}</option>`).join("")}</select></label><span class="badge mono" id="coverageResultCount">${rangeLabel(rows.length,state.covPage)}</span></div>
+      <div class="table-wrap"><table><thead><tr><th>SKU</th><th>Category</th><th>Manufacturer</th><th>Electrical</th><th>Status</th><th>Price</th></tr></thead><tbody id="coverageResultsBody">${renderCoverageRows()}</tbody></table></div><div id="coveragePagination">${renderPagerHtml(rows.length,state.covPage,"setCoveragePage")}</div>
+    </div>`;
+}
+
+/* --- 06 ANALYSIS MODELS: native page sections, shared shell and navigation --- */
+function viewTools() {
+  const r = currentRfq();
+  const tabs = [["power","01 Power & Capacity"],["density","02 Rack Density"],["energy","03 5-Year Energy"],["matrix","04 Catalog Matrix"]];
+  return `<div class="page-header"><div><div class="eyebrow">06 / Tools &amp; reference · Engineering analysis</div><h1>Analysis models</h1><p>Interactive engineering models for circuit utilization, rack density, energy economics, and catalog fit. These models run inside the configurator and retain their own inputs.</p></div></div>
+    <div class="analysis-models">
+      <div class="analysis-model-summary"><div><small>Active analysis model</small><b id="analysisModelTitle">01 Power &amp; Capacity Zone Curve</b></div><div class="analysis-model-kpis"><div><span>Racks</span><strong id="analysisModelRacks">${Number(r.racks)||10}</strong></div><div><span>IT load / rack</span><strong id="analysisModelKw">${Number(r.loadKw||12).toFixed(1)} kW</strong></div><div><span>Catalog records</span><strong>${PRODUCTS.length.toLocaleString()}</strong></div></div></div>
+      <nav class="analysis-tabs" role="tablist" aria-label="Analysis model navigation">${tabs.map(([id,label])=>`<button class="analysis-tab ${id==="power"?"active":""}" type="button" data-analysis-tab="${id}" role="tab">${label}</button>`).join("")}</nav>
+      <div class="analysis-panels" id="analysisModelPanels"></div>
+    </div>`;
+}
+function initToolsCharts() { initAnalysisModels(); }
+/* ============================================================================
+   6. BOM & DETAIL DRAWER ACTIONS
+   ============================================================================ */
+function addBomItem(id, quantity = 1) {
+  const r = currentRfq();
+  const addQty = Math.max(1, Math.min(9999, Math.floor(Number(quantity) || 1)));
+  const hit = r.bom.find(x => x.id === id);
+  if (hit) hit.qty = Math.min(9999, Math.max(1, Number(hit.qty) || 1) + addQty);
+  else r.bom.push({ id, qty: addQty });
+  state.selectedPartId = id;
+  renderChrome();
+  if (state.page === "review") renderPage();
+  notify(`${byId(id).sku} · ${addQty} added to ${r.id}`);
+}
+
+function setBomQty(id, value) {
+  const hit = currentRfq().bom.find(x => x.id === id);
+  if (!hit) return;
+  hit.qty = Math.max(1, Math.min(9999, Math.floor(Number(value) || 1)));
+  renderChrome();
+  if (state.page === "review") renderPage();
+}
+function adjustBomQty(id, delta) {
+  const hit = currentRfq().bom.find(x => x.id === id);
+  if (!hit) return;
+  const next = Math.max(1, Math.min(9999, (Number(hit.qty) || 1) + Number(delta || 0)));
+  setBomQty(id, next);
+}
+
+function removeBomItem(id, qtyToRemove = Infinity) {
+  const r = currentRfq();
+  const hit = r.bom.find(x => x.id === id);
+  if (!hit) return;
+  if (Number.isFinite(qtyToRemove) && hit.qty > qtyToRemove) hit.qty -= qtyToRemove;
+  else r.bom = r.bom.filter(x => x.id !== id);
+  if (!r.bom.some(x => x.id === state.selectedPartId)) state.selectedPartId = r.bom[0]?.id || null;
+  renderChrome();
+  if (state.page === "review") renderPage();
+  notify(`${byId(id)?.sku || "Item"} removed from ${r.id}`);
+}
+
+function downloadTextFile(filename, content, mimeType = "application/json") {
+  const blob = new Blob([content], { type: mimeType });
+  const url = URL.createObjectURL(blob);
+  const anchor = document.createElement("a");
+  anchor.href = url;
+  anchor.download = filename;
+  anchor.style.display = "none";
+  document.body.appendChild(anchor);
+  anchor.click();
+  anchor.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+function exportBomCsv() {
+  const r = currentRfq();
+  const rows = [["RFQ","SKU","Category","Manufacturer","Quantity","Unit Price USD","Extended Price USD","Voltage","Phase","Nominal Amps","Rated Continuous Amps","Input Plug","Mount","Rack Units","Notes"]];
+  r.bom.forEach(item => {
+    const p = byId(item.id); if (!p) return;
+    rows.push([r.id,p.sku,p.category,p.manufacturer,item.qty,p.price ?? "",p.price==null?"":p.price*item.qty,p.voltage,p.phase,p.nominalAmps ?? p.amps,p.continuousAmps,p.plug,p.mount,p.rackUnits,p.notes]);
+  });
+  const csv = rows.map(row => row.map(v => `"${String(v ?? "").replace(/"/g,'""')}"`).join(",")).join("\r\n");
+  downloadTextFile(`${r.id}-BOM.csv`, csv, "text/csv;charset=utf-8");
+}
+
+function printBom() {
+  const r = currentRfq();
+  const items = r.bom.map(i => ({ ...i, p: byId(i.id) })).filter(i => i.p);
+  const knownSubtotal = items.reduce((sum, i) => sum + (i.p.price == null ? 0 : Number(i.p.price) * Number(i.qty)), 0);
+  const unpriced = items.filter(i => i.p.price == null).length;
+  const totalQty = items.reduce((sum, i) => sum + Number(i.qty || 0), 0);
+  const rows = items.map(i => `<tr><td><b>${esc(i.p.sku)}</b><br><small>${esc(i.p.manufacturer)} · ${esc(i.p.name)}</small></td><td>${esc(i.p.category)}</td><td>${i.qty}</td><td>${i.p.price==null?"Not available":fmtMoney(i.p.price)}</td><td>${i.p.price==null?"Not available":fmtMoney(i.p.price*i.qty)}</td></tr>`).join("");
+  const target = document.getElementById("printRoot");
+  target.innerHTML = `<article class="print-report">
+    <div class="print-brand"><div><b>RackIndex</b><br><span>Application Engineering · Preliminary RFQ BOM</span></div><span>V0.8 · ${new Date().toLocaleDateString()}</span></div>
+    <h1>${esc(r.name)}</h1><div>${esc(r.customer || "Customer not specified")} · ${esc(r.id)}</div>
+    <div class="print-meta">
+      <div><small>Rack quantity</small><b>${Number(r.racks)||0}</b></div>
+      <div><small>IT load per rack</small><b>${Number(r.loadKw||0).toFixed(1)} kW</b></div>
+      <div><small>Total IT load</small><b>${(Number(r.racks||0)*Number(r.loadKw||0)).toFixed(1)} kW</b></div>
+      <div><small>Power architecture</small><b>${esc(r.arch)}</b></div>
+      <div><small>Electrical envelope</small><b>${esc(r.voltage)} V · ${esc(r.phase)}Φ · ${esc(r.amps)} A</b></div>
+      <div><small>Cabinet</small><b>${esc(r.cabinetU)}U · ${esc(r.depthMm)} mm depth</b></div>
+    </div>
+    <h2>Equipment bill of materials</h2>
+    <table><thead><tr><th>Manufacturer / SKU</th><th>Category</th><th>Qty</th><th>Unit price</th><th>Extended price</th></tr></thead><tbody>${rows || '<tr><td colspan="5">No equipment selected.</td></tr>'}</tbody></table>
+    <div class="print-total">${totalQty} total units · Known-price subtotal: ${fmtMoney(knownSubtotal)}</div>
+    <h2>Engineering notes</h2><p>${esc(r.notes || "No project notes provided.")}</p>
+    <p class="print-note">This document is an engineering pre-screen and working equipment list, not a purchase order or supplier quotation. ${unpriced ? `${unpriced} BOM line(s) do not have a public price observation.` : "All BOM lines have a displayed public price observation."} Public price observations may be historical and are not guaranteed supplier pricing. Confirm manufacturer specifications, electrical compatibility, mechanical fit, thermal clearances, branch balance, approvals, lead times, and actual pricing before procurement or release.</p>
+  </article>`;
+  window.print();
+}
+
+function detailValue(value, key="") {
+  if (value === null || value === undefined || value === "") return "";
+  if (typeof value === "boolean") return value ? "Yes" : "No";
+  if (typeof value === "number") return Number.isInteger(value) ? value.toLocaleString("en-US") : value.toLocaleString("en-US", {maximumFractionDigits:4});
+  return String(value);
+}
+function detailFieldRow(label, value) {
+  const text = detailValue(value, label);
+  if (!text) return "";
+  const urlField = /URL$/i.test(label) && /^https?:\/\//i.test(text);
+  return `<div class="detail-field-row"><span>${esc(label)}</span><b>${urlField?`<a href="${esc(text)}" target="_blank" rel="noopener noreferrer">Open source ↗</a>`:esc(text)}</b></div>`;
+}
+function renderProductDetailGroups(p) {
+  const source = p.sourceFields || null;
+  if (source) {
+    const groups = DETAIL_FIELD_GROUPS.groups || [];
+    const sourceGroups = groups.map((group, index) => {
+      const fields = group.fields.map(field => detailFieldRow(field, source[field])).filter(Boolean).join("");
+      if (!fields) return "";
+      return `<details class="detail-group" ${index===0 || index===1 ? "open" : ""}><summary>${esc(group.title)} <span class="subtle">${group.fields.filter(f=>source[f]!==null&&source[f]!==undefined&&source[f]!=="").length} fields</span></summary><div class="detail-group-body">${fields}</div></details>`;
+    }).join("");
+    const commercial = [detailFieldRow("Public price observation (USD)",p.price),detailFieldRow("Lead time / stock",p.leadTime),detailFieldRow("Catalog status",p.status)].filter(Boolean).join("");
+    return sourceGroups + (commercial ? `<details class="detail-group"><summary>Commercial &amp; catalog metadata</summary><div class="detail-group-body">${commercial}</div></details>` : "");
+  }
+  const groups = [
+    ["Product identity", [["Category",p.category],["Manufacturer",p.manufacturer],["SKU",p.sku],["Product name",p.name],["Status",p.status],["Notes",p.notes]]],
+    ["Electrical & capacity", [["Voltage (V)",p.voltage],["Phase",p.phase],["Input plug",p.plug],["Nominal current (A)",p.nominalAmps ?? p.amps],["Rated continuous current (A)",p.continuousAmps],["Rated capacity (kW)",p.ratedKw],["Estimated capacity (kW)",p.estimatedKw],["Usable kVA",p.usableKva],["C13 outlets",p.c13],["C19 outlets",p.c19],["Combo outlets",p.combo]]],
+    ["Mechanical & mounting", [["Mount",p.mount],["Rack units",p.rackUnits],["Height (mm)",p.heightMm],["Width (mm)",p.widthMm],["Depth (mm)",p.depthMm]]],
+    ["Commercial & documentation", [["Price (USD)",p.price],["Lead time",p.leadTime],["Product URL",p.productUrl],["Datasheet URL",p.datasheetUrl]]]
+  ];
+  return groups.map(([title,fields],i)=>{const rows=fields.map(([k,v])=>detailFieldRow(k,v)).filter(Boolean).join("");return rows?`<details class="detail-group" ${i===0?"open":""}><summary>${esc(title)}</summary><div class="detail-group-body">${rows}</div></details>`:""}).join("");
+}
+
+function openDetail(id) {
+  const p = byId(id);
+  if (!p) return;
+  const ev = evaluateSku(p, true);
+  const sourceCount = p.sourceFields ? `${p.sourceFieldCount || 0} of 71 source fields populated` : "Supplemental catalog record";
+  const snapshot = [
+    ["Voltage",p.voltage ? `${p.voltage} V` : "—"],
+    ["Nominal current",(p.nominalAmps ?? p.amps) ? `${p.nominalAmps ?? p.amps} A` : "—"],
+    ["Continuous current",p.continuousAmps ? `${p.continuousAmps} A` : "—"],
+    ["Capacity",p.ratedKw ? `${Number(p.ratedKw).toFixed(2)} kW` : "—"],
+    ["Mount",p.mount || "—"],
+    ["Outlets",`${p.c13||0} C13 · ${p.c19||0} C19 · ${p.combo||0} combo`],
+    ["Price",fmtMoney(p.price)]
+  ];
+  document.getElementById("detailContent").innerHTML = `
+    <div class="detail-head">
+      <div class="field-row between" style="margin-bottom:10px"><div class="eyebrow" style="margin:0">Technical specification</div><button class="sm" onclick="closeDetail()">× Close</button></div>
+      <div class="selected-part-title"><div class="mono" style="font-size:20px">${esc(p.sku)}</div><p>${esc(p.manufacturer)} · ${esc(p.name)}</p></div>
+      <div class="field-row" style="margin-top:8px">${statusBadge(ev)}<span class="badge">${esc(p.status)}</span><span class="badge">${esc(p.category)}</span></div>
+      <div class="detail-snapshot">${snapshot.map(([k,v])=>`<div><small>${esc(k)}</small><b>${esc(v)}</b></div>`).join("")}</div>
+      <div class="subtle" style="font-size:10px;margin-top:8px">${esc(sourceCount)} · Scroll for the complete source record.</div>
+    </div>
+    <div class="detail-scroll" data-wheel-scroll>
+      <div class="notice" style="margin:0 0 10px"><b>${esc(ev.reason)}</b>${p.notes?`<div style="margin-top:4px">${esc(p.notes)}</div>`:""}</div>
+      ${renderProductDetailGroups(p)}
+    </div>
+    <div class="detail-footer">
+      <div class="field-row" style="align-items:end;margin-bottom:8px"><label class="field" style="max-width:140px">Quantity to add<input id="detailAddQty" type="number" min="1" max="9999" value="1" /></label><span class="subtle" style="font-size:10px;flex:1">One BOM line, quantity shown as separate rack units where applicable.</span></div>
+      <button class="primary" style="width:100%" onclick="addBomItem('${p.id}',document.getElementById('detailAddQty').value);closeDetail()">+ Add to Active BOM</button>
+    </div>
+  `;
+  document.getElementById("detailDrawer").classList.remove("hidden");
+  const scroll = document.querySelector(".detail-scroll");
+  if (scroll) scroll.scrollTop = 0;
+}
+
+function closeDetail() { document.getElementById("detailDrawer").classList.add("hidden"); }
+
+/* 7. QUICK FINDER SETTINGS EXPORT */
+function downloadSettingsJson() {
+  const payload = { schemaVersion:"1.0.0", productSchema:"../catalog/product-template.json", settings:state.extSettings };
+  downloadTextFile("rackindex-quick-finder-settings.json", JSON.stringify(payload, null, 2));
+  notify("Quick Finder settings exported.");
+}
+
+/* ============================================================================
+   9. JSON CONFIG MODAL
+   ============================================================================ */
+function openJsonModal() {
+  document.getElementById("jsonOutput").textContent = JSON.stringify(state.extSettings, null, 2);
+  document.getElementById("jsonCopyMsg").textContent = "";
+  document.getElementById("jsonModal").classList.remove("hidden");
+}
+function closeJsonModal() { document.getElementById("jsonModal").classList.add("hidden"); }
+function copyJsonConfig() {
+  const ta = document.createElement("textarea");
+  ta.value = document.getElementById("jsonOutput").textContent;
+  ta.style.position = "fixed";
+  ta.style.opacity = "0";
+  document.body.appendChild(ta);
+  ta.select();
+  document.execCommand("copy");
+  document.body.removeChild(ta);
+  document.getElementById("jsonCopyMsg").textContent = "Copied to clipboard.";
+}
+
+
+    // =========================================================================
+    // GLOBAL CHART DEFAULTS & UTILITIES
+    // =========================================================================
+    if (typeof Chart !== 'undefined') Chart.defaults.color = '#475467';
+    if (typeof Chart !== 'undefined') Chart.defaults.font.family = "'Inter', system-ui, sans-serif";
+    if (typeof Chart !== 'undefined') Chart.defaults.borderColor = '#d0d5dd';
+
+    const analysisState = {
+      activeTab: 'power',
+      // Power tool
+      pwrLoad: 12,
+      pwrVoltage: '208-3',
+      pwrAmps: 60,
+      pwrArch: 'ab',
+      // Density tool
+      denLoad: 12,
+      denQty: 10,
+      denSeg: 'all',
+      // Energy tool
+      engRacks: 10,
+      engKw: 12,
+      engRate: 0.12,
+      engPue: 1.45,
+      // Matrix tool
+      matC13: 12,
+      matC19: 4,
+      matArch: 'all',
+      selectedCell: { row: 2, col: 5 }, // 208V 3Φ, 17.3kW
+    };
+
+    // Rated kW calculation helpers
+    function getRatedKw(voltageKey, amps) {
+      if (voltageKey === '120-1') return (120 * amps) / 1000;
+      if (voltageKey === '208-1') return (208 * amps) / 1000;
+      if (voltageKey === '208-3') return (208 * amps * Math.sqrt(3)) / 1000;
+      if (voltageKey === '415-3') return (415 * amps * Math.sqrt(3)) / 1000;
+      return 21.6;
+    }
+
+    function getVoltageLabel(key) {
+      const map = { '120-1': '120V 1Φ', '208-1': '208V 1Φ', '208-3': '208V 3Φ', '415-3': '415V 3Φ' };
+      return map[key] || key;
+    }
+
+    function syncTopBar() {
+      const titles = {
+        power: '01 Power & Capacity Zone Curve',
+        density: '02 Rack Density Market Benchmark',
+        energy: '03 5-Year Energy & Efficiency Curve',
+        matrix: '04 Catalog Spec Sweet-Spot Matrix',
+      };
+      const title = document.getElementById('analysisModelTitle');
+      const racksEl = document.getElementById('analysisModelRacks');
+      const kwEl = document.getElementById('analysisModelKw');
+      if (title) title.textContent = titles[analysisState.activeTab];
+      const r = currentRfq();
+      const racks = analysisState.activeTab === 'energy' ? analysisState.engRacks : analysisState.activeTab === 'density' ? analysisState.denQty : Number(r.racks || 10);
+      const kw = analysisState.activeTab === 'power' ? analysisState.pwrLoad : analysisState.activeTab === 'density' ? analysisState.denLoad : analysisState.engKw;
+      if (racksEl) racksEl.textContent = racks;
+      if (kwEl) kwEl.textContent = Number(kw).toFixed(1) + ' kW';
+    }
+
+    // =========================================================================
+    // Native tab navigation within the RackIndex page.
+    function switchAnalysisTab(target, sync = true) {
+      analysisState.activeTab = target;
+      const root = document.getElementById('analysisModelPanels');
+      if (!root) return;
+      root.querySelectorAll('.analysis-panel').forEach(panel => panel.classList.toggle('hidden', panel.dataset.analysisPanel !== target));
+      document.querySelectorAll('.analysis-tab').forEach(btn => btn.classList.toggle('active', btn.dataset.analysisTab === target));
+      if (sync) syncTopBar();
+      requestAnimationFrame(() => {
+        if (target === 'power' && powerChart) powerChart.resize();
+        if (target === 'density' && densityChart) densityChart.resize();
+        if (target === 'energy' && energyChart) energyChart.resize();
+      });
+    }
+
+    // CHART 1: POWER & CAPACITY ZONE CURVE
+    // =========================================================================
+    const powerZonesPlugin = {
+      id: 'powerZones',
+      beforeDraw(chart) {
+        const { ctx, chartArea, scales } = chart;
+        if (!chartArea) return;
+        const { left, right, top, bottom } = chartArea;
+        const y = scales.y;
+
+        const y100 = Math.max(top, y.getPixelForValue(100));
+        const y80 = Math.max(top, Math.min(bottom, y.getPixelForValue(80)));
+        const y70 = Math.max(top, Math.min(bottom, y.getPixelForValue(70)));
+        const y40 = Math.max(top, Math.min(bottom, y.getPixelForValue(40)));
+        const y0 = bottom;
+
+        ctx.save();
+        // Blue (<40%)
+        ctx.fillStyle = 'rgba(59, 130, 246, 0.10)';
+        ctx.fillRect(left, y40, right - left, y0 - y40);
+        // Emerald (40-70%)
+        ctx.fillStyle = 'rgba(16, 185, 129, 0.13)';
+        ctx.fillRect(left, y70, right - left, y40 - y70);
+        // Amber (70-80%)
+        ctx.fillStyle = 'rgba(245, 158, 11, 0.16)';
+        ctx.fillRect(left, y80, right - left, y70 - y80);
+        // Red (>80%)
+        ctx.fillStyle = 'rgba(239, 68, 68, 0.15)';
+        ctx.fillRect(left, top, right - left, y80 - top);
+
+        // NEC 80% Dashed Line
+        ctx.beginPath();
+        ctx.setLineDash([5, 5]);
+        ctx.strokeStyle = 'rgba(245, 158, 11, 0.85)';
+        ctx.lineWidth = 1.25;
+        ctx.moveTo(left, y80);
+        ctx.lineTo(right, y80);
+        ctx.stroke();
+
+        ctx.fillStyle = '#fbbf24';
+        ctx.font = '600 10px JetBrains Mono, monospace';
+        ctx.fillText('NEC 80% CONTINUOUS LIMIT', left + 8, y80 - 6);
+        ctx.restore();
+      },
+      afterDraw(chart) {
+        const { ctx, chartArea, scales } = chart;
+        if (!chartArea) return;
+        const x = scales.x;
+        const y = scales.y;
+
+        const targetX = x.getPixelForValue(analysisState.pwrLoad);
+        const rated = getRatedKw(analysisState.pwrVoltage, analysisState.pwrAmps);
+        const effectiveRated = analysisState.pwrArch === 'ab' ? rated : rated; // Per-feed worst-case failover
+        const utilPct = (analysisState.pwrLoad / effectiveRated) * 100;
+        const clampedPct = Math.min(120, utilPct);
+        const targetY = y.getPixelForValue(clampedPct);
+
+        if (targetX < chartArea.left || targetX > chartArea.right) return;
+
+        ctx.save();
+        // Vertical crosshair
+        ctx.beginPath();
+        ctx.setLineDash([3, 3]);
+        ctx.strokeStyle = '#64748b';
+        ctx.lineWidth = 1.5;
+        ctx.moveTo(targetX, chartArea.top);
+        ctx.lineTo(targetX, chartArea.bottom);
+        ctx.stroke();
+
+        // Point dot
+        ctx.setLineDash([]);
+        ctx.beginPath();
+        ctx.arc(targetX, targetY, 5.5, 0, Math.PI * 2);
+        const dotColor = utilPct > 80 ? '#ef4444' : utilPct >= 70 ? '#f59e0b' : utilPct >= 40 ? '#10b981' : '#3b82f6';
+        ctx.fillStyle = dotColor;
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = '#ffffff';
+        ctx.stroke();
+
+        // Callout pill
+        const label = `${analysisState.pwrLoad.toFixed(1)} kW (${utilPct.toFixed(0)}%)`;
+        ctx.font = '600 11px JetBrains Mono, monospace';
+        const tw = ctx.measureText(label).width;
+        const bx = Math.min(chartArea.right - tw - 16, Math.max(chartArea.left + 4, targetX - tw / 2 - 8));
+        const by = chartArea.top + 8;
+
+        ctx.fillStyle = '#111317';
+        ctx.strokeStyle = dotColor;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.roundRect(bx, by, tw + 16, 22, 3);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#ffffff';
+        ctx.fillText(label, bx + 8, by + 14.5);
+        ctx.restore();
+      }
+    };
+
+    let powerChart;
+    function initPowerChart() {
+      const ctx = document.getElementById('powerChart').getContext('2d');
+      powerChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+          datasets: [{
+            label: 'Circuit Utilization %',
+            data: [],
+            borderColor: '#e8eef2',
+            borderWidth: 2,
+            pointRadius: 0,
+            pointHoverRadius: 5,
+            pointHoverBackgroundColor: '#e8eef2',
+            tension: 0,
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'nearest', intersect: false, axis: 'x' },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: 'rgba(8, 14, 19, 0.84)',
+              borderColor: 'rgba(148, 163, 184, 0.30)',
+              borderWidth: 1,
+              titleColor: '#f0f5f7',
+              bodyColor: '#d3dde4',
+              padding: 10,
+              cornerRadius: 4,
+              displayColors: false,
+              titleFont: { family: 'JetBrains Mono', size: 11 },
+              bodyFont: { family: 'JetBrains Mono', size: 11 },
+              callbacks: {
+                title: items => `Rack Load: ${items[0].parsed.x.toFixed(1)} kW`,
+                label: item => {
+                  const pct = item.parsed.y;
+                  const zone = pct > 80 ? 'Overload (>80%)' : pct >= 70 ? 'Derated Limit (70-80%)' : pct >= 40 ? 'Optimal (40-70%)' : 'Light / Stranded (<40%)';
+                  return [`Utilization: ${pct.toFixed(1)}%`, `Zone: ${zone}`];
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              type: 'linear',
+              min: 0,
+              max: 40,
+              title: { display: true, text: 'IT Rack Load (kW)', color: '#9aaab6', font: { size: 11 } },
+              grid: { color: 'rgba(148, 163, 184, 0.15)' },
+              ticks: { stepSize: 5, font: { family: 'JetBrains Mono', size: 10 } }
+            },
+            y: {
+              min: 0,
+              max: 120,
+              title: { display: true, text: 'Circuit Utilization (%)', color: '#9aaab6', font: { size: 11 } },
+              grid: { color: 'rgba(148, 163, 184, 0.15)' },
+              ticks: {
+                stepSize: 20,
+                callback: v => v + '%',
+                font: { family: 'JetBrains Mono', size: 10 }
+              }
+            }
+          }
+        },
+        plugins: [powerZonesPlugin]
+      });
+    }
+
+    function updatePowerTool() {
+      const rated = getRatedKw(analysisState.pwrVoltage, analysisState.pwrAmps);
+      const derated = rated * 0.8;
+      // In A/B failover, worst-case assumes one feed carries 100% of rack IT load
+      const activePct = (analysisState.pwrLoad / rated) * 100;
+      const headroom = derated - analysisState.pwrLoad;
+
+      document.getElementById('pwrLoadVal').textContent = analysisState.pwrLoad.toFixed(1);
+      document.getElementById('kpiRatedKw').textContent = `${rated.toFixed(1)} kW`;
+      document.getElementById('kpiDeratedKw').textContent = `${derated.toFixed(1)} kW`;
+      document.getElementById('kpiDeratedSub').textContent = analysisState.pwrArch === 'ab'
+        ? 'Worst-case single-feed limit'
+        : 'NEC 80% continuous limit';
+      document.getElementById('kpiActivePct').textContent = `${activePct.toFixed(1)}%`;
+      document.getElementById('kpiActiveSub').textContent = analysisState.pwrArch === 'ab'
+        ? `${(activePct / 2).toFixed(1)}% per feed normal · ${activePct.toFixed(1)}% failover`
+        : 'Single feed utilization';
+
+      const headroomEl = document.getElementById('kpiHeadroomKw');
+      headroomEl.textContent = `${headroom >= 0 ? '+' : ''}${headroom.toFixed(1)} kW`;
+      headroomEl.className = `font-mono text-xl sm:text-2xl font-semibold mt-1.5 ${headroom < 0 ? 'text-red-700' : headroom < rated * 0.1 ? 'text-amber-700' : 'text-emerald-700'}`;
+
+      // Badge
+      const badge = document.getElementById('powerStatusBadge');
+      if (activePct > 80) {
+        badge.className = 'inline-flex items-center gap-2 px-3 py-1 rounded border text-xs font-mono shrink-0 bg-red-500/10 border-red-500/40 text-red-700';
+        badge.textContent = '● Overload (>80%)';
+      } else if (activePct >= 70) {
+        badge.className = 'inline-flex items-center gap-2 px-3 py-1 rounded border text-xs font-mono shrink-0 bg-amber-500/10 border-amber-500/40 text-amber-700';
+        badge.textContent = '● Derated Limit (70–80%)';
+      } else if (activePct >= 40) {
+        badge.className = 'inline-flex items-center gap-2 px-3 py-1 rounded border text-xs font-mono shrink-0 bg-emerald-500/10 border-emerald-500/40 text-emerald-700';
+        badge.textContent = '● Optimal Zone (40–70%)';
+      } else {
+        badge.className = 'inline-flex items-center gap-2 px-3 py-1 rounded border text-xs font-mono shrink-0 bg-blue-500/10 border-blue-500/40 text-blue-700';
+        badge.textContent = '● Light / Stranded (<40%)';
+      }
+
+      document.getElementById('powerChartTitle').textContent =
+        `${getVoltageLabel(analysisState.pwrVoltage)} · ${analysisState.pwrAmps}A (${analysisState.pwrArch === 'ab' ? 'A/B Failover' : 'Single Feed'}) — Circuit Utilization Curve`;
+
+      const pts = [];
+      for (let x = 0; x <= 40; x += 0.5) {
+        pts.push({ x, y: (x / rated) * 100 });
+      }
+      powerChart.data.datasets[0].data = pts;
+      powerChart.update('none');
+      syncTopBar();
+    }
+
+    // =========================================================================
+    // CHART 2: RACK DENSITY MARKET BENCHMARK
+    // =========================================================================
+    function marketPdf(kw) {
+      // Composite multi-modal simulated distribution matching real-world tiers
+      const enterprise = 0.042 * Math.exp(-Math.pow((kw - 4.5) / 2.6, 2));
+      const colo = 0.068 * Math.exp(-Math.pow((kw - 11.5) / 5.2, 2));
+      const hpc = 0.026 * Math.exp(-Math.pow((kw - 24) / 8.5, 2));
+      const ai = 0.011 * Math.exp(-Math.pow((kw - 55) / 18, 2));
+      return (enterprise + colo + hpc + ai) * 100;
+    }
+
+    const densityMarkerPlugin = {
+      id: 'densityMarker',
+      beforeDraw(chart) {
+        const { ctx, chartArea, scales } = chart;
+        if (!chartArea) return;
+        const x = scales.x;
+        const segRanges = {
+          enterprise: [2, 6, 'rgba(59,130,246,0.14)'],
+          colo: [7, 15, 'rgba(16,185,129,0.14)'],
+          hpc: [16, 35, 'rgba(245,158,11,0.14)'],
+          ai: [36, 100, 'rgba(168,85,247,0.14)'],
+        };
+        if (analysisState.denSeg !== 'all' && segRanges[analysisState.denSeg]) {
+          const [start, end, col] = segRanges[analysisState.denSeg];
+          const x1 = x.getPixelForValue(start);
+          const x2 = x.getPixelForValue(end);
+          ctx.save();
+          ctx.fillStyle = col;
+          ctx.fillRect(x1, chartArea.top, x2 - x1, chartArea.bottom - chartArea.top);
+          ctx.restore();
+        }
+      },
+      afterDraw(chart) {
+        const { ctx, chartArea, scales } = chart;
+        if (!chartArea) return;
+        const x = scales.x;
+        const y = scales.y;
+        const val = analysisState.denLoad;
+        const px = x.getPixelForValue(val);
+        const py = y.getPixelForValue(marketPdf(val));
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.setLineDash([4, 4]);
+        ctx.strokeStyle = '#10b981';
+        ctx.lineWidth = 1.5;
+        ctx.moveTo(px, chartArea.top);
+        ctx.lineTo(px, chartArea.bottom);
+        ctx.stroke();
+
+        ctx.setLineDash([]);
+        ctx.beginPath();
+        ctx.arc(px, py, 6, 0, Math.PI * 2);
+        ctx.fillStyle = '#10b981';
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = '#ffffff';
+        ctx.stroke();
+        ctx.restore();
+      }
+    };
+
+    let densityChart;
+    function initDensityChart() {
+      const ctx = document.getElementById('densityChart').getContext('2d');
+      const labels = [];
+      const data = [];
+      for (let kw = 1; kw <= 100; kw++) {
+        labels.push(kw);
+        data.push(marketPdf(kw));
+      }
+
+      densityChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+          datasets: [{
+            label: 'Relative Market Share',
+            data: labels.map((x, i) => ({ x, y: data[i] })),
+            borderColor: '#d4d4d8',
+            borderWidth: 2,
+            fill: true,
+            backgroundColor: 'rgba(255, 255, 255, 0.06)',
+            pointRadius: 0,
+            tension: 0.35,
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'nearest', intersect: false, axis: 'x' },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: 'rgba(8, 14, 19, 0.84)',
+              borderColor: 'rgba(148, 163, 184, 0.30)',
+              borderWidth: 1,
+              titleColor: '#f0f5f7',
+              bodyColor: '#d3dde4',
+              padding: 10,
+              cornerRadius: 4,
+              displayColors: false,
+              titleFont: { family: 'JetBrains Mono', size: 11 },
+              bodyFont: { family: 'JetBrains Mono', size: 11 },
+              callbacks: {
+                title: items => `Density: ${items[0].parsed.x} kW / Rack`,
+                label: item => {
+                  const kw = item.parsed.x;
+                  const tier = kw <= 6 ? 'Legacy Enterprise' : kw <= 15 ? 'Standard Colocation' : kw <= 35 ? 'High-Density Compute' : 'AI / Liquid-Cooled';
+                  return [`Rel. Density Share: ${item.parsed.y.toFixed(2)}`, `Tier: ${tier}`];
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              type: 'linear',
+              min: 1,
+              max: 100,
+              title: { display: true, text: 'Rack Power Density (kW / Rack)', color: '#9aaab6', font: { size: 11 } },
+              grid: { color: 'rgba(148, 163, 184, 0.15)' },
+              ticks: { stepSize: 10, font: { family: 'JetBrains Mono', size: 10 } }
+            },
+            y: {
+              min: 0,
+              title: { display: true, text: 'Market Share Density Index', color: '#9aaab6', font: { size: 11 } },
+              grid: { color: 'rgba(148, 163, 184, 0.15)' },
+              ticks: { display: false }
+            }
+          }
+        },
+        plugins: [densityMarkerPlugin]
+      });
+    }
+
+    function updateDensityTool() {
+      const kw = analysisState.denLoad;
+      const qty = Math.max(1, analysisState.denQty);
+      document.getElementById('denLoadVal').textContent = kw;
+      document.getElementById('denMarkerText').textContent = `${kw} kW`;
+
+      // Calculate cumulative percentile
+      let totalArea = 0, areaBelow = 0;
+      for (let i = 1; i <= 100; i++) {
+        const v = marketPdf(i);
+        totalArea += v;
+        if (i <= kw) areaBelow += v;
+      }
+      const pct = Math.min(99, Math.max(1, Math.round((areaBelow / totalArea) * 100)));
+      const suffix = pct % 10 === 1 && pct !== 11 ? 'st' : pct % 10 === 2 && pct !== 12 ? 'nd' : pct % 10 === 3 && pct !== 13 ? 'rd' : 'th';
+      document.getElementById('denPercentile').textContent = `${pct}${suffix}`;
+
+      const tier = kw <= 6 ? 'Legacy Enterprise Tier' : kw <= 15 ? 'Standard Colo Tier' : kw <= 35 ? 'High-Density Compute Tier' : 'AI / Liquid-Cooled Tier';
+      document.getElementById('denTierLabel').textContent = tier;
+
+      const totalKw = kw * qty;
+      document.getElementById('denTotalLoad').textContent = totalKw >= 1000 ? `${(totalKw / 1000).toFixed(2)} MW` : `${totalKw.toLocaleString()} kW`;
+      document.getElementById('denTotalLoadSub').textContent = `${(totalKw / 1000).toFixed(3)} MW across ${qty} racks`;
+
+      // Cooling Recommendation
+      let cool = 'Perimeter Room Air (CRAC/CRAH)';
+      let coolSub = 'Hot/cold aisle airflow';
+      if (kw > 6 && kw <= 15) {
+        cool = 'In-Row / Contained Aisle';
+        coolSub = 'Air-assisted containment';
+      } else if (kw > 15 && kw <= 35) {
+        cool = 'Rear-Door Heat Exchanger';
+        coolSub = 'Hybrid air + chilled water';
+      } else if (kw > 35) {
+        cool = 'Direct-to-Chip Liquid';
+        coolSub = 'CDU + cold plate manifold';
+      }
+      document.getElementById('denCooling').textContent = cool;
+      document.getElementById('denCoolingSub').textContent = coolSub;
+
+      // Simulated catalog match %
+      let matchPct = 86;
+      if (kw <= 6) matchPct = 62 + (kw * 2);
+      else if (kw <= 18) matchPct = 88 - Math.abs(kw - 11) * 1.2;
+      else if (kw <= 40) matchPct = Math.max(24, 65 - (kw - 18) * 1.8);
+      else matchPct = Math.max(6, 22 - (kw - 40) * 0.28);
+
+      const mRound = Math.round(matchPct);
+      document.getElementById('denMatchPct').textContent = `${mRound}%`;
+      document.getElementById('denMatchCount').textContent = 'Illustrative model, not a live SKU count';
+
+      densityChart.update('none');
+      syncTopBar();
+    }
+
+    // =========================================================================
+    // CHART 3: 5-YEAR ENERGY & EFFICIENCY CURVE
+    // =========================================================================
+    let energyChart;
+    function initEnergyChart() {
+      const ctx = document.getElementById('energyChart').getContext('2d');
+      energyChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: ['Year 0', 'Year 1', 'Year 2', 'Year 3', 'Year 4', 'Year 5'],
+          datasets: [
+            {
+              label: 'Legacy 1Φ (PUE +0.25)',
+              data: [],
+              borderColor: '#fb7185',
+              borderDash: [5, 4],
+              borderWidth: 2,
+              pointRadius: 3,
+              pointBackgroundColor: '#fb7185',
+              tension: 0.1,
+            },
+            {
+              label: 'Your Current Config',
+              data: [],
+              borderColor: '#e8eef2',
+              borderWidth: 2.5,
+              pointRadius: 3.5,
+              pointBackgroundColor: '#e8eef2',
+              tension: 0.1,
+            },
+            {
+              label: 'High-Eff. 3Φ (PUE -0.15)',
+              data: [],
+              borderColor: '#45c7a7',
+              borderWidth: 2,
+              pointRadius: 3,
+              pointBackgroundColor: '#45c7a7',
+              tension: 0.1,
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: 'rgba(8, 14, 19, 0.84)',
+              borderColor: 'rgba(148, 163, 184, 0.30)',
+              borderWidth: 1,
+              titleColor: '#f0f5f7',
+              bodyColor: '#d3dde4',
+              padding: 10,
+              cornerRadius: 4,
+              displayColors: false,
+              titleFont: { family: 'JetBrains Mono', size: 11 },
+              bodyFont: { family: 'JetBrains Mono', size: 11 },
+              callbacks: {
+                label: ctx => `${ctx.dataset.label}: $${Math.round(ctx.parsed.y).toLocaleString()}`
+              }
+            }
+          },
+          scales: {
+            x: {
+              grid: { color: 'rgba(148, 163, 184, 0.15)' },
+              ticks: { font: { family: 'JetBrains Mono', size: 10 } }
+            },
+            y: {
+              grid: { color: 'rgba(148, 163, 184, 0.15)' },
+              ticks: {
+                font: { family: 'JetBrains Mono', size: 10 },
+                callback: v => v >= 1000000 ? `$${(v / 1000000).toFixed(1)}M` : `$${Math.round(v / 1000)}k`
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function updateEnergyTool() {
+      const { engRacks, engKw, engRate, engPue } = analysisState;
+      document.getElementById('engRacksVal').textContent = engRacks;
+      document.getElementById('engKwVal').textContent = engKw;
+      document.getElementById('engRateVal').textContent = engRate.toFixed(2);
+      document.getElementById('engPueVal').textContent = engPue.toFixed(2);
+
+      const annualItKwh = engRacks * engKw * 8760;
+      const annualCurrKwh = annualItKwh * engPue;
+      const pueHigh = Math.max(1.08, engPue - 0.15);
+      const pueLeg = engPue + 0.25;
+
+      const yrCurr = annualCurrKwh * engRate;
+      const yrHigh = annualItKwh * pueHigh * engRate;
+      const yrLeg = annualItKwh * pueLeg * engRate;
+
+      document.getElementById('engMwh').textContent = `${Math.round(annualCurrKwh / 1000).toLocaleString()} MWh`;
+      document.getElementById('engYr1').textContent = `$${Math.round(yrCurr).toLocaleString()}`;
+      document.getElementById('engSavings').textContent = `$${Math.round((yrCurr - yrHigh) * 5).toLocaleString()}`;
+      document.getElementById('engCo2').textContent = `${Math.round((annualCurrKwh * 0.387) / 1000).toLocaleString()} t`;
+
+      energyChart.data.datasets[0].data = [0, 1, 2, 3, 4, 5].map(y => yrLeg * y);
+      energyChart.data.datasets[1].data = [0, 1, 2, 3, 4, 5].map(y => yrCurr * y);
+      energyChart.data.datasets[2].data = [0, 1, 2, 3, 4, 5].map(y => yrHigh * y);
+      energyChart.update('none');
+      syncTopBar();
+    }
+
+    // =========================================================================
+    // TAB 4: CATALOG SPEC SWEET-SPOT MATRIX
+    // =========================================================================
+    const matrixRows = ['120V 1Φ', '208V 1Φ', '208V 3Φ', '415V 3Φ'];
+    const matrixCols = ['1.9kW', '3.3kW', '5.0kW', '8.6kW', '11kW', '17.3kW', '22kW', '41.5kW'];
+
+    // Illustrative simulated baseline distribution
+    const baseSkuMatrix = [
+      [24, 14,  4,  0,  0,  0,  0,  0], // 120V 1Φ
+      [12, 26, 32,  9,  3,  0,  0,  0], // 208V 1Φ
+      [ 0,  4, 18, 38, 42, 46, 24,  7], // 208V 3Φ
+      [ 0,  0,  2, 11, 28, 34, 41, 22], // 415V 3Φ
+    ];
+
+    function getFilteredSkuCount(r, c) {
+      let base = baseSkuMatrix[r][c];
+      if (base === 0) return 0;
+
+      // Outlet requirement penalty
+      const c13Factor = Math.max(0.18, 1 - (analysisState.matC13 / 52));
+      const c19Factor = Math.max(0.22, 1 - (analysisState.matC19 / 18));
+      const archFactor = analysisState.matArch === 'ab' ? 0.68 : 1.0;
+
+      // High-outlet counts are less common on small kW tiers
+      const smallTierPenalty = (c <= 1 && (analysisState.matC13 > 16 || analysisState.matC19 > 2)) ? 0.25 : 1.0;
+
+      return Math.max(0, Math.round(base * c13Factor * c19Factor * archFactor * smallTierPenalty));
+    }
+
+    function renderMatrix() {
+      const grid = document.getElementById('matrixGrid');
+      let html = `<div class="grid grid-cols-9 gap-1.5 mb-1.5">
+        <div class="text-[10px] font-mono text-textMuted uppercase flex items-end pb-1">Voltage / Tier</div>
+        ${matrixCols.map(col => `<div class="text-[11px] font-mono text-center text-textSecondary font-medium pb-1">${col}</div>`).join('')}
+      </div>`;
+
+      matrixRows.forEach((rowLabel, rIdx) => {
+        html += `<div class="grid grid-cols-9 gap-1.5 mb-1.5">
+          <div class="text-[11px] font-mono text-textSecondary font-medium flex items-center">${rowLabel}</div>`;
+        matrixCols.forEach((colLabel, cIdx) => {
+          const count = getFilteredSkuCount(rIdx, cIdx);
+          let bgClass = 'tier-rare';
+          if (count >= 20) bgClass = 'tier-abundant';
+          else if (count >= 6) bgClass = 'tier-limited';
+          else if (count === 0) bgClass = 'tier-empty';
+
+          const isActive = analysisState.selectedCell.row === rIdx && analysisState.selectedCell.col === cIdx ? 'active-cell' : '';
+          html += `<button data-r="${rIdx}" data-c="${cIdx}" class="matrix-cell ${bgClass} ${isActive} border rounded h-12 flex flex-col items-center justify-center cursor-pointer">
+            <span class="font-mono text-sm font-semibold leading-none">${count}</span>
+            <span class="text-[9px] opacity-75 mt-0.5">${count === 1 ? 'SKU' : 'SKUs'}</span>
+          </button>`;
+        });
+        html += `</div>`;
+      });
+
+      grid.innerHTML = html;
+      grid.querySelectorAll('.matrix-cell').forEach(btn => {
+        btn.addEventListener('click', () => {
+          analysisState.selectedCell = { row: Number(btn.dataset.r), col: Number(btn.dataset.c) };
+          renderMatrix();
+          updateMatrixDetail();
+        });
+      });
+
+      updateMatrixDetail();
+    }
+
+    function updateMatrixDetail() {
+      const { row, col } = analysisState.selectedCell;
+      const count = getFilteredSkuCount(row, col);
+      const label = `${matrixRows[row]} · ${matrixCols[col]}`;
+      document.getElementById('detTitle').textContent = label;
+      const skuEl = document.getElementById('detSkus');
+      skuEl.textContent = count;
+      skuEl.className = `font-mono text-lg font-semibold mt-0.5 ${count >= 20 ? 'text-emerald-700' : count >= 6 ? 'text-amber-700' : 'text-red-700'}`;
+
+      let lead = 'Custom / 8–12 Wks';
+      let cost = '1.45× (Special)';
+      let tip = 'Very limited or non-standard configuration. Consider shifting voltage or relaxing outlet minimums for faster sourcing.';
+      if (count >= 20) {
+        lead = '1–2 Weeks';
+        cost = '1.00× (Base)';
+        tip = 'Abundant off-the-shelf availability across major PDU manufacturers. Strong competitive pricing and short lead times.';
+      } else if (count >= 6) {
+        lead = '3–5 Weeks';
+        cost = '1.18× (Mid)';
+        tip = 'Moderate market coverage. Confirm exact plug type (L21-30, CS8365C, IEC 60309) before locking RFQ specs.';
+      } else if (count === 0) {
+        lead = 'N/A (No Match)';
+        cost = '—';
+        tip = 'No simulated RackIndex SKUs match this voltage, power tier, and outlet count combination.';
+      }
+
+      document.getElementById('detLead').textContent = lead;
+      document.getElementById('detCost').textContent = cost;
+      document.getElementById('detTip').textContent = tip;
+    }
+
+    // =========================================================================
+function bindAnalysisModelEvents() {
+    document.getElementById('pwrLoad').addEventListener('input', e => { analysisState.pwrLoad = parseFloat(e.target.value); updatePowerTool(); });
+    document.getElementById('pwrVoltage').addEventListener('change', e => { analysisState.pwrVoltage = e.target.value; updatePowerTool(); });
+    document.getElementById('pwrAmps').addEventListener('change', e => { analysisState.pwrAmps = parseInt(e.target.value, 10); updatePowerTool(); });
+    document.getElementById('pwrArch').addEventListener('change', e => { analysisState.pwrArch = e.target.value; updatePowerTool(); });
+
+    document.getElementById('denLoad').addEventListener('input', e => { analysisState.denLoad = parseInt(e.target.value, 10); updateDensityTool(); });
+    document.getElementById('denQty').addEventListener('input', e => { analysisState.denQty = parseInt(e.target.value, 10) || 1; updateDensityTool(); });
+    document.querySelectorAll('#analysisModelPanels .seg-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        analysisState.denSeg = btn.dataset.seg;
+        document.querySelectorAll('#analysisModelPanels .seg-btn').forEach(b => {
+          b.className = 'seg-btn px-2.5 py-1.5 rounded text-[11px] font-medium border border-border bg-bg text-textSecondary hover:text-textPrimary transition';
+        });
+        btn.className = 'seg-btn active px-2.5 py-1.5 rounded text-[11px] font-medium border border-borderLight bg-surfaceAlt text-textPrimary transition';
+        document.getElementById('densityFocusLabel').textContent = btn.textContent;
+        updateDensityTool();
+      });
+    });
+
+    document.getElementById('engRacks').addEventListener('input', e => { analysisState.engRacks = parseInt(e.target.value, 10); updateEnergyTool(); });
+    document.getElementById('engKw').addEventListener('input', e => { analysisState.engKw = parseInt(e.target.value, 10); updateEnergyTool(); });
+    document.getElementById('engRate').addEventListener('input', e => { analysisState.engRate = parseFloat(e.target.value); updateEnergyTool(); });
+    document.getElementById('engPue').addEventListener('input', e => { analysisState.engPue = parseFloat(e.target.value); updateEnergyTool(); });
+
+    document.getElementById('matC13').addEventListener('input', e => {
+      analysisState.matC13 = parseInt(e.target.value, 10);
+      document.getElementById('matC13Val').textContent = analysisState.matC13;
+      renderMatrix();
+    });
+    document.getElementById('matC19').addEventListener('input', e => {
+      analysisState.matC19 = parseInt(e.target.value, 10);
+      document.getElementById('matC19Val').textContent = analysisState.matC19;
+      renderMatrix();
+    });
+    document.querySelectorAll('#analysisModelPanels .arch-toggle').forEach(btn => {
+      btn.addEventListener('click', () => {
+        analysisState.matArch = btn.dataset.arch;
+        document.querySelectorAll('#analysisModelPanels .arch-toggle').forEach(b => {
+          b.className = 'arch-toggle py-1.5 rounded text-xs font-medium text-textSecondary hover:text-textPrimary border border-transparent transition';
+        });
+        btn.className = 'arch-toggle py-1.5 rounded text-xs font-medium bg-surface text-textPrimary border border-borderLight transition';
+        renderMatrix();
+      });
+    });
+
+    // =========================================================================
+
+}
+
+let analysisModelsSeeded = false;
+function initAnalysisModels() {
+  const host = document.getElementById('analysisModelPanels');
+  const template = document.getElementById('analysisModelsTemplate');
+  if (!host || !template) return;
+  host.replaceChildren(template.content.cloneNode(true));
+  const r = currentRfq();
+  if (!analysisModelsSeeded) {
+    const load = Number(r.loadKw) || 12;
+    const racks = Number(r.racks) || 10;
+    analysisState.pwrLoad = Math.min(40, Math.max(1, load));
+    analysisState.denLoad = Math.min(100, Math.max(1, Math.round(load)));
+    analysisState.denQty = Math.min(500, Math.max(1, racks));
+    analysisState.engRacks = Math.min(200, Math.max(1, racks));
+    analysisState.engKw = Math.min(40, Math.max(1, Math.round(load)));
+    const voltageKey = `${r.voltage}-${r.phase}`;
+    if (['120-1','208-1','208-3','415-3'].includes(voltageKey)) analysisState.pwrVoltage = voltageKey;
+    if ([20,30,60].includes(Number(r.amps))) analysisState.pwrAmps = Number(r.amps);
+    analysisState.pwrArch = r.arch === 'Single Feed' ? 'single' : 'ab';
+    analysisState.matC13 = Math.max(0, Number(r.minC13) || 0);
+    analysisState.matC19 = Math.max(0, Number(r.minC19) || 0);
+    analysisModelsSeeded = true;
+  }
+  const values = {pwrLoad:analysisState.pwrLoad,pwrVoltage:analysisState.pwrVoltage,pwrAmps:analysisState.pwrAmps,pwrArch:analysisState.pwrArch,denLoad:analysisState.denLoad,denQty:analysisState.denQty,engRacks:analysisState.engRacks,engKw:analysisState.engKw,engRate:analysisState.engRate,engPue:analysisState.engPue,matC13:analysisState.matC13,matC19:analysisState.matC19};
+  Object.entries(values).forEach(([id,value])=>{const el=document.getElementById(id);if(el)el.value=value;});
+  if (typeof Chart === 'undefined') {
+    host.innerHTML = '<div class="notice">Chart.js could not load. Connect to the internet and reopen Analysis models to display the interactive graphs.</div>';
+    return;
+  }
+  Chart.defaults.color = '#aebbc5';
+  Chart.defaults.font = { ...(Chart.defaults.font || {}), family: 'JetBrains Mono, Consolas, monospace', size: 10 };
+  Chart.defaults.borderColor = 'rgba(148, 163, 184, 0.15)';
+  if (powerChart) powerChart.destroy();
+  if (densityChart) densityChart.destroy();
+  if (energyChart) energyChart.destroy();
+  initPowerChart(); updatePowerTool();
+  initDensityChart(); updateDensityTool();
+  initEnergyChart(); updateEnergyTool();
+  bindAnalysisModelEvents();
+  renderMatrix();
+  document.querySelectorAll('.analysis-tab').forEach(btn=>btn.addEventListener('click',()=>switchAnalysisTab(btn.dataset.analysisTab)));
+  switchAnalysisTab(analysisState.activeTab,false);
+  syncTopBar();
+}
+
+
+
+/* 8. SITE EVENTS & BOOT */
+document.getElementById("rfqSelect").addEventListener("change", e => {
+  state.activeRfqId = e.target.value;
+  renderChrome(); renderPage();
+});
+document.getElementById("newRfqBtn").addEventListener("click", () => {
+  const year = new Date().getFullYear();
+  const id = `RFQ-${year}-${Math.floor(850 + Math.random() * 140)}`;
+  state.rfqs.push({ ...DEFAULT_RFQ(), id, name:"New Rack RFQ", customer:"Unassigned", bom:[] });
+  state.activeRfqId = id;
+  go("brief");
+  notify(`Created ${id}`);
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") { closeDetail(); closeJsonModal(); }
+});
+
+async function bootRackIndex() {
+  try {
+    await loadExternalCatalog();
+    renderChrome();
+    renderPage();
+  } catch (error) {
+    renderChrome();
+    document.getElementById("pageContent").innerHTML = `
+      <div class="card">
+        <div class="card-head"><h2>Catalog data unavailable</h2><span class="badge err">Load required</span></div>
+        <p style="font-size:12px;color:var(--muted);margin-bottom:10px">RackIndex now reads product specifications from the shared JSON catalog. Open this page through a local web server so the browser can load those files.</p>
+        <div class="notice">From the RackIndex project folder, run <span class="mono">python -m http.server 8000</span>, then open <span class="mono">http://localhost:8000/RackIndex_Configurator_V0.8.html</span>.</div>
+        <p class="subtle" style="font-size:11px;margin-top:10px">${esc(error.message || error)}</p>
+      </div>`;
+  }
+}
+bootRackIndex();
+
+</script>
+</body>
+</html>

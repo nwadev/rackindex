@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>RackIndex Quick Finder — Extension Settings</title>
+  <link rel="stylesheet" href="sidepanel.css" />
+  <style>
+    body { max-width: 760px; margin: 0 auto; padding-bottom: 40px; }
+    .opt-wrap { padding: 18px; display: grid; gap: 14px; }
+    .mod-row { display: flex; align-items: center; justify-content: space-between; padding: 8px 10px; border: 1px solid var(--line-soft); border-radius: 3px; background: #fff; }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-mark">RI</div>
+      <div><b>Quick Finder Settings</b><small>Standalone Extension · V0.7</small></div>
+    </div>
+  </header>
+  <div class="opt-wrap">
+    <div class="card">
+      <div class="card-title"><b>Active Sections</b><span class="badge">Show / hide</span></div>
+      <div id="modules" class="field-stack"></div>
+    </div>
+    <div class="card">
+      <div class="card-title"><b>Default Screening</b></div>
+      <div class="field-stack">
+        <label class="check-row"><input id="applyRfq" type="checkbox" /> Apply project requirements by default</label>
+        <label class="check-row"><input id="nec80" type="checkbox" /> Enforce NEC 80% continuous load limit</label>
+        <label>Mismatch handling
+          <select id="mismatchMode"><option value="show">Show warnings</option><option value="hide">Hide mismatches</option></select>
+        </label>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title"><b>Settings Import / Export</b></div>
+      <div class="footer-actions">
+        <button id="importSettingsBtn" class="btn">Import settings JSON</button>
+        <button id="exportSettingsBtn" class="btn">Export settings JSON</button>
+        <button id="resetSettingsBtn" class="btn">Reset defaults</button>
+      </div>
+      <p class="muted" style="margin:10px 0 0">Project data is stored separately from settings. Importing a settings file does not replace your projects or BOMs.</p>
+    </div>
+  </div>
+  <input id="settingsFile" type="file" accept=".json" class="hidden" />
+  <script src="options.js"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>RackIndex Quick Finder</title>
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <div class="brand-mark">RI</div>
+      <div>
+        <b>RackIndex</b>
+        <small>Quick Finder · V0.7</small>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button id="settingsBtn" class="icon-btn" title="Extension settings" aria-label="Settings">⚙</button>
+      <button id="minimizeBtn" class="icon-btn" title="Minimize to floating dot" aria-label="Minimize">−</button>
+    </div>
+  </header>
+
+  <div id="appRoot">
+    <div class="project-strip">
+      <label>Active project
+        <select id="projectSelect"></select>
+      </label>
+      <button id="newProjectBtn" class="btn btn-primary">+ New</button>
+    </div>
+
+    <div id="summaryGrid" class="summary-grid"></div>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab active" data-tab="project">Project</button>
+      <button class="tab" data-tab="finder">Quick Finder</button>
+      <button class="tab" data-tab="review">Review <span id="reviewCount" class="tab-badge">0</span></button>
+    </nav>
+
+    <section id="projectPanel" class="panel"></section>
+    <section id="finderPanel" class="panel hidden"></section>
+    <section id="reviewPanel" class="panel hidden"></section>
+  </div>
+
+  <div id="detailOverlay" class="detail-overlay hidden"></div>
+  <div id="toast" class="toast hidden" role="status"></div>
+  <input id="importFile" type="file" accept=".json" class="hidden" />
+
+  <script src="sidepanel.js"></script>
+</body>
+</html>

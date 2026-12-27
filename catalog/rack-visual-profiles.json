@@ -1,0 +1,86 @@
+{
+  "schemaVersion": "1.0.0",
+  "units": "rack-units",
+  "profiles": {
+    "Rack Cabinet": {
+      "mount": "chassis",
+      "visualU": 42,
+      "priority": 0,
+      "location": "Full enclosure",
+      "abbreviation": "RACK",
+      "description": "42U cabinet frame"
+    },
+    "Rack PDU": {
+      "mount": "auto",
+      "visualU": 1,
+      "priority": 55,
+      "location": "Vertical side rail or horizontal 1U",
+      "abbreviation": "PDU",
+      "description": "0U side rail for vertical PDUs; 1U slot for horizontal PDUs"
+    },
+    "UPS": {
+      "mount": "rack-unit",
+      "visualU": 3,
+      "priority": 10,
+      "location": "Lower rack",
+      "abbreviation": "UPS",
+      "description": "3U conceptual rack footprint"
+    },
+    "Battery Module": {
+      "mount": "rack-unit",
+      "visualU": 2,
+      "priority": 20,
+      "location": "Lower rack, adjacent to UPS",
+      "abbreviation": "BAT",
+      "description": "2U conceptual rack footprint"
+    },
+    "Server": {
+      "mount": "rack-unit",
+      "visualU": 2,
+      "priority": 30,
+      "location": "Mid rack",
+      "abbreviation": "SRV",
+      "description": "2U conceptual compute footprint"
+    },
+    "Network Switch": {
+      "mount": "rack-unit",
+      "visualU": 1,
+      "priority": 40,
+      "location": "Upper rack / top-of-rack",
+      "abbreviation": "SW",
+      "description": "1U conceptual switching footprint"
+    },
+    "ATS": {
+      "mount": "rack-unit",
+      "visualU": 1,
+      "priority": 45,
+      "location": "Near power equipment",
+      "abbreviation": "ATS",
+      "description": "1U conceptual transfer-switch footprint"
+    },
+    "Cable Management": {
+      "mount": "rack-unit",
+      "visualU": 1,
+      "priority": 50,
+      "location": "Between network / compute blocks",
+      "abbreviation": "CBL",
+      "description": "1U conceptual cable-management footprint"
+    },
+    "Sensor": {
+      "mount": "side-accessory",
+      "visualU": 0,
+      "priority": 80,
+      "location": "Side rail / top-rear",
+      "abbreviation": "SNS",
+      "description": "0U sensor marker; does not consume rack units"
+    },
+    "Cooling / RDHx": {
+      "mount": "rear-door",
+      "visualU": 42,
+      "priority": 90,
+      "location": "Rear door",
+      "abbreviation": "RDHx",
+      "description": "Full-height rear-door accessory; shown outside front elevation"
+    }
+  }
+}
