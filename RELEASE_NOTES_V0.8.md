@@ -1,23 +1,17 @@
-# RackIndex V0.8 release notes
+# RackIndex V0.8
 
-## Included
+[Open RackIndex](https://nwadev.github.io/rackindex/) · [Read the guide](https://github.com/nwadev/rackindex#readme) · [Send feedback](https://tally.so/r/7XZ8KL)
 
-- Public GitHub Pages entry point (`index.html`) using the shared `catalog/` directory.
-- Three one-click RFQ examples for 208V single-phase, 208V three-phase, and 415V three-phase configurations.
-- RFQ screening checks for nominal input current, input plug, dedicated C13 and C19 outlets, and cabinet fit. Missing nominal-current data and uncertain combo-outlet allocation are flagged for review.
-- Product displays distinguish nominal current from rated continuous current.
-- Sidebar feedback button ready for a Tally form URL.
-- Updated README with Pages deployment, data quality, and public-demo limitations.
+## Rack equipment selection
 
-## Before publishing
+Compare 500 rack power distribution units (PDUs) across four manufacturers. Use the product details to check nominal and continuous current ratings, outlet counts, dimensions and manufacturer documentation.
 
-- [ ] Create a Tally feedback form.
-- [ ] Paste the published Tally URL into `FEEDBACK_FORM_URL` in `index.html`.
-- [ ] Run `python validate_catalog.py`.
-- [ ] Test all three demo presets and verify source links.
-- [ ] Enable GitHub Pages from `main` / root.
-- [ ] Create GitHub release tag `v0.8`.
+## RFQ examples
 
-## Scope note
+Start with a 208 V single-phase edge rack, a 208 V three-phase colocation rack or a 415 V three-phase high-density rack. Review fit and electrical mismatches, adjust quantities and export the bill of materials as a CSV file.
 
-The demo presets are illustrative RFQ examples, not engineered designs. Verify all electrical, mechanical, redundancy, thermal, and commercial requirements against current manufacturer documentation before use.
+## Catalog coverage
+
+The web configurator and Quick Finder extension share 534 records across 10 categories. The 500 PDUs include 409 verified, 56 partial and 35 conflicting records. The remaining 34 entries illustrate other equipment categories.
+
+Prices are reference values. Confirm specifications, availability and pricing with the supplier before ordering.

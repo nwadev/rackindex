@@ -104,8 +104,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 53,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "nominalAmps": 32,
       "continuousAmps": 32,
       "pf": 1,
@@ -226,8 +224,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 56,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "nominalAmps": 32,
       "continuousAmps": 32,
       "pf": 1,
@@ -349,8 +345,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 56,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "nominalAmps": 32,
       "continuousAmps": 32,
       "pf": 1,
@@ -472,8 +466,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 57,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -596,8 +588,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 57,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -720,8 +710,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 57,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -844,8 +832,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 56,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 20,
       "continuousAmps": 16,
@@ -967,8 +953,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 55,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 20,
       "continuousAmps": 16,
@@ -1090,8 +1074,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 56,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 20,
       "continuousAmps": 16,
@@ -1213,8 +1195,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 57,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -1337,8 +1317,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 57,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -1461,8 +1439,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 57,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -1585,8 +1561,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 57,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -1709,8 +1683,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 57,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -1833,8 +1805,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 57,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -1957,8 +1927,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 57,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -2081,8 +2049,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 57,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 60,
       "continuousAmps": 48,
@@ -2205,8 +2171,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 57,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 60,
       "continuousAmps": 48,
@@ -2329,8 +2293,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 57,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 60,
       "continuousAmps": 48,
@@ -2453,8 +2415,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 57,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "3-phase, 3-wire + ground",
       "nominalAmps": 50,
       "continuousAmps": 40,
@@ -2577,8 +2537,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 57,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "3-phase, 3-wire + ground",
       "nominalAmps": 50,
       "continuousAmps": 40,
@@ -2701,8 +2659,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 57,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "3-phase, 3-wire + ground",
       "nominalAmps": 50,
       "continuousAmps": 40,
@@ -2825,8 +2781,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 57,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "3-phase, 3-wire + ground",
       "nominalAmps": 60,
       "continuousAmps": 48,
@@ -2949,8 +2903,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 57,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "3-phase, 3-wire + ground",
       "nominalAmps": 60,
       "continuousAmps": 48,
@@ -3073,8 +3025,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 57,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "3-phase, 3-wire + ground",
       "nominalAmps": 60,
       "continuousAmps": 48,
@@ -3197,8 +3147,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 57,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "3-phase, 3-wire + ground",
       "nominalAmps": 60,
       "continuousAmps": 48,
@@ -3321,8 +3269,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 48,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "nominalAmps": 60,
       "pduType": "Metered",
       "meter": "Yes",
@@ -3438,8 +3384,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 48,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "nominalAmps": 60,
       "pduType": "Switched metered outlet",
       "meter": "Yes",
@@ -3555,8 +3499,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 48,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "nominalAmps": 60,
       "pduType": "Switched",
       "meter": "Unknown",
@@ -3672,8 +3614,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 48,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "nominalAmps": 60,
       "pduType": "Metered",
       "meter": "Yes",
@@ -3789,8 +3729,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 48,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "nominalAmps": 60,
       "pduType": "Switched metered outlet",
       "meter": "Yes",
@@ -3906,8 +3844,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 48,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "nominalAmps": 60,
       "pduType": "Switched",
       "meter": "Unknown",
@@ -4023,8 +3959,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 48,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "nominalAmps": 100,
       "pduType": "Metered",
       "meter": "Yes",
@@ -4140,8 +4074,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 48,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "nominalAmps": 100,
       "pduType": "Switched metered outlet",
       "meter": "Yes",
@@ -4257,8 +4189,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 48,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "nominalAmps": 100,
       "pduType": "Switched",
       "meter": "Unknown",
@@ -4374,8 +4304,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 48,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "nominalAmps": 100,
       "pduType": "Metered",
       "meter": "Yes",
@@ -4491,8 +4419,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 48,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "nominalAmps": 100,
       "pduType": "Switched metered outlet",
       "meter": "Yes",
@@ -4608,8 +4534,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 54,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-neutral",
       "nominalAmps": 20,
       "continuousAmps": 16,
@@ -4731,8 +4655,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 55,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-neutral",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -4854,8 +4776,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 54,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 20,
       "continuousAmps": 16,
@@ -4977,8 +4897,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 53,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -5100,8 +5018,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 46,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "nominalAmps": 16,
       "pduType": "Basic",
       "meter": "No",
@@ -5217,8 +5133,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 53,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 20,
       "continuousAmps": 16,
@@ -5340,8 +5254,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 55,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 20,
       "continuousAmps": 16,
@@ -5463,8 +5375,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 55,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 20,
       "continuousAmps": 16,
@@ -5586,8 +5496,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 54,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 20,
       "continuousAmps": 16,
@@ -5709,8 +5617,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 54,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-neutral",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -5831,8 +5737,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 53,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -5952,8 +5856,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 53,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-neutral",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -6074,8 +5976,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 54,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -6196,8 +6096,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 55,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-neutral",
       "nominalAmps": 20,
       "continuousAmps": 16,
@@ -6319,8 +6217,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 47,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "nominalAmps": 16,
       "pduType": "Basic",
       "meter": "No",
@@ -6437,8 +6333,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 54,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-neutral",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -6560,8 +6454,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 53,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-neutral",
       "nominalAmps": 15,
       "continuousAmps": 12,
@@ -6682,8 +6574,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 53,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-neutral",
       "nominalAmps": 20,
       "continuousAmps": 16,
@@ -6804,8 +6694,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 53,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-neutral",
       "nominalAmps": 20,
       "continuousAmps": 16,
@@ -6926,8 +6814,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 53,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 20,
       "continuousAmps": 16,
@@ -7048,8 +6934,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 55,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-neutral",
       "nominalAmps": 15,
       "continuousAmps": 12,
@@ -7171,8 +7055,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 46,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "nominalAmps": 10,
       "pduType": "Basic",
       "meter": "No",
@@ -7288,8 +7170,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 54,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -7411,8 +7291,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 54,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -7534,8 +7412,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 46,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "nominalAmps": 16,
       "pduType": "Basic",
       "meter": "No",
@@ -7651,8 +7527,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 54,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-neutral",
       "nominalAmps": 15,
       "continuousAmps": 12,
@@ -7774,8 +7648,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 54,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-neutral",
       "nominalAmps": 20,
       "continuousAmps": 16,
@@ -7896,8 +7768,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 55,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-neutral",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -8019,8 +7889,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 55,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -8142,8 +8010,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 51,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "nominalAmps": 15,
       "continuousAmps": 10,
       "pf": 1,
@@ -8264,8 +8130,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 52,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "nominalAmps": 20,
       "continuousAmps": 16,
       "pf": 1,
@@ -8386,8 +8250,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 47,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "nominalAmps": 10,
       "pduType": "Metered",
       "meter": "Yes",
@@ -8504,8 +8366,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 55,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-neutral",
       "nominalAmps": 20,
       "continuousAmps": 16,
@@ -8626,8 +8486,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 57,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-neutral",
       "nominalAmps": 20,
       "continuousAmps": 16,
@@ -8749,8 +8607,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 55,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-neutral",
       "nominalAmps": 15,
       "continuousAmps": 12,
@@ -8871,8 +8727,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 56,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-neutral",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -8994,8 +8848,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 57,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-neutral",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -9117,8 +8969,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 55,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -9240,8 +9090,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 56,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -9363,8 +9211,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 53,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "nominalAmps": 20,
       "continuousAmps": 16,
       "pf": 1,
@@ -9484,8 +9330,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 55,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 20,
       "continuousAmps": 16,
@@ -9607,8 +9451,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 57,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 20,
       "continuousAmps": 16,
@@ -9730,8 +9572,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 56,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 20,
       "continuousAmps": 16,
@@ -9853,8 +9693,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 55,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 20,
       "continuousAmps": 16,
@@ -9975,8 +9813,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 55,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 20,
       "continuousAmps": 16,
@@ -10097,8 +9933,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 57,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -10220,8 +10054,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 57,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -10343,8 +10175,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 56,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "3-phase, 3-wire + ground",
       "nominalAmps": 60,
       "continuousAmps": 48,
@@ -10466,8 +10296,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 56,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "3-phase, 3-wire + ground",
       "nominalAmps": 60,
       "continuousAmps": 48,
@@ -10589,8 +10417,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 56,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "3-phase, 3-wire + ground",
       "nominalAmps": 60,
       "continuousAmps": 48,
@@ -10712,8 +10538,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 56,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "3-phase, 3-wire + ground",
       "nominalAmps": 60,
       "continuousAmps": 48,
@@ -10835,8 +10659,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 47,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "nominalAmps": 35,
       "pduType": "Metered",
       "meter": "Yes",
@@ -10953,8 +10775,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 54,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 16,
       "continuousAmps": 16,
@@ -11075,8 +10895,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 56,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -11198,8 +11016,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 56,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 40,
       "continuousAmps": 32,
@@ -11321,8 +11137,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 55,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -11444,8 +11258,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 53,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 20,
       "continuousAmps": 16,
@@ -11566,8 +11378,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 52,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "nominalAmps": 20,
       "continuousAmps": 16,
       "pf": 1,
@@ -11687,8 +11497,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 53,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 20,
       "continuousAmps": 16,
@@ -11809,8 +11617,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 53,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 16,
       "continuousAmps": 16,
@@ -11931,8 +11737,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 54,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-neutral",
       "nominalAmps": 15,
       "continuousAmps": 12,
@@ -12053,8 +11857,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 54,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-neutral",
       "nominalAmps": 20,
       "continuousAmps": 16,
@@ -12175,8 +11977,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 54,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-neutral",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -12297,8 +12097,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 52,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -12419,8 +12217,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 54,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-neutral",
       "nominalAmps": 20,
       "continuousAmps": 16,
@@ -12540,8 +12336,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 53,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-neutral",
       "nominalAmps": 15,
       "continuousAmps": 12,
@@ -12661,8 +12455,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 56,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-neutral",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -12784,8 +12576,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 57,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-neutral",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -12907,8 +12697,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 52,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "nominalAmps": 20,
       "continuousAmps": 16,
       "pf": 1,
@@ -13028,8 +12816,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 55,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 20,
       "continuousAmps": 16,
@@ -13150,8 +12936,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 56,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 20,
       "continuousAmps": 16,
@@ -13272,8 +13056,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 57,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -13395,8 +13177,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 57,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -13518,8 +13298,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 53,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 20,
       "continuousAmps": 16,
@@ -13640,8 +13418,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 55,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 20,
       "continuousAmps": 16,
@@ -13763,8 +13539,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 54,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -13885,8 +13659,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 57,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -14008,8 +13780,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 55,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "3-phase, 3-wire + ground",
       "nominalAmps": 60,
       "continuousAmps": 48,
@@ -14131,8 +13901,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 55,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "3-phase, 3-wire + ground",
       "nominalAmps": 60,
       "continuousAmps": 48,
@@ -14254,8 +14022,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 57,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "3-phase, 3-wire + ground",
       "nominalAmps": 60,
       "continuousAmps": 48,
@@ -14377,8 +14143,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 54,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 16,
       "continuousAmps": 16,
@@ -14500,8 +14264,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 55,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 20,
       "continuousAmps": 16,
@@ -14623,8 +14385,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 56,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-neutral",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -14746,8 +14506,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 56,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-neutral",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -14869,8 +14627,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 55,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -14992,8 +14748,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 56,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -15115,8 +14869,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 52,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "nominalAmps": 20,
       "continuousAmps": 16,
       "pf": 1,
@@ -15236,8 +14988,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 54,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 20,
       "continuousAmps": 16,
@@ -15359,8 +15109,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 55,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 20,
       "continuousAmps": 16,
@@ -15482,8 +15230,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 53,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 16,
       "continuousAmps": 16,
@@ -15605,8 +15351,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 44,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Delta",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -15726,8 +15470,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 44,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Delta",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -15847,8 +15589,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 44,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye",
       "nominalAmps": 20,
       "continuousAmps": 16,
@@ -15968,8 +15708,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 44,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -16089,8 +15827,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 44,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -16210,8 +15946,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 44,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Delta",
       "nominalAmps": 60,
       "continuousAmps": 48,
@@ -16331,8 +16065,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 44,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Delta",
       "nominalAmps": 60,
       "continuousAmps": 48,
@@ -16452,8 +16184,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 44,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye",
       "nominalAmps": 60,
       "continuousAmps": 48,
@@ -16570,8 +16300,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 43,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Delta",
       "continuousAmps": 40,
       "pf": 1,
@@ -16690,8 +16418,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 42,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye",
       "nominalAmps": 32,
       "continuousAmps": 32,
@@ -16808,8 +16534,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 43,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye",
       "nominalAmps": 32,
       "continuousAmps": 24,
@@ -16929,8 +16653,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 44,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye",
       "nominalAmps": 32,
       "continuousAmps": 24,
@@ -17050,8 +16772,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 44,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -17171,8 +16891,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 43,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -17292,8 +17010,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 43,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -17413,8 +17129,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 44,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Delta",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -17534,8 +17248,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 44,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye",
       "nominalAmps": 20,
       "continuousAmps": 16,
@@ -17655,8 +17367,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 44,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -17776,8 +17486,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 44,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Delta",
       "nominalAmps": 60,
       "continuousAmps": 48,
@@ -17897,8 +17605,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 44,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Delta",
       "nominalAmps": 60,
       "continuousAmps": 48,
@@ -18018,8 +17724,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 43,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Delta",
       "continuousAmps": 40,
       "pf": 1,
@@ -18138,8 +17842,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 44,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 20,
       "continuousAmps": 16,
@@ -18259,8 +17961,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 43,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -18380,8 +18080,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 46,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye",
       "nominalAmps": 60,
       "continuousAmps": 48,
@@ -18501,8 +18199,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 40,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye",
       "nominalAmps": 60,
       "pduType": "Outlet-metered and switched",
@@ -18615,8 +18311,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 40,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye",
       "nominalAmps": 60,
       "pduType": "Outlet-metered and switched",
@@ -18729,8 +18423,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 46,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye",
       "nominalAmps": 60,
       "continuousAmps": 48,
@@ -18850,8 +18542,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 40,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye",
       "nominalAmps": 60,
       "pduType": "Outlet-metered and switched",
@@ -18967,8 +18657,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 46,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye",
       "nominalAmps": 60,
       "continuousAmps": 48,
@@ -19088,8 +18776,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 45,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Delta",
       "nominalAmps": 60,
       "continuousAmps": 48,
@@ -19209,8 +18895,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 45,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Delta",
       "nominalAmps": 60,
       "continuousAmps": 48,
@@ -19327,8 +19011,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 45,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Delta",
       "nominalAmps": 60,
       "continuousAmps": 48,
@@ -19448,8 +19130,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 39,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Delta",
       "nominalAmps": 60,
       "pduType": "Outlet-metered and switched",
@@ -19565,8 +19245,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 45,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Delta",
       "nominalAmps": 60,
       "continuousAmps": 48,
@@ -19683,8 +19361,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 45,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Delta",
       "nominalAmps": 100,
       "continuousAmps": 80,
@@ -19801,8 +19477,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 45,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Delta",
       "nominalAmps": 100,
       "continuousAmps": 80,
@@ -19922,8 +19596,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 45,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Delta",
       "nominalAmps": 100,
       "continuousAmps": 80,
@@ -20040,8 +19712,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 45,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Delta",
       "nominalAmps": 100,
       "continuousAmps": 80,
@@ -20161,8 +19831,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 45,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Delta",
       "nominalAmps": 100,
       "continuousAmps": 80,
@@ -20282,8 +19950,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 40,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye",
       "nominalAmps": 60,
       "pduType": "Outlet-metered and switched",
@@ -20396,8 +20062,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 40,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye",
       "nominalAmps": 60,
       "pduType": "Outlet-metered and switched",
@@ -20513,8 +20177,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 40,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye",
       "nominalAmps": 60,
       "pduType": "Outlet-metered and switched",
@@ -20627,8 +20289,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 40,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye",
       "nominalAmps": 60,
       "pduType": "Outlet-metered and switched",
@@ -20741,8 +20401,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 46,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye",
       "nominalAmps": 60,
       "continuousAmps": 48,
@@ -20859,8 +20517,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 40,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye",
       "nominalAmps": 60,
       "pduType": "Outlet-metered and switched",
@@ -20973,8 +20629,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 40,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye",
       "nominalAmps": 60,
       "pduType": "Outlet-metered and switched",
@@ -21087,8 +20741,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 40,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye",
       "nominalAmps": 60,
       "pduType": "Outlet-metered and switched",
@@ -21201,8 +20853,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 33,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Modular input, feed-specific",
       "pduType": "Outlet-metered and switched",
       "meter": "Yes",
@@ -21316,8 +20966,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 33,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Modular input, feed-specific",
       "pduType": "Outlet-metered and switched",
       "meter": "Yes",
@@ -21431,8 +21079,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 33,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Modular input, feed-specific",
       "pduType": "Remotely monitored",
       "meter": "Yes",
@@ -21546,8 +21192,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 33,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Modular input, feed-specific",
       "pduType": "Remotely monitored",
       "meter": "Yes",
@@ -21661,8 +21305,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 53,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-neutral",
       "nominalAmps": 15,
       "continuousAmps": 12,
@@ -21783,8 +21425,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 53,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-neutral",
       "nominalAmps": 20,
       "continuousAmps": 16,
@@ -21905,8 +21545,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 51,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "nominalAmps": 16,
       "continuousAmps": 16,
       "pf": 1,
@@ -22027,8 +21665,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 58,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-neutral",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -22151,8 +21787,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 54,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-neutral",
       "nominalAmps": 15,
       "continuousAmps": 12,
@@ -22273,8 +21907,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 51,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "nominalAmps": 10,
       "continuousAmps": 10,
       "pf": 1,
@@ -22394,8 +22026,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 54,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-neutral",
       "nominalAmps": 20,
       "continuousAmps": 16,
@@ -22516,8 +22146,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 52,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "nominalAmps": 20,
       "continuousAmps": 16,
       "pf": 1,
@@ -22638,8 +22266,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 53,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-neutral",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -22761,8 +22387,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 58,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -22884,8 +22508,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 56,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -23008,8 +22630,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 52,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "nominalAmps": 20,
       "continuousAmps": 16,
       "pf": 1,
@@ -23130,8 +22750,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 56,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-neutral",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -23253,8 +22871,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 55,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-neutral",
       "nominalAmps": 20,
       "continuousAmps": 16,
@@ -23376,8 +22992,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 51,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 20,
       "continuousAmps": 16,
@@ -23498,8 +23112,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 51,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 20,
       "continuousAmps": 16,
@@ -23620,8 +23232,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 55,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -23743,8 +23353,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 55,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -23866,8 +23474,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 53,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "nominalAmps": 32,
       "continuousAmps": 32.0,
       "pf": 1,
@@ -23988,8 +23594,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 53,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "nominalAmps": 32,
       "continuousAmps": 32.0,
       "pf": 1,
@@ -24110,8 +23714,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 54,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 20,
       "continuousAmps": 16.0,
@@ -24233,8 +23835,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 50,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-neutral",
       "nominalAmps": 15,
       "continuousAmps": 12,
@@ -24356,8 +23956,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 55,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-neutral",
       "nominalAmps": 20,
       "continuousAmps": 16,
@@ -24479,8 +24077,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 57,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -24603,8 +24199,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 53,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-neutral",
       "nominalAmps": 15,
       "continuousAmps": 12,
@@ -24725,8 +24319,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 50,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-neutral",
       "nominalAmps": 20,
       "continuousAmps": 16,
@@ -24842,8 +24434,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 50,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-neutral",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -24959,8 +24549,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 44,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "continuousAmps": 16,
       "pf": 1,
       "kva": 3.328,
@@ -25076,8 +24664,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 56,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "3-phase, 3-wire + ground",
       "nominalAmps": 50,
       "continuousAmps": 35,
@@ -25200,8 +24786,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 57,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "3-phase, 3-wire + ground",
       "nominalAmps": 50,
       "continuousAmps": 40,
@@ -25324,8 +24908,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 50,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 20,
       "continuousAmps": 16,
@@ -25448,8 +25030,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 55,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 20,
       "continuousAmps": 16,
@@ -25572,8 +25152,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 53,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 20,
       "continuousAmps": 16,
@@ -25695,8 +25273,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 59,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -25820,8 +25396,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 57,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -25944,8 +25518,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 50,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 16,
       "continuousAmps": 16,
@@ -26066,8 +25638,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 49,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 32,
       "pduType": "Local Metered",
@@ -26186,8 +25756,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 48,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 20,
       "continuousAmps": 16,
@@ -26303,8 +25871,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 51,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-neutral",
       "nominalAmps": 15,
       "continuousAmps": 12,
@@ -26426,8 +25992,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 45,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "nominalAmps": 20,
       "continuousAmps": 16.0,
       "pf": 1,
@@ -26547,8 +26111,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 51,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 20,
       "continuousAmps": 16,
@@ -26669,8 +26231,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 57,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-neutral",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -26792,8 +26352,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 57,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -26916,8 +26474,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 54,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "nominalAmps": 32,
       "continuousAmps": 32.0,
       "pf": 1,
@@ -27038,8 +26594,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 56,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-neutral",
       "nominalAmps": 15,
       "continuousAmps": 12,
@@ -27161,8 +26715,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 50,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "nominalAmps": 20,
       "continuousAmps": 16.0,
       "pf": 1,
@@ -27283,8 +26835,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 55,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-neutral",
       "nominalAmps": 20,
       "continuousAmps": 16,
@@ -27406,8 +26956,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 49,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 20,
       "continuousAmps": 16,
@@ -27530,8 +27078,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 57,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-neutral",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -27653,8 +27199,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 59,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -27778,8 +27322,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 57,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -27902,8 +27444,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 55,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "nominalAmps": 32,
       "continuousAmps": 32.0,
       "pf": 1,
@@ -28025,8 +27565,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 51,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-neutral",
       "nominalAmps": 20,
       "continuousAmps": 16,
@@ -28149,8 +27687,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 58,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -28273,8 +27809,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 57,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "3-phase, 3-wire + ground",
       "nominalAmps": 60,
       "continuousAmps": 35,
@@ -28397,8 +27931,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 54,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "3-phase, 3-wire + ground",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -28516,8 +28048,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 54,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "3-phase, 3-wire + ground",
       "nominalAmps": 60,
       "continuousAmps": 35,
@@ -28635,8 +28165,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 50,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "3-phase, 3-wire + ground",
       "nominalAmps": 60,
       "continuousAmps": 35,
@@ -28755,8 +28283,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 54,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "3-phase, 3-wire + ground",
       "nominalAmps": 50,
       "continuousAmps": 35,
@@ -28874,8 +28400,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 44,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "3-phase, 3-wire + ground",
       "nominalAmps": 20,
       "continuousAmps": 16,
@@ -28991,8 +28515,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 55,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "3-phase, 3-wire + ground",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -29110,8 +28632,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 47,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 20,
       "continuousAmps": 16,
@@ -29232,8 +28752,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 56,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -29351,8 +28869,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 55,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "3-phase, 3-wire + ground",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -29471,8 +28987,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 54,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "3-phase, 3-wire + ground",
       "nominalAmps": 60,
       "continuousAmps": 35,
@@ -29590,8 +29104,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 54,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "3-phase, 3-wire + ground",
       "nominalAmps": 50,
       "continuousAmps": 35,
@@ -29709,8 +29221,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 45,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "3-phase, 3-wire + ground",
       "nominalAmps": 20,
       "continuousAmps": 16,
@@ -29826,8 +29336,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 55,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "3-phase, 3-wire + ground",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -29945,8 +29453,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 45,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 20,
       "continuousAmps": 16,
@@ -30062,8 +29568,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 45,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 20,
       "continuousAmps": 16,
@@ -30179,8 +29683,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 56,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -30298,8 +29800,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 54,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "3-phase, 3-wire + ground",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -30416,8 +29916,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 53,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "3-phase, 3-wire + ground",
       "nominalAmps": 60,
       "continuousAmps": 35,
@@ -30534,8 +30032,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 52,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "3-phase, 3-wire + ground",
       "nominalAmps": 60,
       "continuousAmps": 45,
@@ -30652,8 +30148,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 53,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "3-phase, 3-wire + ground",
       "nominalAmps": 50,
       "continuousAmps": 35,
@@ -30770,8 +30264,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 55,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "3-phase, 3-wire + ground",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -30888,8 +30380,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 51,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 20,
       "continuousAmps": 16,
@@ -31005,8 +30495,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 56,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -31123,8 +30611,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 51,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -31242,8 +30728,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 45,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 16,
       "pduType": "Monitored",
@@ -31360,8 +30844,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 42,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 16,
       "pduType": "Monitored",
@@ -31473,8 +30955,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 50,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 16,
       "continuousAmps": 16,
@@ -31594,8 +31074,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 54,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-neutral",
       "nominalAmps": 15,
       "continuousAmps": 12,
@@ -31716,8 +31194,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 53,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-neutral",
       "nominalAmps": 20,
       "continuousAmps": 16,
@@ -31838,8 +31314,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 52,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 20,
       "continuousAmps": 16,
@@ -31960,8 +31434,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 57,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-neutral",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -32083,8 +31555,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 57,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -32207,8 +31677,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 56,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "nominalAmps": 32,
       "continuousAmps": 32.0,
       "pf": 1,
@@ -32330,8 +31798,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 51,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 20,
       "continuousAmps": 16.0,
@@ -32449,8 +31915,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 50,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 20,
       "continuousAmps": 20,
@@ -32567,8 +32031,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 55,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-neutral",
       "nominalAmps": 30,
       "continuousAmps": 30,
@@ -32685,8 +32147,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 55,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -32804,8 +32264,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 55,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -32923,8 +32381,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 57,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -33047,8 +32503,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 53,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "nominalAmps": 32,
       "continuousAmps": 32.0,
       "pf": 1,
@@ -33165,8 +32619,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 54,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 20,
       "continuousAmps": 16,
@@ -33287,8 +32739,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 54,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -33409,8 +32859,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 47,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-neutral",
       "nominalAmps": 15,
       "continuousAmps": 15,
@@ -33528,8 +32976,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 53,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "3-phase, 3-wire + ground",
       "nominalAmps": 50,
       "continuousAmps": 35,
@@ -33646,8 +33092,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 50,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 20,
       "continuousAmps": 16,
@@ -33763,8 +33207,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 54,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -33884,8 +33326,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 47,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "3-phase, 3-wire + ground",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -34002,8 +33442,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 47,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "3-phase, 3-wire + ground",
       "nominalAmps": 60,
       "continuousAmps": 35,
@@ -34120,8 +33558,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 47,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "3-phase, 3-wire + ground",
       "nominalAmps": 50,
       "continuousAmps": 35,
@@ -34238,8 +33674,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 44,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "3-phase, 3-wire + ground",
       "nominalAmps": 20,
       "continuousAmps": 16,
@@ -34355,8 +33789,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 44,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 20,
       "continuousAmps": 16,
@@ -34472,8 +33904,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 48,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -34590,8 +34020,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 47,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "3-phase, 3-wire + ground",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -34708,8 +34136,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 47,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "3-phase, 3-wire + ground",
       "nominalAmps": 50,
       "continuousAmps": 35,
@@ -34826,8 +34252,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 44,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "3-phase, 3-wire + ground",
       "nominalAmps": 20,
       "continuousAmps": 16,
@@ -34943,8 +34367,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 48,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "3-phase, 3-wire + ground",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -35061,8 +34483,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 44,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 20,
       "continuousAmps": 16,
@@ -35178,8 +34598,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 48,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -35296,8 +34714,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 54,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "3-phase, 3-wire + ground",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -35418,8 +34834,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 53,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "3-phase, 3-wire + ground",
       "nominalAmps": 60,
       "continuousAmps": 45,
@@ -35536,8 +34950,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 53,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "3-phase, 3-wire + ground",
       "nominalAmps": 50,
       "continuousAmps": 35,
@@ -35654,8 +35066,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 53,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "3-phase, L-L branch outputs",
       "nominalAmps": 50,
       "continuousAmps": 40,
@@ -35772,8 +35182,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 54,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "3-phase, 3-wire + ground",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -35890,8 +35298,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 50,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 20,
       "continuousAmps": 16,
@@ -36007,8 +35413,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 54,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -36125,8 +35529,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 51,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 16,
       "continuousAmps": 16,
@@ -36247,8 +35649,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 38,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 16,
       "pduType": "Switched",
@@ -36360,8 +35760,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 38,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 16,
       "pduType": "Switched",
@@ -36473,8 +35871,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 50,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 16,
       "continuousAmps": 16,
@@ -36594,8 +35990,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 55,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -36717,8 +36111,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 53,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -36835,8 +36227,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 48,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 32,
       "pduType": "Switched",
@@ -36950,8 +36340,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 48,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 32,
       "pduType": "Switched",
@@ -37065,8 +36453,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 53,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 60,
       "continuousAmps": 35,
@@ -37183,8 +36569,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 53,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 60,
       "continuousAmps": 35,
@@ -37301,8 +36685,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 53,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 63,
       "continuousAmps": 40,
@@ -37419,8 +36801,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 53,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 63,
       "continuousAmps": 40,
@@ -37537,8 +36917,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 54,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -37655,8 +37033,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 54,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -37773,8 +37149,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 52,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye (rated L-L and L-N outputs)",
       "nominalAmps": 50,
       "continuousAmps": 40,
@@ -37890,8 +37264,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 52,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye (rated L-L and L-N outputs)",
       "nominalAmps": 50,
       "continuousAmps": 40,
@@ -38007,8 +37379,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 50,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "nominalAmps": 12,
       "continuousAmps": 12,
       "pf": 1,
@@ -38128,8 +37498,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 53,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-neutral",
       "nominalAmps": 15,
       "continuousAmps": 12,
@@ -38250,8 +37618,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 50,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-neutral",
       "nominalAmps": 15,
       "continuousAmps": 12,
@@ -38367,8 +37733,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 48,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 20,
       "continuousAmps": 16,
@@ -38489,8 +37853,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 53,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-neutral",
       "nominalAmps": 20,
       "continuousAmps": 16,
@@ -38611,8 +37973,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 50,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-neutral",
       "nominalAmps": 20,
       "continuousAmps": 16,
@@ -38728,8 +38088,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 57,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -38851,8 +38209,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 57,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -38974,8 +38330,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 57,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-neutral",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -39097,8 +38451,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 54,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "nominalAmps": 32,
       "continuousAmps": 32.0,
       "pf": 1,
@@ -39219,8 +38571,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 50,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-neutral",
       "nominalAmps": 15,
       "continuousAmps": 12,
@@ -39336,8 +38686,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 49,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 20,
       "continuousAmps": 20,
@@ -39453,8 +38801,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 49,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 20,
       "continuousAmps": 20,
@@ -39570,8 +38916,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 50,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-neutral",
       "nominalAmps": 20,
       "continuousAmps": 16,
@@ -39687,8 +39031,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 53,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -39805,8 +39147,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 57,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -39928,8 +39268,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 54,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-neutral",
       "nominalAmps": 30,
       "continuousAmps": 30,
@@ -40046,8 +39384,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 47,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "nominalAmps": 32,
       "continuousAmps": 32.0,
       "pf": 1,
@@ -40163,8 +39499,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 50,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-neutral",
       "nominalAmps": 20,
       "continuousAmps": 16,
@@ -40280,8 +39614,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 53,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -40398,8 +39730,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 57,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -40521,8 +39851,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 54,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-neutral",
       "nominalAmps": 30,
       "continuousAmps": 30,
@@ -40639,8 +39967,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 45,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "nominalAmps": 32,
       "pduType": "Basic",
       "meter": "No",
@@ -40753,8 +40079,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 34,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 30,
       "pduType": "Remotely monitored",
@@ -40869,8 +40193,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 34,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye",
       "nominalAmps": 30,
       "pduType": "Remotely monitored",
@@ -40985,8 +40307,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 35,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Delta",
       "nominalAmps": 60,
       "pduType": "Outlet-metered",
@@ -41101,8 +40421,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 34,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Delta",
       "nominalAmps": 60,
       "pduType": "Remotely monitored",
@@ -41217,8 +40535,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 34,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 30,
       "pduType": "Switched",
@@ -41333,8 +40649,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 35,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Delta",
       "nominalAmps": 30,
       "pduType": "Outlet-metered and switched",
@@ -41449,8 +40763,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 40,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -41569,8 +40881,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 34,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 30,
       "pduType": "Switched",
@@ -41685,8 +40995,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 34,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 30,
       "pduType": "Basic",
@@ -41801,8 +41109,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 33,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 16,
       "pduType": "Basic",
@@ -41914,8 +41220,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 40,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -42035,8 +41339,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 34,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 30,
       "pduType": "Outlet-metered and switched",
@@ -42151,8 +41453,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 40,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -42271,8 +41571,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 35,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-neutral",
       "nominalAmps": 30,
       "pduType": "Remotely monitored",
@@ -42387,8 +41685,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 61,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -42513,8 +41809,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 41,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -42634,8 +41928,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 40,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Delta",
       "nominalAmps": 60,
       "continuousAmps": 48,
@@ -42755,8 +42047,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 34,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Delta",
       "nominalAmps": 60,
       "pduType": "Remotely monitored",
@@ -42871,8 +42161,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 34,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Delta",
       "nominalAmps": 35,
       "pduType": "Remotely monitored",
@@ -42987,8 +42275,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 33,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 16,
       "pduType": "Remotely monitored",
@@ -43100,8 +42386,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 33,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 32,
       "pduType": "Remotely monitored",
@@ -43213,8 +42497,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 45,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 30,
       "pduType": "Switched",
@@ -43331,8 +42613,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 35,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 20,
       "pduType": "Switched",
@@ -43447,8 +42727,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 34,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 30,
       "pduType": "Switched",
@@ -43563,8 +42841,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 34,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 30,
       "pduType": "Basic",
@@ -43679,8 +42955,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 33,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Modular input, feed-specific",
       "pduType": "Remotely monitored",
       "meter": "Yes",
@@ -43794,8 +43068,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 33,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Modular input, feed-specific",
       "pduType": "Remotely monitored",
       "meter": "Yes",
@@ -43909,8 +43181,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 32,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Modular input, feed-specific",
       "pduType": "Remotely monitored",
       "meter": "Yes",
@@ -44024,8 +43294,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 32,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Modular input, feed-specific",
       "pduType": "Remotely monitored",
       "meter": "Yes",
@@ -44139,8 +43407,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 33,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Modular input, feed-specific",
       "pduType": "Outlet-metered and switched",
       "meter": "Yes",
@@ -44254,8 +43520,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 33,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Modular input, feed-specific",
       "pduType": "Outlet-metered and switched",
       "meter": "Yes",
@@ -44369,8 +43633,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 29,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Modular input, feed-specific",
       "pduType": "Remotely monitored",
       "meter": "Yes",
@@ -44483,8 +43745,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 30,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Modular input, feed-specific",
       "pduType": "Remotely monitored",
       "meter": "Yes",
@@ -44597,8 +43857,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 32,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Modular input, feed-specific",
       "pduType": "Outlet-metered and switched",
       "meter": "Yes",
@@ -44712,8 +43970,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 31,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Modular input, feed-specific",
       "pduType": "Outlet-metered and switched",
       "meter": "Yes",
@@ -44826,8 +44082,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 30,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Modular input, feed-specific",
       "pduType": "Outlet-metered and switched",
       "meter": "Yes",
@@ -44940,8 +44194,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 32,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Modular input, feed-specific",
       "pduType": "Outlet-metered and switched",
       "meter": "Yes",
@@ -45055,8 +44307,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 31,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Modular input, feed-specific",
       "pduType": "Outlet-metered and switched",
       "meter": "Yes",
@@ -45169,8 +44419,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 30,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Modular input, feed-specific",
       "pduType": "Outlet-metered and switched",
       "meter": "Yes",
@@ -45283,8 +44531,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 50,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -45403,8 +44649,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 50,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-neutral",
       "nominalAmps": 20,
       "continuousAmps": 16,
@@ -45523,8 +44767,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 50,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-neutral",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -45643,8 +44885,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 50,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 20,
       "continuousAmps": 16,
@@ -45763,8 +45003,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 50,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -45883,8 +45121,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 49,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -46003,8 +45239,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 49,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 20,
       "continuousAmps": 16,
@@ -46123,8 +45357,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 49,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "3-phase, 3-wire + ground",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -46243,8 +45475,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 49,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -46363,8 +45593,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 46,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "nominalAmps": 16,
       "continuousAmps": 16,
       "pf": 1,
@@ -46481,8 +45709,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 48,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "nominalAmps": 30,
       "continuousAmps": 24,
       "pf": 1,
@@ -46600,8 +45826,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 50,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 20,
       "continuousAmps": 16,
@@ -46720,8 +45944,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 50,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -46840,8 +46062,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 49,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 20,
       "continuousAmps": 16,
@@ -46960,8 +46180,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 49,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -47080,8 +46298,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 49,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "3-phase, 3-wire + ground",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -47200,8 +46416,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 49,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -47320,8 +46534,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 48,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -47440,8 +46652,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 48,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "3-phase, 3-wire + ground",
       "nominalAmps": 50,
       "continuousAmps": 40,
@@ -47560,8 +46770,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 48,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "3-phase, 3-wire + ground",
       "nominalAmps": 60,
       "continuousAmps": 48,
@@ -47680,8 +46888,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 48,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -47800,8 +47006,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 47,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "3-phase, 3-wire + ground",
       "nominalAmps": 60,
       "continuousAmps": 48,
@@ -47919,8 +47123,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 48,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "3-phase, 3-wire + ground",
       "nominalAmps": 50,
       "continuousAmps": 40,
@@ -48039,8 +47241,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 48,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "3-phase, 3-wire + ground",
       "nominalAmps": 60,
       "continuousAmps": 48,
@@ -48159,8 +47359,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 47,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "3-phase, 3-wire + ground",
       "nominalAmps": 60,
       "continuousAmps": 48,
@@ -48278,8 +47476,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 48,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "3-phase, 3-wire + ground",
       "nominalAmps": 50,
       "continuousAmps": 40,
@@ -48398,8 +47594,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 47,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "3-phase, 3-wire + ground",
       "nominalAmps": 60,
       "continuousAmps": 48,
@@ -48517,8 +47711,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 46,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "nominalAmps": 16,
       "continuousAmps": 16,
       "pf": 1,
@@ -48635,8 +47827,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 50,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-neutral",
       "nominalAmps": 20,
       "continuousAmps": 16,
@@ -48755,8 +47945,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 49,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 20,
       "continuousAmps": 16,
@@ -48875,8 +48063,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 49,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -48995,8 +48181,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 49,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 20,
       "continuousAmps": 16,
@@ -49115,8 +48299,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 49,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "3-phase, 3-wire + ground",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -49235,8 +48417,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 49,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -49355,8 +48535,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 48,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "3-phase, 3-wire + ground",
       "nominalAmps": 60,
       "continuousAmps": 48,
@@ -49475,8 +48653,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 48,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -49595,8 +48771,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 47,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "3-phase, 3-wire + ground",
       "nominalAmps": 60,
       "continuousAmps": 48,
@@ -49714,8 +48888,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 49,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 20,
       "continuousAmps": 16,
@@ -49834,8 +49006,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 49,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -49954,8 +49124,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 47,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "nominalAmps": 30,
       "continuousAmps": 24,
       "pf": 1,
@@ -50073,8 +49241,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 49,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "3-phase, 3-wire + ground",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -50193,8 +49359,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 49,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -50313,8 +49477,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 46,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "nominalAmps": 16,
       "continuousAmps": 16,
       "pf": 1,
@@ -50431,8 +49593,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 49,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -50551,8 +49711,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 48,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "3-phase, 3-wire + ground",
       "nominalAmps": 60,
       "continuousAmps": 48,
@@ -50671,8 +49829,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 48,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -50791,8 +49947,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 47,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "3-phase, 3-wire + ground",
       "nominalAmps": 60,
       "continuousAmps": 48,
@@ -50910,8 +50064,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 50,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-neutral",
       "nominalAmps": 20,
       "continuousAmps": 16,
@@ -51030,8 +50182,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 50,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-neutral",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -51150,8 +50300,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 50,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -51270,8 +50418,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 48,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -51390,8 +50536,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 46,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "nominalAmps": 16,
       "continuousAmps": 16,
       "pf": 1,
@@ -51508,8 +50652,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 46,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "nominalAmps": 16,
       "continuousAmps": 16,
       "pf": 1,
@@ -51626,8 +50768,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 49,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -51746,8 +50886,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 49,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 20,
       "continuousAmps": 16,
@@ -51866,8 +51004,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 49,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "3-phase, 3-wire + ground",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -51986,8 +51122,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 49,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 60,
       "continuousAmps": 48,
@@ -52106,8 +51240,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 48,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "3-phase, 3-wire + ground",
       "nominalAmps": 60,
       "continuousAmps": 48,
@@ -52226,8 +51358,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 48,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -52346,8 +51476,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 47,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "3-phase, 3-wire + ground",
       "nominalAmps": 60,
       "continuousAmps": 48,
@@ -52465,8 +51593,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 49,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -52585,8 +51711,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 43,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Split phase",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -52702,8 +51826,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 48,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "3-phase, 3-wire + ground",
       "nominalAmps": 60,
       "continuousAmps": 48,
@@ -52822,8 +51944,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 48,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -52942,8 +52062,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 50,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-neutral",
       "nominalAmps": 20,
       "continuousAmps": 16,
@@ -53062,8 +52180,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 50,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-neutral",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -53182,8 +52298,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 50,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 30,
       "pduType": "Outlet-metered and switched",
@@ -53301,8 +52415,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 55,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 16,
       "continuousAmps": 16,
@@ -53421,8 +52533,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 57,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -53542,8 +52652,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 57,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -53662,8 +52770,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 57,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "3-phase, 3-wire + ground",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -53785,8 +52891,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 56,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 32,
       "continuousAmps": 32,
@@ -53905,8 +53009,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 56,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 32,
       "continuousAmps": 32,
@@ -53984,7 +53086,7 @@
         "Drawing URL": "https://cdn.raritan.com/product-selector/pdus/PX4-2289I2R-C8E8/PX4-2289I2R-C8E8-spec.pdf#page=1",
         "Verified date": "2026-12-06",
         "Data status": "Verified",
-        "Notes": "Published current bases: 24 (UL), 32A (International). PRISM selection uses UL. Published load capacities: 4.8kVA at 200V, 5.8kVA at 240V. Estimated kW uses theoretical unity PF. Listed receptacle counts sum to 12.",
+        "Notes": "Published current bases: 24 (UL), 32A (International). The selected current uses the UL rating. Published load capacities: 4.8kVA at 200V, 5.8kVA at 240V. Estimated kW uses theoretical unity PF. Listed receptacle counts sum to 12.",
         "Key": "Legrand|PX4-2289I2R-C8E8",
         "Volume L": 3.54288,
         "kW/L": 1.63709,
@@ -54025,8 +53127,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 57,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 30.0,
       "continuousAmps": 24,
@@ -54149,8 +53249,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 57,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -54272,8 +53370,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 58,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -54395,8 +53491,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 54,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-neutral nominal",
       "nominalAmps": 16,
       "continuousAmps": 16,
@@ -54518,8 +53612,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 58,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -54642,8 +53734,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 55,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 60,
       "continuousAmps": 48,
@@ -54765,8 +53855,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 57,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -54845,7 +53933,7 @@
         "Drawing URL": "https://cdn.raritan.com/product-selector/pdus/PX4-4289I2R-C8E8/PX4-4289I2R-C8E8-spec.pdf#page=1",
         "Verified date": "2026-12-06",
         "Data status": "Verified",
-        "Notes": "Published current bases: 24 (UL), 32A (International). PRISM selection uses UL. Published load capacities: 4.8kVA at 200V, 5.8kVA at 240V. Estimated kW uses theoretical unity PF. Listed receptacle counts sum to 12.",
+        "Notes": "Published current bases: 24 (UL), 32A (International). The selected current uses the UL rating. Published load capacities: 4.8kVA at 200V, 5.8kVA at 240V. Estimated kW uses theoretical unity PF. Listed receptacle counts sum to 12.",
         "Key": "Legrand|PX4-4289I2R-C8E8",
         "Volume L": 3.54288,
         "kW/L": 1.63709,
@@ -54886,8 +53974,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 56,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 30.0,
       "continuousAmps": 24,
@@ -55006,8 +54092,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 59,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Delta",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -55085,7 +54169,7 @@
         "Drawing URL": "https://cdn.raritan.com/product-selector/pdus/PX4-4630I2R-C8E8/PX4-4630I2R-C8E8-spec.pdf#page=1",
         "Verified date": "2026-12-06",
         "Data status": "Verified",
-        "Notes": "Published current bases: 24 (UL), 32A (International). PRISM selection uses UL. Published load capacities: 15.8kVA at 380V, 17.3kVA at 415V. Estimated kW uses theoretical unity PF. Listed receptacle counts sum to 24.",
+        "Notes": "Published current bases: 24 (UL), 32A (International). The selected current uses the UL rating. Published load capacities: 15.8kVA at 380V, 17.3kVA at 415V. Estimated kW uses theoretical unity PF. Listed receptacle counts sum to 24.",
         "Key": "Legrand|PX4-4630I2R-C8E8",
         "Volume L": 11.34496,
         "kW/L": 1.52491,
@@ -55126,8 +54210,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 56,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 30.0,
       "continuousAmps": 24,
@@ -55246,8 +54328,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 56,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 32,
       "continuousAmps": 32,
@@ -55369,8 +54449,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 55,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "3-phase, 3-wire + ground",
       "nominalAmps": 60,
       "continuousAmps": 48,
@@ -55490,8 +54568,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 55,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 32,
       "continuousAmps": 32,
@@ -55610,8 +54686,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 56,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 32,
       "continuousAmps": 32,
@@ -55730,8 +54804,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 56,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 32,
       "continuousAmps": 32,
@@ -55850,8 +54922,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 55,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 16,
       "continuousAmps": 16,
@@ -55930,7 +55000,7 @@
         "Drawing URL": "https://cdn.raritan.com/product-selector/pdus/PX4-5256CR-C8E8A0/PX4-5256CR-C8E8A0-spec.pdf#page=1",
         "Verified date": "2026-12-06",
         "Data status": "Verified",
-        "Notes": "Published current bases: 16 (UL), 16A (International). PRISM selection uses UL. Published load capacities: 1.6kVA at 100V, 3.8kVA at 240V. Estimated kW uses theoretical unity PF. Listed receptacle counts sum to 12.",
+        "Notes": "Published current bases: 16 (UL), 16A (International). The selected current uses the UL rating. Published load capacities: 1.6kVA at 100V, 3.8kVA at 240V. Estimated kW uses theoretical unity PF. Listed receptacle counts sum to 12.",
         "Key": "Legrand|PX4-5256CR-C8E8A0",
         "Volume L": 3.54288,
         "kW/L": 1.07257,
@@ -55971,8 +55041,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 55,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 16.0,
       "continuousAmps": 16,
@@ -56051,7 +55119,7 @@
         "Drawing URL": "https://cdn.raritan.com/product-selector/pdus/PX4-5289I2R-C8E8/PX4-5289I2R-C8E8-spec.pdf#page=1",
         "Verified date": "2026-12-06",
         "Data status": "Verified",
-        "Notes": "Published current bases: 24A (UL), 32A (International). PRISM selection uses UL. Published 7.7 kVA at 240 V aligns with the international rating. Kept separate from the UL comparison basis. Published load capacities: 4.8kVA at 200V, 7.7kVA at 240V. Estimated kW uses theoretical unity PF. Listed receptacle counts sum to 12.",
+        "Notes": "Published current bases: 24A (UL), 32A (International). The selected current uses the UL rating. Published 7.7 kVA at 240 V aligns with the international rating. Kept separate from the UL comparison basis. Published load capacities: 4.8kVA at 200V, 7.7kVA at 240V. Estimated kW uses theoretical unity PF. Listed receptacle counts sum to 12.",
         "Key": "Legrand|PX4-5289I2R-C8E8",
         "Volume L": 3.54288,
         "kW/L": 1.6258,
@@ -56092,8 +55160,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 57,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 30.0,
       "continuousAmps": 24,
@@ -56216,8 +55282,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 57,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -56337,8 +55401,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 57,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -56460,8 +55522,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 58,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -56583,8 +55643,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 57,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -56703,8 +55761,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 55,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -56826,8 +55882,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 57,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye",
       "nominalAmps": 60,
       "continuousAmps": 48,
@@ -56946,8 +56000,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 55,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "3-phase, 3-wire + ground",
       "nominalAmps": 60,
       "continuousAmps": 48,
@@ -57066,8 +56118,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 57,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Delta",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -57186,8 +56236,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 57,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "3-phase, 3-wire + ground",
       "nominalAmps": 30,
       "continuousAmps": 30,
@@ -57306,8 +56354,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 57,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "3-phase, 3-wire + ground",
       "nominalAmps": 30,
       "continuousAmps": 30,
@@ -57385,7 +56431,7 @@
         "Drawing URL": "https://cdn.raritan.com/product-selector/pdus/PX4-53A8C-C8E7N1A0/PX4-53A8C-C8E7N1A0-spec.pdf#page=1",
         "Verified date": "2026-12-06",
         "Data status": "Verified",
-        "Notes": "Published current bases: 16 (UL), 16A (International). PRISM selection uses UL. Published load capacities: 1.6kVA at 100V, 3.8kVA at 240V. Estimated kW uses theoretical unity PF. Listed receptacle counts sum to 24.",
+        "Notes": "Published current bases: 16 (UL), 16A (International). The selected current uses the UL rating. Published load capacities: 1.6kVA at 100V, 3.8kVA at 240V. Estimated kW uses theoretical unity PF. Listed receptacle counts sum to 24.",
         "Key": "Legrand|PX4-53A8C-C8E7N1A0",
         "Volume L": 3.80016,
         "kW/L": 0.99996,
@@ -57426,8 +56472,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 55,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 16.0,
       "continuousAmps": 16,
@@ -57546,8 +56590,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 53,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "nominalAmps": 16,
       "continuousAmps": 16,
       "pf": 1,
@@ -57627,7 +56669,7 @@
         "Drawing URL": "https://cdn.raritan.com/product-selector/pdus/PX4-5495I2R-C8E8/PX4-5495I2R-C8E8-spec.pdf#page=1",
         "Verified date": "2026-12-06",
         "Data status": "Verified",
-        "Notes": "Published current bases: 24 (UL), 32A (International). PRISM selection uses UL. Published load capacities: 4.8kVA at 200V, 5.8kVA at 240V. Estimated kW uses theoretical unity PF. Listed receptacle counts sum to 24.",
+        "Notes": "Published current bases: 24 (UL), 32A (International). The selected current uses the UL rating. Published load capacities: 4.8kVA at 200V, 5.8kVA at 240V. Estimated kW uses theoretical unity PF. Listed receptacle counts sum to 24.",
         "Key": "Legrand|PX4-5495I2R-C8E8",
         "Volume L": 11.34496,
         "kW/L": 0.51124,
@@ -57668,8 +56710,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 57,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 30.0,
       "continuousAmps": 24,
@@ -57789,8 +56829,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 57,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 30,
       "continuousAmps": 30,
@@ -57910,8 +56948,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 57,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -58034,8 +57070,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 56,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "3-phase, 3-wire + ground",
       "nominalAmps": 60,
       "continuousAmps": 48,
@@ -58158,8 +57192,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 58,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -58281,8 +57313,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 56,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "3-phase, 3-wire + ground",
       "nominalAmps": 60,
       "continuousAmps": 48,
@@ -58360,7 +57390,7 @@
         "Drawing URL": "https://cdn.raritan.com/product-selector/pdus/PX4-5630I2R-C8E8/PX4-5630I2R-C8E8-spec.pdf#page=1",
         "Verified date": "2026-12-06",
         "Data status": "Verified",
-        "Notes": "Published current bases: 24 (UL), 32A (International). PRISM selection uses UL. Published load capacities: 15.8kVA at 380V, 17.3kVA at 415V. Estimated kW uses theoretical unity PF. Listed receptacle counts sum to 24.",
+        "Notes": "Published current bases: 24 (UL), 32A (International). The selected current uses the UL rating. Published load capacities: 15.8kVA at 380V, 17.3kVA at 415V. Estimated kW uses theoretical unity PF. Listed receptacle counts sum to 24.",
         "Key": "Legrand|PX4-5630I2R-C8E8",
         "Volume L": 11.34496,
         "kW/L": 1.52491,
@@ -58401,8 +57431,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 57,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 30.0,
       "continuousAmps": 24,
@@ -58525,8 +57553,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 56,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 32,
       "continuousAmps": 32,
@@ -58604,7 +57630,7 @@
         "Drawing URL": "https://cdn.raritan.com/product-selector/pdus/PX4-56A8I2R-C8E8F5V2/PX4-56A8I2R-C8E8F5V2-spec.pdf#page=1",
         "Verified date": "2026-12-06",
         "Data status": "Verified",
-        "Notes": "Published current bases: 48 (UL), 63A (International). PRISM selection uses UL. Published load capacities: 31.6kVA at 380V, 34.5kVA at 415V. Estimated kW uses theoretical unity PF. Listed receptacle counts sum to 18.",
+        "Notes": "Published current bases: 48 (UL), 63A (International). The selected current uses the UL rating. Published load capacities: 31.6kVA at 380V, 34.5kVA at 415V. Estimated kW uses theoretical unity PF. Listed receptacle counts sum to 18.",
         "Key": "Legrand|PX4-56A8I2R-C8E8F5V2",
         "Volume L": 11.34496,
         "kW/L": 3.041,
@@ -58645,8 +57671,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 57,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 60.0,
       "continuousAmps": 48,
@@ -58728,7 +57752,7 @@
         "Drawing URL": "https://cdn.raritan.com/product-selector/pdus/PX4-56A9I2U-C8E7V2/PX4-56A9I2U-C8E7V2-spec.pdf#page=1",
         "Verified date": "2026-12-06",
         "Data status": "Verified",
-        "Notes": "Published current bases: 48 (UL), 63A (International). PRISM selection uses UL. Published load capacities: 31.6kVA at 380V, 34.5kVA at 415V. Estimated kW uses theoretical unity PF. Listed receptacle counts sum to 48.",
+        "Notes": "Published current bases: 48 (UL), 63A (International). The selected current uses the UL rating. Published load capacities: 31.6kVA at 380V, 34.5kVA at 415V. Estimated kW uses theoretical unity PF. Listed receptacle counts sum to 48.",
         "Key": "Legrand|PX4-56A9I2U-C8E7V2",
         "Volume L": 15.5216,
         "kW/L": 2.22271,
@@ -58769,8 +57793,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 57,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 60.0,
       "continuousAmps": 48,
@@ -58889,8 +57911,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 54,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 16,
       "continuousAmps": 16,
@@ -59012,8 +58032,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 56,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 100,
       "continuousAmps": 80,
@@ -59094,7 +58112,7 @@
         "Drawing URL": "https://cdn.raritan.com/product-selector/pdus/PX4-57A7I2U-C8E7V2/PX4-57A7I2U-C8E7V2-spec.pdf#page=1",
         "Verified date": "2026-12-06",
         "Data status": "Verified",
-        "Notes": "Published current bases: 24 (UL), 32A (International). PRISM selection uses UL. Published load capacities: 15.8kVA at 380V, 17.3kVA at 415V. Estimated kW uses theoretical unity PF. Listed receptacle counts sum to 36.",
+        "Notes": "Published current bases: 24 (UL), 32A (International). The selected current uses the UL rating. Published load capacities: 15.8kVA at 380V, 17.3kVA at 415V. Estimated kW uses theoretical unity PF. Listed receptacle counts sum to 36.",
         "Key": "Legrand|PX4-57A7I2U-C8E7V2",
         "Volume L": 11.0936,
         "kW/L": 1.55946,
@@ -59135,8 +58153,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 57,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 30.0,
       "continuousAmps": 24,
@@ -59258,8 +58274,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 58,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -59340,7 +58354,7 @@
         "Drawing URL": "https://cdn.raritan.com/product-selector/pdus/PX4-5851I2U-C8E7V2/PX4-5851I2U-C8E7V2-spec.pdf#page=1",
         "Verified date": "2026-12-06",
         "Data status": "Verified",
-        "Notes": "Published current bases: 24 (UL), 32A (International). PRISM selection uses UL. Published load capacities: 15.8kVA at 380V, 17.3kVA at 415V. Estimated kW uses theoretical unity PF. Listed receptacle counts sum to 36.",
+        "Notes": "Published current bases: 24 (UL), 32A (International). The selected current uses the UL rating. Published load capacities: 15.8kVA at 380V, 17.3kVA at 415V. Estimated kW uses theoretical unity PF. Listed receptacle counts sum to 36.",
         "Key": "Legrand|PX4-5851I2U-C8E7V2",
         "Volume L": 6.4792,
         "kW/L": 2.67008,
@@ -59381,8 +58395,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 57,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 30.0,
       "continuousAmps": 24,
@@ -59501,8 +58513,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 58,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -59621,8 +58631,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 57,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 30,
       "continuousAmps": 30,
@@ -59741,8 +58749,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 57,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 30,
       "continuousAmps": 30,
@@ -59861,8 +58867,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 58,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -59984,8 +58988,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 56,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Wye connection",
       "nominalAmps": 60,
       "continuousAmps": 48,
@@ -60105,8 +59107,6 @@
         "Installation manual URL": null
       },
       "sourceFieldCount": 58,
-      "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-      "sourceSheet": "PDU Database",
       "topology": "Line-to-line",
       "nominalAmps": 30,
       "continuousAmps": 24,
@@ -60128,8 +59128,6 @@
     }
   ],
   "sourceSchema": {
-    "workbook": "PRISM_PDU_Selection_V1.1.xlsx",
-    "sheet": "PDU Database",
     "columns": 71
   }
 }

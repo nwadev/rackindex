@@ -1,129 +1,59 @@
-# RackIndex V0.8
+# RackIndex
 
-**Vendor-neutral rack equipment catalog, preliminary RFQ configurator, and product comparison demo.**
+Compare rack power distribution units (PDUs) from Eaton, Legrand, Schneider Electric and Vertiv. Screen products against a request for quotation (RFQ), review a rack layout and export a bill of materials (BOM).
 
-RackIndex helps application engineers, sales engineers, and data center teams screen rack equipment across manufacturers, build a preliminary bill of materials (BOM), inspect product records, and export a CSV shortlist. The current release is a static portfolio demo. It does not replace manufacturer engineering review, formal quotation, or a certified electrical design.
+**[Open the configurator](https://nwadev.github.io/rackindex/)** · [Send feedback](https://tally.so/r/7XZ8KL) · [Release notes](RELEASE_NOTES_V0.8.md)
 
-## Live demo
+## Build a shortlist
 
-After GitHub Pages is enabled, the project site will be:
+1. In **Project brief**, enter your rack count, load per rack, voltage, phase, plug and outlet requirements. To explore a sample project, choose one of the three presets.
+2. In **Equipment search**, select a category or search by SKU. Keep **Apply current RFQ** checked to see how products fit your requirements.
+3. Open a product to compare nominal and continuous current, outlet types and dimensions. Check the manufacturer links for ratings and installation requirements.
+4. Add equipment to the BOM. In **Configuration review**, adjust quantities, inspect the rack layout and review the known-price subtotal.
+5. Export the BOM as CSV or print the configuration to PDF before refreshing or closing the page. The web configurator keeps changes only for the current session.
 
-`https://nwadev.github.io/rackindex/`
+## Example projects
 
-## What's included
+| Preset | Supply | Racks | Load per rack | Total IT load |
+| --- | --- | ---: | ---: | ---: |
+| Edge | 208 V single-phase | 10 | 4 kW | 40 kW |
+| Colocation | 208 V three-phase | 12 | 8 kW | 96 kW |
+| High density | 415 V three-phase | 8 | 15 kW | 120 kW |
 
-- **534 catalog records across 10 categories**, including 500 rack PDU records and 34 supplemental sample records.
-- Shared JSON catalog used by the web configurator and Chrome extension.
-- Three one-click RFQ examples: 208V single-phase, 208V three-phase, and 415V three-phase.
-- Deterministic product screening with voltage, phase, nominal input current, input plug, dedicated outlet-count, and cabinet-fit checks. Combo outlets that could satisfy a dedicated C13 requirement are flagged for review rather than assumed compatible.
-- Product detail views with source links and grouped source fields.
-- Configuration review, conceptual rack elevation, BOM CSV export, and print/PDF output.
-- Quick Finder settings export for the companion Chrome extension.
-- Catalog validation script: `python validate_catalog.py`.
+The load represents the full project. The BOM totals only the quantities you select. Check quantities before requesting a quote.
 
-## Quick start
+## Read the results
 
-### Run the web configurator locally
+The [catalog](catalog/) contains 500 rack PDUs and 34 additional records across nine other categories. Use **Catalog coverage** to browse by manufacturer, category or status.
 
-The configurator loads JSON files with `fetch()`, so it must run from a local web server rather than by opening the HTML file directly.
+| PDU status | Count | How to use it |
+| --- | ---: | --- |
+| Verified | 409 | Check the current manufacturer documentation before ordering. |
+| Partial | 56 | Confirm missing specifications before shortlisting. |
+| Conflict | 35 | Resolve discrepancies with the manufacturer before selection. |
 
-**Windows:** double-click `Start RackIndex Server.bat`.
+Prices are historical observations or examples. Missing prices are excluded from the known-price subtotal. Confirm pricing and availability with a supplier.
 
-**Any platform:** run the following command from the project root:
+RackIndex screens for compatibility. A strong fit still requires engineering review of wiring topology, branch protection, phase balance, outlet allocation, A/B failover, clearances and cooling. The analysis charts include illustrative models.
 
-```bash
-python -m http.server 8000
+## Optional desktop setup
+
+The hosted configurator requires no installation. To run a local copy, download and extract the repository. With Python 3 installed, run the following command in the project folder.
+
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open `http://localhost:8000/index.html`.
+On Windows, double-click **Start RackIndex Server.bat**. Open [the local configurator](http://127.0.0.1:8000/) in your browser. The catalog requires an HTTP server. External fonts and charts require internet access.
 
-Keep the `catalog/` directory beside `index.html`.
+## Quick Finder for Chrome
 
-### Install the Chrome extension locally
+Quick Finder is an optional extension with a separate local workspace. It requests access to websites to display its launcher. Review the permissions in [manifest.json](manifest.json) before installation.
 
-1. Extract or clone this repository.
-2. Open `chrome://extensions` in Chrome.
-3. Enable **Developer mode**.
-4. Select **Load unpacked**.
-5. Choose the repository root, the folder containing `manifest.json`.
+1. Download and extract the repository.
+2. Open `chrome://extensions` and enable **Developer mode**.
+3. Select **Load unpacked** and choose the folder containing the top-level `manifest.json`.
 
-The extension reads the same `catalog/` JSON files as the web configurator. It does not contain a second catalog copy.
+Use **Quick Finder settings** in the configurator to export settings for the extension.
 
-## GitHub Pages deployment
-
-This is a static site. No Node build, backend, database, API key, or GitHub Actions workflow is required for the current version.
-
-1. Push the repository contents to the `main` branch.
-2. Open **Settings → Pages**.
-3. Under **Build and deployment**, choose **Deploy from a branch**.
-4. Select branch **main** and folder **/(root)**, then click **Save**.
-5. Wait for the deployment to finish. GitHub will show the published site URL in the Pages panel.
-
-`index.html` must remain at the repository root, with `catalog/` beside it. The app requests files using relative paths such as `./catalog/manifest.json`, which works on a GitHub project site path.
-
-## Configure the feedback button
-
-The sidebar includes a **Give Feedback** button. Before publishing, create a Tally form and paste its public URL into `FEEDBACK_FORM_URL` near the top of the application script in `index.html`.
-
-Suggested form fields:
-
-- What were you trying to do?
-- What worked well?
-- Where did you get stuck?
-- What would make RackIndex more useful?
-- Your role (application engineering, sales engineering, data center operations, procurement, other)
-- Email address (optional, only if the respondent wants a reply)
-
-In Tally, enable **Self email notifications** so new responses are forwarded to the form owner's inbox. Tally documents this notification feature as free for all users: https://tally.so/help/self-email-notifications.
-
-If you have not configured the form URL yet, the button will show a setup message rather than opening a broken link.
-
-## Catalog structure and data quality
-
-- `catalog/manifest.json` lists the category files and expected record counts.
-- `catalog/rack-pdus.json` contains 500 PDU records. Each record retains 71 source fields in `sourceFields`.
-- `catalog/detail-field-groups.json` groups source fields into readable product-detail sections.
-- `catalog/rack-visual-profiles.json` contains conceptual rack footprints.
-- `catalog/product-template.json` shows the normalized product structure for future additions.
-
-The 500 PDU records currently have these catalog statuses:
-
-| Status | Records |
-|---|---:|
-| Verified | 409 |
-| Partial | 56 |
-| Conflict | 35 |
-
-All 500 PDU records have a product URL; 498 have a datasheet URL. 303 have a populated price value, and 302 include price provenance fields. Prices are public observations, not live quotes. They may be historical and should not be treated as current supplier pricing.
-
-The 34 supplemental non-PDU records are sample records intended to make the rack workflow demonstrable. Their presence does not mean every category is a fully verified catalog. The demo presets are illustrative and should be edited and independently checked before any real project use.
-
-Run the catalog validator after changing product data:
-
-```bash
-python validate_catalog.py
-```
-
-## Important limitations and safe use
-
-- RackIndex is a **preliminary screening tool**, not a certified electrical design, purchase order, or supplier quotation.
-- Confirm voltage, phase, topology, plug/pin configuration, rated continuous current, branch protection, phase balance, outlet allocation, A/B feed failover, approvals, mechanical clearances, and thermal constraints against the manufacturer's current documentation. The current RFQ screening engine does not yet calculate topology compatibility, phase balance, branch limits, or full A/B failover capacity. Treat these as required engineering review items.
-- Unknown specifications should remain unknown. Do not treat missing values as zero or as a match.
-- Price observations are not guaranteed current. Keep MSRP, distributor street price, and other price types distinct.
-- The browser app currently keeps RFQ edits in page memory. Refreshing the page resets the web configurator to its starting demo state. Export the BOM CSV or print/save a PDF before leaving a session. The Chrome extension has its own separate local workspace.
-- The analysis charts load Chart.js from jsDelivr, and the UI loads fonts and Tailwind from external CDNs. Chart rendering and external fonts require an internet connection.
-- The Chrome extension requests access to all websites so its quick-finder launcher can appear across pages. Review the extension source and permissions before loading it.
-
-## Data and intellectual property
-
-RackIndex is an independent portfolio project built from public product information. Product names, specifications, and links belong to their respective manufacturers. Source URLs are provided for verification. Do not redistribute manufacturer manuals, drawings, product images, confidential pricing, customer data, employer files, or proprietary business rules unless you have permission.
-
-The project is not affiliated with or endorsed by any manufacturer or employer. Use personal equipment and public sources only. Do not upload confidential employer information to this repository.
-
-No open-source license is included in this initial release. This avoids implying that third-party catalog data is freely relicensable. A separate license for original RackIndex code can be added after the code and data rights are reviewed.
-
-## Release history
-
-- **V0.8**: Shared catalog architecture, public configurator entry point, RFQ demo presets, feedback-link integration point, and screening refinements.
-
-See [RELEASE_NOTES_V0.8.md](RELEASE_NOTES_V0.8.md) for the release checklist.
+RackIndex is independent of the listed manufacturers. Product names and trademarks belong to their respective owners.

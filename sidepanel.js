@@ -525,7 +525,7 @@ $("newProjectBtn").onclick = async () => {
 document.querySelectorAll(".tab").forEach(b => b.onclick = () => switchTab(b.dataset.tab));
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeDetail(); });
 
-// Jobright.ai-style minimize: tells parent content.js to collapse to floating dot
+// Collapse Quick Finder to the floating launcher.
 $("minimizeBtn").onclick = () => {
   if (window.parent && window.parent !== window) {
     window.parent.postMessage({ type: "RACKINDEX_MINIMIZE_PANEL" }, "*");

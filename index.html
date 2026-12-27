@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     /* =========================================================================
-       RACKINDEX V0.5 — INDUSTRIAL LIGHT MONOCHROME DESIGN SYSTEM
+       RackIndex theme
        Zero drop shadows, sharp 2px–4px radii, strict monochrome accents.
        ========================================================================= */
     :root {
@@ -710,7 +710,7 @@
       .rack-rear-panel { height:660px; }
     }
   
-    /* V0.7 interaction and detail improvements */
+    /* Product details */
     .ctx-open-review { display:block; flex:1; min-width:280px; border:0; background:transparent; padding:0; text-align:left; white-space:normal; cursor:pointer; }
     .ctx-open-review:hover { background:transparent; border-color:transparent; }
     .ctx-open-review:focus-visible { outline:2px solid var(--st-pass); outline-offset:4px; }
@@ -790,7 +790,7 @@
 
 
 
-    /* V0.8: preserve V0.6 application typography and widen the working canvas. */
+    /* Workspace layout */
     .page { max-width:none; width:100%; padding:20px clamp(22px,2vw,36px) 40px; }
     .review-actions { gap:8px; }
     .ri-action-button { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:34px; padding:7px 11px; font-size:12px; }
@@ -817,7 +817,7 @@
     .advanced-filter-grid input,.advanced-filter-grid select { min-width:0; font-size:12px; }
     .advanced-filter-grid .field:has(input[type=text]) { grid-column:1; }
 
-    /* Full product detail: readable hierarchy without changing the V0.6 app scale. */
+    /* Product detail hierarchy */
     .detail-group summary { font-size:12px; }
     .detail-field-row { font-size:12px; }
     .detail-snapshot small { font-size:10px; }
@@ -1037,7 +1037,7 @@
     }
 
 
-    /* Targeted V0.6 control sizing: only the requested navigation/settings controls. */
+    /* Navigation and settings controls */
     button.ri-action-button {
       display: inline-flex;
       align-items: center;
@@ -1243,7 +1243,7 @@
 <div class="text-[11px] text-textMuted italic mt-3 text-center">
             Hover over the curve to inspect circuit utilization at any rack load. Vertical crosshair tracks your active IT Load per Rack setting.
           </div>
-<!-- 3-line Vertiv-style Explainer -->
+<!-- Capacity guidance -->
 <div class="mt-5 pt-4 border-t border-border grid grid-cols-1 md:grid-cols-3 gap-4 text-xs leading-relaxed">
 <div>
 <span class="font-semibold text-emerald-700">Optimal Zone (40–70%):</span>
@@ -1297,7 +1297,7 @@
 <button class="seg-btn px-2.5 py-1.5 rounded text-[11px] font-medium border border-border bg-bg text-textSecondary hover:text-textPrimary transition" data-seg="enterprise">Enterprise</button>
 <button class="seg-btn px-2.5 py-1.5 rounded text-[11px] font-medium border border-border bg-bg text-textSecondary hover:text-textPrimary transition" data-seg="colo">Colo</button>
 <button class="seg-btn px-2.5 py-1.5 rounded text-[11px] font-medium border border-border bg-bg text-textSecondary hover:text-textPrimary transition" data-seg="hpc">Cloud/HPC</button>
-<button class="seg-btn px-2.5 py-1.5 rounded text-[11px] font-medium border border-border bg-bg text-textSecondary hover:text-textPrimary transition" data-seg="ai">AI/GPU</button>
+<button class="seg-btn px-2.5 py-1.5 rounded text-[11px] font-medium border border-border bg-bg text-textSecondary hover:text-textPrimary transition" data-seg="gpu">GPU</button>
 </div>
 </div>
 </div>
@@ -1352,7 +1352,7 @@
 <div class="font-mono text-[11px] text-textMuted mt-0.5">16–35 kW · RDHx / Hybrid</div>
 </div>
 <div class="p-2.5 rounded bg-bg border border-border">
-<div class="font-medium text-purple-700">AI / GPU Liquid-Cooled</div>
+<div class="font-medium text-purple-700">Liquid-Cooled GPU</div>
 <div class="font-mono text-[11px] text-textMuted mt-0.5">36–100+ kW · Direct-to-Chip</div>
 </div>
 </div>
@@ -1556,7 +1556,6 @@ function defaultExtSettings() {
   };
 }
 
-// Paste the published Tally form URL here before enabling public feedback collection.
 const FEEDBACK_FORM_URL = "https://tally.so/r/7XZ8KL";
 
 const DEFAULT_RFQ = () => ({
@@ -1590,21 +1589,21 @@ const DEFAULT_RFQ = () => ({
 // They are examples for product exploration, not approved electrical designs.
 const DEMO_RFQ_PRESETS = {
   edge208: {
-    id: "DEMO-EDGE-208-1P", name: "Edge Colocation · 208V 1Φ", customer: "Demo scenario · Not a customer",
+    id: "DEMO-EDGE-208-1P", name: "Edge Colocation · 208V 1Φ", customer: "Example project",
     racks: 10, loadKw: 4, arch: "A/B Redundant", voltage: "208", phase: "1", amps: 30,
     plug: "NEMA L6-30P", minC13: 12, minC19: 4, cabinetU: 42, depthMm: 1070, widthMm: 600,
     notes: "Demo only. Two metered 208V single-phase PDUs are shown as A/B feeds. Verify branch loading, connector fit, outlet allocation, and redundancy before use.",
     bom: [{ id: "Rack Cabinet::AR3100", qty: 1 }, { id: "Rack PDU::AP8841", qty: 2 }]
   },
   colo208: {
-    id: "DEMO-COLO-208-3P", name: "Colocation · 208V 3Φ", customer: "Demo scenario · Not a customer",
+    id: "DEMO-COLO-208-3P", name: "Colocation · 208V 3Φ", customer: "Example project",
     racks: 12, loadKw: 8, arch: "A/B Redundant", voltage: "208", phase: "3", amps: 30,
     plug: "NEMA L21-30P", minC13: 12, minC19: 4, cabinetU: 42, depthMm: 1070, widthMm: 600,
     notes: "Demo only. Two Vertiv 208V three-phase PDUs are shown as A/B feeds. Confirm the site distribution topology, per-feed load, and outlet allocation before use.",
     bom: [{ id: "Rack Cabinet::AR3100", qty: 1 }, { id: "Rack PDU::VP8865", qty: 2 }]
   },
   high415: {
-    id: "DEMO-HIGH-415-3P", name: "High-Density · 415V 3Φ", customer: "Demo scenario · Not a customer",
+    id: "DEMO-HIGH-415-3P", name: "High-Density · 415V 3Φ", customer: "Example project",
     racks: 8, loadKw: 15, arch: "A/B Redundant", voltage: "415", phase: "3", amps: 30,
     plug: "IEC-60309 30A RED (3P+N+E)", minC13: 12, minC19: 12, cabinetU: 42, depthMm: 1070, widthMm: 600,
     notes: "Demo only. Two Eaton 415V three-phase PDUs are shown as A/B feeds. Verify the exact IEC 60309 pin configuration, branch protection, phase balance, and full-load failover capacity before use.",
@@ -1697,7 +1696,7 @@ function loadDemoPreset(key) {
 
 function openFeedbackForm() {
   if (!FEEDBACK_FORM_URL || !/^https:\/\//i.test(FEEDBACK_FORM_URL)) {
-    notify("Feedback form setup needed: add your published Tally URL in index.html.");
+    notify("The feedback form is currently unavailable.");
     return;
   }
   window.open(FEEDBACK_FORM_URL, "_blank", "noopener,noreferrer");
@@ -2411,7 +2410,7 @@ function viewCoverage() {
   const verified = PRODUCTS.filter(p => p.status === "Verified").length;
   const rows = filteredCoverageProducts();
   return `
-    <div class="page-header"><div><div class="eyebrow">05 / Catalog · Coverage</div><h1>Catalog coverage</h1><p>Clean searchable index of the RackIndex catalog across ten equipment categories. Product data is maintained in separate category JSON files shared with the browser extension.</p></div></div>
+    <div class="page-header"><div><div class="eyebrow">05 / Catalog · Coverage</div><h1>Catalog coverage</h1><p>Search ten equipment categories by SKU, product or manufacturer. Select a SKU to view specifications and sources.</p></div></div>
     <div class="grid-4" style="margin-bottom:14px"><div class="kpi-box"><b>${PRODUCTS.length}</b><small>Catalog SKUs</small></div><div class="kpi-box"><b>${verified}</b><small>Verified Records</small></div><div class="kpi-box"><b>${CATEGORIES.length}</b><small>Categories</small></div><div class="kpi-box"><b>${MANUFACTURERS.length}</b><small>Manufacturers</small></div></div>
     <div class="card"><div class="field-row" style="margin-bottom:12px;align-items:end"><label class="field" style="flex:1;min-width:220px">Search SKU, product, category, or manufacturer<input id="coverageSearchInput" value="${esc(state.covText)}" placeholder="Search the catalog..." oninput="state.covText=this.value;state.covPage=1;updateCoverageResults()" /></label><label class="field">Category<select class="ri-select-control" style="width:170px" onchange="state.covCat=this.value;state.covPage=1;renderPage()">${["Any",...CATEGORIES].map(c=>`<option ${state.covCat===c?"selected":""}>${esc(c)}</option>`).join("")}</select></label><label class="field">Manufacturer<select class="ri-select-control" style="width:170px" onchange="state.covMfg=this.value;state.covPage=1;renderPage()">${["Any",...MANUFACTURERS].map(m=>`<option ${state.covMfg===m?"selected":""}>${esc(m)}</option>`).join("")}</select></label><label class="field">Status<select class="ri-select-control" style="width:130px" onchange="state.covStatus=this.value;state.covPage=1;renderPage()">${["Any","Verified","Sample","Conflict","Partial"].map(s=>`<option ${state.covStatus===s?"selected":""}>${s}</option>`).join("")}</select></label><span class="badge mono" id="coverageResultCount">${rangeLabel(rows.length,state.covPage)}</span></div>
       <div class="table-wrap"><table><thead><tr><th>SKU</th><th>Category</th><th>Manufacturer</th><th>Electrical</th><th>Status</th><th>Price</th></tr></thead><tbody id="coverageResultsBody">${renderCoverageRows()}</tbody></table></div><div id="coveragePagination">${renderPagerHtml(rows.length,state.covPage,"setCoveragePage")}</div>
@@ -2930,8 +2929,8 @@ function copyJsonConfig() {
       const enterprise = 0.042 * Math.exp(-Math.pow((kw - 4.5) / 2.6, 2));
       const colo = 0.068 * Math.exp(-Math.pow((kw - 11.5) / 5.2, 2));
       const hpc = 0.026 * Math.exp(-Math.pow((kw - 24) / 8.5, 2));
-      const ai = 0.011 * Math.exp(-Math.pow((kw - 55) / 18, 2));
-      return (enterprise + colo + hpc + ai) * 100;
+      const gpu = 0.011 * Math.exp(-Math.pow((kw - 55) / 18, 2));
+      return (enterprise + colo + hpc + gpu) * 100;
     }
 
     const densityMarkerPlugin = {
@@ -2944,7 +2943,7 @@ function copyJsonConfig() {
           enterprise: [2, 6, 'rgba(59,130,246,0.14)'],
           colo: [7, 15, 'rgba(16,185,129,0.14)'],
           hpc: [16, 35, 'rgba(245,158,11,0.14)'],
-          ai: [36, 100, 'rgba(168,85,247,0.14)'],
+          gpu: [36, 100, 'rgba(168,85,247,0.14)'],
         };
         if (analysisState.denSeg !== 'all' && segRanges[analysisState.denSeg]) {
           const [start, end, col] = segRanges[analysisState.denSeg];
@@ -3031,7 +3030,7 @@ function copyJsonConfig() {
                 title: items => `Density: ${items[0].parsed.x} kW / Rack`,
                 label: item => {
                   const kw = item.parsed.x;
-                  const tier = kw <= 6 ? 'Legacy Enterprise' : kw <= 15 ? 'Standard Colocation' : kw <= 35 ? 'High-Density Compute' : 'AI / Liquid-Cooled';
+                  const tier = kw <= 6 ? 'Legacy Enterprise' : kw <= 15 ? 'Standard Colocation' : kw <= 35 ? 'High-Density Compute' : 'Liquid-Cooled GPU';
                   return [`Rel. Density Share: ${item.parsed.y.toFixed(2)}`, `Tier: ${tier}`];
                 }
               }
@@ -3075,7 +3074,7 @@ function copyJsonConfig() {
       const suffix = pct % 10 === 1 && pct !== 11 ? 'st' : pct % 10 === 2 && pct !== 12 ? 'nd' : pct % 10 === 3 && pct !== 13 ? 'rd' : 'th';
       document.getElementById('denPercentile').textContent = `${pct}${suffix}`;
 
-      const tier = kw <= 6 ? 'Legacy Enterprise Tier' : kw <= 15 ? 'Standard Colo Tier' : kw <= 35 ? 'High-Density Compute Tier' : 'AI / Liquid-Cooled Tier';
+      const tier = kw <= 6 ? 'Legacy Enterprise Tier' : kw <= 15 ? 'Standard Colo Tier' : kw <= 35 ? 'High-Density Compute Tier' : 'Liquid-Cooled GPU Tier';
       document.getElementById('denTierLabel').textContent = tier;
 
       const totalKw = kw * qty;

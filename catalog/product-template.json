@@ -129,7 +129,5 @@
     "Electrical diagram URL": null,
     "Installation manual URL": null
   },
-  "sourceFieldCount": 0,
-  "sourceWorkbook": "PRISM_PDU_Selection_V1.1.xlsx",
-  "sourceSheet": "PDU Database"
+  "sourceFieldCount": 0
 }
